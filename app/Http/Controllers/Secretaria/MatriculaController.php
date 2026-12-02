@@ -1509,6 +1509,11 @@ class MatriculaController extends Controller
         $montoHermanoPaso3 = $tarifaMatriculaHermano ? (float) $tarifaMatriculaHermano->monto : 100.00;
 
         $montoMatriculaFija  = $esPrimerHijoPaso3 ? (float) $tarifaMatricula->monto : $montoHermanoPaso3;
+        if (!$esPrimerHijoPaso3 && $esMenorPaso3) {
+            // Hijo menor: los Gastos Internos llevan el descuento por hermanos
+            $pctHermano3 = $this->porcentajeDescuentoHermano($anioId, $nivel, $conceptoMatriculaHermano);
+            $montoMatriculaFija = round($montoHermanoPaso3 - ($montoHermanoPaso3 * $pctHermano3 / 100), 2);
+        }
         $montoGastosInternos = 0.00;
 
         // Libro del nivel (auto-incluido en el total)
@@ -1696,6 +1701,15 @@ class MatriculaController extends Controller
         $hermanoMenorPrevio = null;
         // Primer hijo: monto del tarifario completo. Hermanos: solo gastos internos del tarifario
         $montoGastosCombinado = $esPrimerHijo ? (float) $tarifaMatricula->monto : $montoGastos;
+
+        // Descuento por hermanos: el hijo menor paga los Gastos Internos con descuento
+        // (porcentaje configurado en Descuentos, tipo HERMANOS; por defecto 5%).
+        if (!$esPrimerHijo && $esMenor) {
+            $pctHermano = $this->porcentajeDescuentoHermano($anioId, $nivel, $conceptoMatriculaHermano ?? $conceptoGastos);
+            $descuentoGastos = round($montoGastos * $pctHermano / 100, 2);
+            $montoGastosCombinado = round($montoGastos - $descuentoGastos, 2);
+            $hermanoMenorPrevio = $this->detectarHermanoMenorPrevio($hermanos, $conceptoGastos);
+        }
 
         // ===== Extras =====
         $librosMonto = (float) ($request->libros_monto ?? 0);
@@ -1909,9 +1923,9 @@ class MatriculaController extends Controller
                     MatriculaDescuento::firstOrCreate(
                         ['matricula_id' => $matricula->id, 'tipo' => 'hermano_menor'],
                         [
-                            'porcentaje'  => 5,
+                            'porcentaje'  => $montoGastos > 0 ? round($descuentoGastos / $montoGastos * 100, 2) : 0,
                             'monto'       => $descuentoGastos,
-                            'descripcion' => 'Descuento hijo menor (5% sobre Gastos Internos)',
+                            'descripcion' => 'Descuento hijo menor (' . ($montoGastos > 0 ? rtrim(rtrim(number_format($descuentoGastos / $montoGastos * 100, 2), '0'), '.') : 0) . '% sobre Gastos Internos)',
                         ]
                     );
                 }
@@ -3175,6 +3189,25 @@ class MatriculaController extends Controller
         return $apoderado->estudiantes
             ->filter(fn ($est) => $est->matriculas->isNotEmpty())
             ->map(fn ($est) => ['estudiante' => $est, 'matricula' => $est->matriculas->first()]);
+    }
+
+    /**
+     * Porcentaje de descuento por hermanos configurado en el modulo de Descuentos
+     * (tipo HERMANOS, activo, del anio y nivel o generales). Por defecto 5%.
+     */
+    private function porcentajeDescuentoHermano($anioId, ?string $nivel, ?ConceptoPago $concepto): float
+    {
+        $descuento = Descuento::where('activo', 1)
+            ->whereRaw('UPPER(tipo) LIKE ?', ['HERMAN%'])
+            ->whereNotNull('porcentaje')
+            ->where('porcentaje', '>', 0)
+            ->where(fn ($q) => $q->whereNull('anio_escolar_id')->orWhere('anio_escolar_id', $anioId))
+            ->where(fn ($q) => $q->whereNull('nivel')->orWhere('nivel', '')->orWhere('nivel', $nivel))
+            ->when($concepto, fn ($q) => $q->where(fn ($w) => $w->whereNull('concepto_pago_id')->orWhere('concepto_pago_id', $concepto->id)))
+            ->orderByDesc('anio_escolar_id')
+            ->first();
+
+        return $descuento ? (float) $descuento->porcentaje : 5.0;
     }
 
     private function esHijoMenor(?\App\Models\Estudiante $estudiante, \Illuminate\Support\Collection $hermanos): bool

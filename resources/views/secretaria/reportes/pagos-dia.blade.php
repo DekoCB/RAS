@@ -89,6 +89,15 @@
                         placeholder="Buscar DNI">
                 </div>
                 <div>
+                    <label class="form-label small text-muted">Grado</label>
+                    <select name="grado_id" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (($grados ?? []) as $g)
+                            <option value="{{ $g->id }}" @selected((string) ($filters['grado_id'] ?? '') === (string) $g->id)>{{ $g->nombre }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
                     <label class="form-label small text-muted">Fecha desde</label>
                     <input type="date" name="fecha_desde" class="form-control" value="{{ $filters['fecha_desde'] ?? '' }}">
                 </div>

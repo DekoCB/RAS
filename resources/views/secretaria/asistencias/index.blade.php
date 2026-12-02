@@ -62,7 +62,7 @@
             <div class="card-body">
                 <form method="GET" action="{{ route('secretaria.asistencias.index') }}">
                     <div class="row g-3 align-items-end">
-                        <div class="col-lg-4">
+                        <div class="col-lg-3">
                             <label class="form-label">Alumno (DNI o nombre)</label>
                             <div class="input-group jp-search-input">
                                 <span class="input-group-text"><i data-feather="search"></i></span>
@@ -74,7 +74,16 @@
                             <label class="form-label">Fecha</label>
                             <input type="date" name="fecha" class="form-control" value="{{ request('fecha') }}">
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-2">
+                            <label class="form-label">Grado</label>
+                            <select name="grado_id" class="form-select">
+                                <option value="">Todos</option>
+                                @foreach ($grados as $grado)
+                                    <option value="{{ $grado->id }}" @selected((string) request('grado_id') === (string) $grado->id)>{{ $grado->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-2">
                             <label class="form-label">Secci&oacute;n</label>
                             <select name="seccion_id" class="form-select">
                                 <option value="">Todas</option>
@@ -90,13 +99,18 @@
                             <select name="estado" class="form-select">
                                 <option value="">Todos</option>
                                 <option value="presente" @selected(request('estado') === 'presente')>Presente</option>
-                                <option value="tarde" @selected(request('estado') === 'tarde')>Tarde</option>
-                                <option value="ausente" @selected(request('estado') === 'ausente')>Ausente</option>
-                                <option value="justificado" @selected(request('estado') === 'justificado')>Justificado</option>
+                                <option value="tarde" @selected(request('estado') === 'tarde')>Tardanza</option>
+                                <option value="ausente" @selected(request('estado') === 'ausente')>Inasistencia injustificada</option>
+                                <option value="justificado" @selected(request('estado') === 'justificado')>Justificada</option>
                             </select>
                         </div>
                         <div class="col-lg-1 d-grid">
                             <button class="btn jp-btn-search" type="submit">Buscar</button>
+                        </div>
+                        <div class="col-12 d-flex justify-content-end">
+                            <a class="btn btn-outline-success btn-sm" href="{{ route('secretaria.asistencias.excel', request()->query()) }}">
+                                <i data-feather="download"></i> Exportar a Excel
+                            </a>
                         </div>
                     </div>
                 </form>
@@ -120,18 +134,13 @@
                     <tbody>
                         @forelse ($asistencias as $asistencia)
                             @php
-                                $estado = strtolower($asistencia->estado ?? '');
-                                $estadoNormalizado = match ($estado) {
-                                    'tardanza' => 'tarde',
-                                    'falta' => 'ausente',
-                                    default => $estado,
-                                };
-                                $pill = match ($estadoNormalizado) {
-                                    'presente' => 'jp-attendance-pill--presente',
-                                    'tarde' => 'jp-attendance-pill--tarde',
-                                    'ausente' => 'jp-attendance-pill--ausente',
-                                    'justificado' => 'jp-attendance-pill--justificado',
-                                    default => 'jp-attendance-pill--neutral',
+                                $norm = $asistencia->estadoNormalizado();
+                                $just = $asistencia->justificada || $norm === 'justificado';
+                                $pill = match (true) {
+                                    $norm === 'presente' => 'jp-attendance-pill--presente',
+                                    $norm === 'tarde' && !$just => 'jp-attendance-pill--tarde',
+                                    $just => 'jp-attendance-pill--justificado',
+                                    default => 'jp-attendance-pill--ausente',
                                 };
                             @endphp
                             <tr>
@@ -142,7 +151,7 @@
                                 <td>{{ $asistencia->seccion?->nombre ?? '-' }}</td>
                                 <td>
                                     <span class="jp-attendance-pill {{ $pill }}">
-                                        {{ ucfirst($estadoNormalizado ?: '-') }}
+                                        {{ $asistencia->etiquetaDetallada() }}
                                     </span>
                                 </td>
                                 <td>{{ $asistencia->registradoPor?->name ?? '-' }}</td>

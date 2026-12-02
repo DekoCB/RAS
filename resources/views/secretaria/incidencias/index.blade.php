@@ -61,6 +61,15 @@
                                     placeholder="Buscar por DNI o nombre" value="{{ request('q') }}">
                             </div>
                         </div>
+                        <div class="col-lg-2">
+                            <label class="form-label">Grado</label>
+                            <select name="grado_id" class="form-select">
+                                <option value="">Todos</option>
+                                @foreach ($grados as $g)
+                                    <option value="{{ $g->id }}" @selected((string) request('grado_id') === (string) $g->id)>{{ $g->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         <div class="col-lg-2 col-md-4">
                             <label class="form-label">Tipo</label>
                             <select name="tipo" class="form-select">
@@ -123,6 +132,7 @@
                                     <th>Fecha</th>
                                     <th>DNI</th>
                                     <th>Alumno</th>
+                                    <th>Grado / Secci&oacute;n</th>
                                     <th>Tipo</th>
                                     <th>Gravedad</th>
                                     <th>Estado</th>
@@ -136,6 +146,12 @@
                                         <td>{{ \Carbon\Carbon::parse($incidencia->fecha_reporte)->format('d/m/Y') }}</td>
                                         <td>{{ $incidencia->estudiante->dni ?? '-' }}</td>
                                         <td>{{ $incidencia->estudiante->apellidos }}, {{ $incidencia->estudiante->nombres }}</td>
+                                        @php
+                                            $mat = $incidencia->estudiante->matriculas->sortByDesc('id')->first();
+                                            $gradoInc = $mat?->grado?->nombre ?? $incidencia->seccion?->grado?->nombre;
+                                            $seccInc = $mat?->seccion?->nombre ?? $incidencia->seccion?->nombre;
+                                        @endphp
+                                        <td>{{ $gradoInc ?? '-' }}@if ($seccInc) &middot; {{ $seccInc }}@endif</td>
                                         <td>{{ $incidencia->tipo ?? '-' }}</td>
                                         <td>
                                             @php

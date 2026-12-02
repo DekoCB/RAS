@@ -349,6 +349,7 @@ Route::middleware(['auth', 'role:Secretaria|SuperAdmin', 'cleanup.matricula.draf
         Route::put('usuarios/{docente}/credenciales', [PersonalSecretariaController::class, 'updateCredenciales'])
             ->name('usuarios.credenciales');
         Route::get('asistencias', [SecretariaAsistenciaController::class, 'index'])->name('asistencias.index');
+        Route::get('asistencias/excel', [SecretariaAsistenciaController::class, 'excel'])->name('asistencias.excel');
         Route::resource('estudiantes', EstudianteController::class);
         Route::get('estudiantes/{estudiante}/pagos', [EstudianteController::class, 'pagos'])
             ->name('estudiantes.pagos');

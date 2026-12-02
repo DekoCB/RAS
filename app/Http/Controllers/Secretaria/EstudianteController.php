@@ -406,7 +406,14 @@ class EstudianteController extends Controller
             }
         }
 
-        return view('secretaria.estudiantes.info', compact('estudiante', 'matricula', 'apoderados', 'hermanos', 'miTag'));
+        $incidencias = \App\Models\Incidencia::with(['reportadoPor', 'curso'])
+            ->where('estudiante_id', $estudiante->id)
+            ->orderByDesc('fecha_reporte')
+            ->limit(10)
+            ->get();
+        $totalIncidencias = \App\Models\Incidencia::where('estudiante_id', $estudiante->id)->count();
+
+        return view('secretaria.estudiantes.info', compact('estudiante', 'matricula', 'apoderados', 'hermanos', 'miTag', 'incidencias', 'totalIncidencias'));
     }
 
     public function carnet(Estudiante $estudiante)

@@ -161,4 +161,29 @@
         </div>
     @endif
 
+    {{-- Incidencias del alumno --}}
+    <div class="di-sec">
+        <div class="di-sec-title"><i data-feather="alert-triangle"></i> Incidencias ({{ $totalIncidencias }})</div>
+        @forelse ($incidencias as $inc)
+            <div class="di-herm-row">
+                <div class="di-herm-avatar" style="background:{{ in_array(strtolower((string) $inc->gravedad), ['grave', 'critica']) ? '#e83222' : '#1d2a7a' }};color:#fff;"><i data-feather="alert-triangle" style="width:14px;height:14px;"></i></div>
+                <div class="di-herm-info">
+                    <div class="di-herm-name">{{ \Illuminate\Support\Str::limit($inc->descripcion, 90) }}</div>
+                    <div class="di-herm-sub">
+                        {{ $fmtFecha($inc->fecha_reporte) }}
+                        @if ($inc->tipo) &nbsp;·&nbsp;{{ $inc->tipo }}@endif
+                        @if ($inc->gravedad) &nbsp;·&nbsp;{{ $inc->gravedad }}@endif
+                        &nbsp;·&nbsp;{{ ucfirst($inc->estado ?? 'abierta') }}
+                        @if ($inc->reportadoPor) &nbsp;·&nbsp;{{ $inc->reportadoPor->name }}@endif
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div style="padding:.4rem .75rem;font-size:.82rem;color:#78716c;">Sin incidencias registradas.</div>
+        @endforelse
+        @if ($totalIncidencias > 10)
+            <div style="padding:.3rem .75rem;font-size:.75rem;color:#78716c;">Se muestran las 10 más recientes.</div>
+        @endif
+    </div>
+
 </div>

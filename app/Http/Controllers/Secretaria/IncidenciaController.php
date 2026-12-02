@@ -32,8 +32,16 @@ class IncidenciaController extends Controller
         $gravedad = $request->input('gravedad');
         $estado = $request->input('estado');
 
-        $query = Incidencia::with(['estudiante', 'reportadoPor'])
+        $gradoId = (int) $request->input('grado_id', 0) ?: null;
+
+        $query = Incidencia::with(['estudiante.matriculas.grado', 'estudiante.matriculas.seccion', 'seccion.grado', 'reportadoPor'])
             ->orderByDesc('fecha_reporte');
+
+        if ($gradoId) {
+            $query->whereHas('estudiante.matriculas', function ($sub) use ($gradoId) {
+                $sub->where('grado_id', $gradoId);
+            });
+        }
 
         if ($q) {
             $query->whereHas('estudiante', function ($sub) use ($q) {
@@ -61,6 +69,7 @@ class IncidenciaController extends Controller
         $gravedades = ['Leve', 'Moderada', 'Grave', 'Critica'];
         $estados = ['abierta', 'cerrada'];
 
+        $grados = \App\Models\Grado::orderBy('orden')->get();
         $anios = AnioEscolar::orderByDesc('fecha_inicio')->get();
         $estudiantes = Estudiante::orderBy('apellidos')->orderBy('nombres')->get();
         $anioActivoId = $anios->first()?->id;
@@ -72,7 +81,8 @@ class IncidenciaController extends Controller
             'anioActivoId',
             'tipos',
             'gravedades',
-            'estados'
+            'estados',
+            'grados'
         ));
     }
 

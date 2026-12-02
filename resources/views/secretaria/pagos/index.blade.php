@@ -370,6 +370,7 @@
                     <tr>
                         <th>Fecha</th>
                         <th>DNI / Alumno</th>
+                        <th>Grado / Sección</th>
                         <th>Concepto</th>
                         <th>Monto</th>
                         <th>Aplicado</th>
@@ -421,6 +422,14 @@
                         <tr>
                             <td>{{ $pago->fecha_pago ? $pago->fecha_pago->format('d/m/Y') : '-' }}</td>
                             <td><span style="font-weight:600;color:#111427;">{!! $alumnoLabel !!}</span></td>
+                            <td>
+                                @php
+                                    $gradoSeccion = $deudas->map(fn($d) => $d?->matricula)->filter()->unique('id')
+                                        ->map(fn($m) => trim(($m->grado?->nombre ?? '-') . ' · Secc. ' . ($m->seccion?->nombre ?? '-')))
+                                        ->unique()->implode(' | ');
+                                @endphp
+                                <span style="font-size:.82rem;color:#1d2a7a;font-weight:600;">{{ $gradoSeccion ?: '-' }}</span>
+                            </td>
                             <td>{{ $conceptoLabel }}</td>
                             <td><strong>S/ {{ number_format($montoMostrado, 2) }}</strong></td>
                             <td>S/ {{ number_format((float)$aplicado, 2) }}</td>
@@ -460,7 +469,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9">
+                            <td colspan="10">
                                 <div class="pag-empty">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                                     <p>No hay pagos registrados.</p>

@@ -70,6 +70,15 @@
                     <input type="text" name="dni" class="form-control" value="{{ $filters['dni'] ?? '' }}" placeholder="Buscar DNI">
                 </div>
                 <div>
+                    <label class="form-label small text-muted">Grado</label>
+                    <select name="grado_id" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (($grados ?? []) as $g)
+                            <option value="{{ $g->id }}" @selected((string) ($filters['grado_id'] ?? '') === (string) $g->id)>{{ $g->nombre }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
                     <label class="form-label small text-muted">Periodo</label>
                     <input type="text" name="periodo" class="form-control" value="{{ $filters['periodo'] ?? '' }}" placeholder="Ej: MARZO 2026">
                 </div>

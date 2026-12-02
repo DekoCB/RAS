@@ -174,6 +174,12 @@ class AsistenciaDocenteReporteController extends Controller
             $currentRow++;
         }
 
+        if ($rows->isEmpty()) {
+            $sheet->setCellValue('A6', 'No hay asistencias de docentes registradas con los filtros seleccionados.');
+            $sheet->mergeCells("A6:{$lastColumn}6");
+            $currentRow = 7;
+        }
+
         $sheet->getStyle("A1:{$lastColumn}1")->applyFromArray([
             'font' => [
                 'bold' => true,

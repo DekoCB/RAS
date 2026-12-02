@@ -57,17 +57,20 @@
                             <th>Secci&oacute;n</th>
                             <th>Estudiante</th>
                             <th class="text-center">Estado</th>
+                            <th class="text-center">Ingreso / Salida</th>
+                            <th class="text-center">Justificación</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($asistencias as $a)
                             @php
-                                $estado = strtolower($a->estado ?? '');
-                                $pill = match($estado) {
-                                    'presente' => 'aux-pill--ok',
-                                    'tarde'    => 'aux-pill--warn',
-                                    'falta', 'ausente' => 'aux-pill--danger',
-                                    default    => 'aux-pill--neutral',
+                                $norm = $a->estadoNormalizado();
+                                $just = $a->justificada || $norm === 'justificado';
+                                $pill = match (true) {
+                                    $norm === 'presente' => 'aux-pill--ok',
+                                    $norm === 'tarde'    => 'aux-pill--warn',
+                                    $just                => 'aux-pill--neutral',
+                                    default              => 'aux-pill--danger',
                                 };
                             @endphp
                             <tr>
@@ -75,12 +78,29 @@
                                 <td>{{ $a->seccion?->grado?->nombre }} - {{ $a->seccion?->nombre }}</td>
                                 <td class="fw-bold">{{ $a->estudiante?->apellidos }}, {{ $a->estudiante?->nombres }}</td>
                                 <td class="text-center">
-                                    <span class="aux-pill {{ $pill }}">{{ ucfirst($estado) }}</span>
+                                    <span class="aux-pill {{ $pill }}">{{ $a->etiquetaDetallada() }}</span>
+                                </td>
+                                <td class="text-center small text-muted">
+                                    {{ $a->hora_ingreso ? substr($a->hora_ingreso, 0, 5) : '—' }} / {{ $a->hora_salida ? substr($a->hora_salida, 0, 5) : '—' }}
+                                </td>
+                                <td class="text-center">
+                                    @if ($a->justificacion_estado === 'pendiente')
+                                        <span class="aux-pill aux-pill--warn">Solicitud pendiente</span>
+                                        <a href="{{ route('justificaciones.index') }}" class="small d-block">Revisar</a>
+                                    @elseif (in_array($norm, ['ausente', 'tarde'], true) || $norm === 'justificado')
+                                        <form method="POST" action="{{ route('justificaciones.marcar', $a) }}" class="d-inline">
+                                            @csrf
+                                            <input type="hidden" name="justificada" value="{{ $just ? 0 : 1 }}">
+                                            <button class="btn btn-sm {{ $just ? 'btn-outline-secondary' : 'btn-outline-primary' }}">{{ $just ? 'Quitar justificación' : 'Marcar justificada' }}</button>
+                                        </form>
+                                    @else
+                                        <span class="text-muted">—</span>
+                                    @endif
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center text-muted py-4">
+                                <td colspan="6" class="text-center text-muted py-4">
                                     @if ($fecha)
                                         No hay registros para la fecha seleccionada.
                                     @else

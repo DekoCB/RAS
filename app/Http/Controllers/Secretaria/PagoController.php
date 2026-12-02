@@ -48,7 +48,7 @@ class PagoController extends Controller
     {
         $dni = request()->input('dni');
 
-        $pagos = Pago::with(['deudas.matricula.estudiante', 'registradoPor'])
+        $pagos = Pago::with(['deudas.matricula.estudiante', 'deudas.matricula.grado', 'deudas.matricula.seccion', 'registradoPor'])
             ->when($dni, function ($query) use ($dni) {
                 $query->whereHas('deudas.matricula.estudiante', function ($q) use ($dni) {
                     $q->where('dni', 'like', "%{$dni}%");

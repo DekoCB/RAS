@@ -136,6 +136,12 @@
                             <span class="d-flex align-items-center gap-1">
                                 <i class="text-warning" data-feather="clock"></i> Tardanza
                             </span>
+                            <span class="d-flex align-items-center gap-1">
+                                <i class="text-info" data-feather="file-text"></i> Inasistencia justificada
+                            </span>
+                            <span class="d-flex align-items-center gap-1">
+                                <i class="text-secondary" data-feather="clock"></i> Tardanza justificada
+                            </span>
                         </div>
                     </div>
 
@@ -186,14 +192,17 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (typeof feather !== 'undefined') feather.replace();
-            const states = ['presente', 'ausente', 'tarde'];
+            const states = ['presente', 'ausente', 'justificado', 'tarde', 'tarde_justificada'];
 
             function updateButtonVisuals(btn, state) {
-                btn.classList.remove('btn-success', 'btn-danger', 'btn-warning', 'text-white');
+                btn.classList.remove('btn-success', 'btn-danger', 'btn-warning', 'btn-info', 'btn-secondary', 'text-white', 'text-dark');
                 let iconName = 'check';
                 if (state === 'presente') { btn.classList.add('btn-success', 'text-white'); iconName = 'check'; }
                 else if (state === 'ausente') { btn.classList.add('btn-danger', 'text-white'); iconName = 'x'; }
+                else if (state === 'justificado') { btn.classList.add('btn-info', 'text-white'); iconName = 'file-text'; }
                 else if (state === 'tarde') { btn.classList.add('btn-warning', 'text-dark'); iconName = 'clock'; }
+                else if (state === 'tarde_justificada') { btn.classList.add('btn-secondary', 'text-white'); iconName = 'clock'; }
+                btn.title = {presente: 'Presente', ausente: 'Inasistencia injustificada', justificado: 'Inasistencia justificada', tarde: 'Tardanza', tarde_justificada: 'Tardanza justificada'}[state];
                 btn.innerHTML = `<i data-feather="${iconName}"></i>`;
                 if (typeof feather !== 'undefined') feather.replace();
             }

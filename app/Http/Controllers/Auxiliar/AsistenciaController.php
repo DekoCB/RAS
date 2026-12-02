@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auxiliar;
 use App\Http\Controllers\Controller;
 use App\Models\AnioEscolar;
 use App\Models\Asistencia;
+use App\Models\AsistenciaDocente;
 use App\Models\Estudiante;
 use App\Models\PeriodoAcademico;
 use App\Models\Seccion;
@@ -100,7 +101,7 @@ class AsistenciaController extends Controller
             'fecha'                             => ['required', 'date'],
             'asistencias'                       => ['required', 'array'],
             'asistencias.*.estudiante_id'       => ['required', 'exists:estudiantes,id'],
-            'asistencias.*.estado'              => ['required', 'string', 'max:20'],
+            'asistencias.*.estado'              => ['required', 'in:presente,ausente,tarde,justificado,tarde_justificada'],
         ]);
 
         $yaRegistrado = Asistencia::where('seccion_id', $data['seccion_id'])
@@ -114,13 +115,25 @@ class AsistenciaController extends Controller
 
         DB::transaction(function () use ($data, $request) {
             foreach ($data['asistencias'] as $item) {
+                // 'justificado' = inasistencia justificada; 'tarde_justificada' = tardanza justificada
+                $justificada = in_array($item['estado'], ['justificado', 'tarde_justificada'], true);
+                $estado = match ($item['estado']) {
+                    'justificado'       => 'ausente',
+                    'tarde_justificada' => 'tarde',
+                    default             => $item['estado'],
+                };
+
                 Asistencia::create([
-                    'anio_escolar_id' => $data['anio_escolar_id'],
-                    'seccion_id'      => $data['seccion_id'],
-                    'fecha'           => $data['fecha'],
-                    'estudiante_id'   => $item['estudiante_id'],
-                    'estado'          => $item['estado'],
-                    'registrado_por'  => $request->user()->id,
+                    'anio_escolar_id'      => $data['anio_escolar_id'],
+                    'seccion_id'           => $data['seccion_id'],
+                    'fecha'                => $data['fecha'],
+                    'estudiante_id'        => $item['estudiante_id'],
+                    'estado'               => $estado,
+                    'justificada'          => $justificada,
+                    'justificacion_estado' => $justificada ? 'aprobada' : null,
+                    'justificacion_resuelta_por' => $justificada ? $request->user()->id : null,
+                    'justificacion_resuelta_at'  => $justificada ? now() : null,
+                    'registrado_por'       => $request->user()->id,
                 ]);
             }
         });
@@ -174,63 +187,135 @@ class AsistenciaController extends Controller
         return view('auxiliar.asistencias.qr');
     }
 
+    /**
+     * Escaner unificado: el mismo QR sirve para alumnos y docentes (y demas
+     * personal). Detecta a quien pertenece el carnet y registra su ingreso o
+     * salida. Los alumnos quedan como Presente o Tardanza segun la hora.
+     */
     public function scan(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'codigo' => ['required', 'string', 'max:255'],
+            'tipo'   => ['nullable', 'in:ENTRADA,SALIDA'],
         ]);
 
-        $codigo = CarnetCode::normalize($request->codigo);
+        $codigo = CarnetCode::normalize($data['codigo']);
+        $movimiento = $data['tipo'] ?? 'ENTRADA';
 
         $anio = AnioEscolar::where('activo', true)->first();
-        if (!$anio) {
-            return response()->json(['ok' => false, 'message' => 'No hay año escolar activo.'], 422);
+        $ahora = Carbon::now('America/Lima');
+        $hoy = $ahora->toDateString();
+        $hora = $ahora->format('H:i:s');
+
+        // 1) Alumno
+        if ($estudiante = CarnetCode::findEstudiante($codigo)) {
+            if (!$anio) {
+                return response()->json(['ok' => false, 'message' => 'No hay año escolar activo.'], 422);
+            }
+
+            $matricula = Matricula::with(['grado', 'seccion'])
+                ->where('anio_escolar_id', $anio->id)
+                ->where('estudiante_id', $estudiante->id)
+                ->orderByDesc('id')->first();
+
+            if (!$matricula?->seccion_id) {
+                return response()->json(['ok' => false, 'message' => 'El estudiante no tiene matrícula activa.'], 422);
+            }
+
+            $nombre = trim($estudiante->apellidos . ' ' . $estudiante->nombres);
+            $detalle = trim(($matricula->grado?->nombre ?? '') . ' ' . ($matricula->seccion?->nombre ?? ''));
+            $registro = Asistencia::where('estudiante_id', $estudiante->id)->whereDate('fecha', $hoy)->first();
+            $base = ['tipo_persona' => 'alumno', 'nombre' => $nombre, 'detalle' => $detalle];
+
+            if ($movimiento === 'SALIDA') {
+                if (!$registro) {
+                    return response()->json($base + ['ok' => false, 'message' => 'No tiene ingreso registrado hoy.'], 422);
+                }
+                if ($registro->hora_salida) {
+                    return response()->json($base + ['ok' => false, 'message' => 'La salida ya fue registrada hoy.'], 409);
+                }
+                $registro->update(['hora_salida' => $hora]);
+
+                return response()->json($base + ['ok' => true, 'movimiento' => 'SALIDA', 'estado' => 'Salida',
+                    'hora' => substr($hora, 0, 5), 'message' => 'Salida registrada']);
+            }
+
+            if ($registro) {
+                return response()->json($base + ['ok' => false, 'message' => 'Ya registrado hoy.'], 409);
+            }
+
+            $esTardanza = $this->llegoTarde($matricula->grado?->nivel, $ahora);
+            Asistencia::create([
+                'anio_escolar_id' => $anio->id,
+                'seccion_id'      => $matricula->seccion_id,
+                'estudiante_id'   => $estudiante->id,
+                'fecha'           => $hoy,
+                'estado'          => $esTardanza ? 'tarde' : 'presente',
+                'hora_ingreso'    => $hora,
+                'registrado_por'  => Auth::id(),
+            ]);
+
+            return response()->json($base + ['ok' => true, 'movimiento' => 'ENTRADA', 'estado' => $esTardanza ? 'Tardanza' : 'Presente',
+                'hora' => substr($hora, 0, 5), 'message' => $esTardanza ? 'Ingreso registrado con tardanza' : 'Ingreso registrado']);
         }
 
-        $estudiante = CarnetCode::findEstudiante($codigo);
-        if (!$estudiante) {
-            return response()->json(['ok' => false, 'message' => 'Carnet no encontrado: ' . $codigo], 404);
+        // 2) Docente
+        if ($docente = CarnetCode::findDocente($codigo)) {
+            $nombre = trim($docente->apellidos . ' ' . $docente->nombres);
+            $base = ['tipo_persona' => 'docente', 'nombre' => $nombre, 'detalle' => $docente->especialidad ?: 'Docente'];
+
+            if (($docente->estado ?? 'activo') !== 'activo') {
+                return response()->json($base + ['ok' => false, 'message' => 'El docente está inactivo.'], 422);
+            }
+
+            $yaExiste = AsistenciaDocente::where('docente_id', $docente->id)->whereDate('fecha', $hoy)->where('tipo', $movimiento)->exists();
+            if ($yaExiste) {
+                return response()->json($base + ['ok' => false, 'message' => "Ya registrado hoy ($movimiento)."], 409);
+            }
+
+            AsistenciaDocente::create([
+                'anio_escolar_id' => $anio?->id,
+                'docente_id'      => $docente->id,
+                'fecha'           => $hoy,
+                'tipo'            => $movimiento,
+                'registrado_por'  => Auth::id(),
+            ]);
+
+            return response()->json($base + ['ok' => true, 'movimiento' => $movimiento, 'estado' => $movimiento === 'ENTRADA' ? 'Ingreso' : 'Salida',
+                'hora' => substr($hora, 0, 5), 'message' => $movimiento === 'ENTRADA' ? 'Ingreso de docente registrado' : 'Salida de docente registrada']);
         }
 
-        $matricula = Matricula::where('anio_escolar_id', $anio->id)
-            ->where('estudiante_id', $estudiante->id)
-            ->orderByDesc('id')->first();
+        // 3) Otro personal (secretaria, auxiliar, director)
+        if ($personal = CarnetCode::findUser($codigo)) {
+            $modelo = $personal->hasRole('Auxiliar') ? \App\Models\AsistenciaAuxiliar::class : \App\Models\AsistenciaSecretaria::class;
+            $rol = $personal->roles->first()?->name ?? 'Personal';
+            $base = ['tipo_persona' => 'personal', 'nombre' => $personal->name, 'detalle' => $rol];
 
-        $seccionId = $matricula?->seccion_id;
-        if (!$seccionId) {
-            return response()->json(['ok' => false, 'message' => 'El estudiante no tiene matrícula activa.'], 422);
+            if ($modelo::where('user_id', $personal->id)->whereDate('fecha', $hoy)->where('tipo', $movimiento)->exists()) {
+                return response()->json($base + ['ok' => false, 'message' => "Ya registrado hoy ($movimiento)."], 409);
+            }
+
+            $modelo::create([
+                'anio_escolar_id' => $anio?->id,
+                'user_id'         => $personal->id,
+                'fecha'           => $hoy,
+                'tipo'            => $movimiento,
+                'registrado_por'  => Auth::id(),
+            ]);
+
+            return response()->json($base + ['ok' => true, 'movimiento' => $movimiento, 'estado' => $movimiento === 'ENTRADA' ? 'Ingreso' : 'Salida',
+                'hora' => substr($hora, 0, 5), 'message' => 'Asistencia de personal registrada']);
         }
 
-        $hoy = Carbon::today()->toDateString();
+        return response()->json(['ok' => false, 'message' => 'Carnet no encontrado: ' . $codigo], 404);
+    }
 
-        $yaExiste = Asistencia::where('anio_escolar_id', $anio->id)
-            ->where('seccion_id', $seccionId)
-            ->where('estudiante_id', $estudiante->id)
-            ->whereDate('fecha', $hoy)
-            ->exists();
+    /** Tardanza si llega despues de la hora de inicio del nivel + 10 minutos de tolerancia. */
+    private function llegoTarde(?string $nivel, Carbon $ahora): bool
+    {
+        $inicio = $nivel ? \App\Models\HorarioEscolar::where('nivel', $nivel)->value('hora_inicio') : null;
+        $limite = Carbon::parse($ahora->toDateString() . ' ' . ($inicio ?: '08:00:00'), 'America/Lima')->addMinutes(10);
 
-        if ($yaExiste) {
-            return response()->json([
-                'ok' => false,
-                'message' => 'Ya registrado hoy.',
-                'alumno' => $estudiante->apellidos . ' ' . $estudiante->nombres,
-            ], 409);
-        }
-
-        Asistencia::create([
-            'anio_escolar_id' => $anio->id,
-            'seccion_id'      => $seccionId,
-            'estudiante_id'   => $estudiante->id,
-            'fecha'           => $hoy,
-            'estado'          => 'PRESENTE',
-            'registrado_por'  => Auth::id(),
-        ]);
-
-        return response()->json([
-            'ok'      => true,
-            'message' => 'Asistencia registrada',
-            'alumno'  => $estudiante->apellidos . ' ' . $estudiante->nombres,
-            'codigo'  => $codigo,
-        ]);
+        return $ahora->greaterThan($limite);
     }
 }

@@ -72,7 +72,7 @@
                     </li>
                     <li class="pc-item {{ request()->routeIs('auxiliar.asistencias.qr') ? 'active' : '' }}">
                         <a class="pc-link" href="{{ route('auxiliar.asistencias.qr') }}">
-                            Asistencia QR
+                            Ingreso / Salida QR
                         </a>
                     </li>
                 </ul>

@@ -1,7 +1,7 @@
 @extends('layouts.mantis')
 
-@section('title', 'Asistencia QR | Auxiliar')
-@section('page-title', 'Asistencia (QR)')
+@section('title', 'Escáner de ingreso y salida | Auxiliar')
+@section('page-title', 'Ingreso y salida (QR)')
 @section('body-class', 'role-auxiliar')
 
 @push('styles')
@@ -23,9 +23,9 @@
     <div class="card jp-docente-filter mt-2">
         <div class="card-body d-flex justify-content-between align-items-start flex-wrap gap-3">
             <div>
-                <h5 class="jp-docente-filter-title">Asistencia por QR</h5>
+                <h5 class="jp-docente-filter-title">Ingreso y salida por QR</h5>
                 <p class="jp-docente-filter-sub">
-                    Activa la c&aacute;mara y escanea el carnet del alumno para marcarlo como <b>PRESENTE</b>.
+                    Un solo escáner para <b>alumnos y docentes</b>: el sistema reconoce a quién pertenece el carnet y registra su ingreso o salida.
                 </p>
                 <div class="jp-docente-filter-meta">
                     <span class="jp-docente-filter-pill">
@@ -54,6 +54,12 @@
         <div class="col-lg-6">
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
+                    <div class="btn-group w-100 mb-3" role="group" aria-label="Tipo de movimiento">
+                        <input type="radio" class="btn-check" name="movimiento" id="movEntrada" value="ENTRADA" checked>
+                        <label class="btn btn-outline-primary" for="movEntrada"><i data-feather="log-in"></i> Ingreso</label>
+                        <input type="radio" class="btn-check" name="movimiento" id="movSalida" value="SALIDA">
+                        <label class="btn btn-outline-primary" for="movSalida"><i data-feather="log-out"></i> Salida</label>
+                    </div>
                     <div class="d-flex gap-2 mb-3">
                         <button id="btnStart" class="btn btn-primary">
                             <i data-feather="camera"></i> Activar c&aacute;mara
@@ -70,18 +76,15 @@
             </div>
         </div>
         <div class="col-lg-6">
-            <div class="card border-0 shadow-sm h-100">
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body" id="resultado">
+                    <div class="text-muted"><i data-feather="maximize" class="me-1"></i> Escanea un carnet para ver aquí el resultado.</div>
+                </div>
+            </div>
+            <div class="card border-0 shadow-sm">
                 <div class="card-body">
-                    <h6 class="fw-bold mb-2">Recomendaciones</h6>
-                    <ul class="mb-0 text-muted small">
-                        <li>Escanea el QR una sola vez por alumno.</li>
-                        <li>Si sale "Ya registrado hoy", es normal (evita duplicados).</li>
-                        <li>Puedes registrar asistencia en cualquier secci&oacute;n.</li>
-                    </ul>
-                    <div class="alert alert-info mt-3 mb-0">
-                        <i data-feather="info" class="me-2"></i>
-                        El sistema registra en la fecha de <b>hoy</b> como <b>PRESENTE</b>.
-                    </div>
+                    <h6 class="fw-bold mb-2">Últimos registros</h6>
+                    <ul class="list-unstyled mb-0" id="bitacora"><li class="text-muted small">Aún no hay registros en esta sesión.</li></ul>
                 </div>
             </div>
         </div>
@@ -103,7 +106,32 @@
             showConfirmButton: false, timerProgressBar: true
         });
 
+        const COLORES = { alumno: '#1d2a7a', docente: '#e83222', personal: '#0f766e' };
+        const ETIQ = { alumno: 'Alumno', docente: 'Docente', personal: 'Personal' };
+        const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        function mostrar(data, ok) {
+            const tipo = data.tipo_persona || null;
+            const color = ok ? (COLORES[tipo] || '#16a34a') : '#b45309';
+            document.getElementById('resultado').innerHTML =
+                '<div style="display:flex;gap:14px;align-items:center;border-left:6px solid ' + color + ';padding-left:14px;">' +
+                (tipo ? '<span style="background:' + color + ';color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.75rem;">' + ETIQ[tipo] + '</span>' : '') +
+                '<div><div style="font-weight:800;font-size:1.05rem;color:#0f1742;">' + esc(data.nombre || data.message) + '</div>' +
+                '<div class="text-muted small">' + esc(data.detalle || '') + '</div>' +
+                '<div style="font-weight:700;color:' + color + ';">' + (ok ? esc(data.estado || '') + ' · ' + esc(data.hora || '') : esc(data.message)) + '</div></div></div>';
+            if (ok) {
+                const li = document.createElement('li');
+                li.className = 'py-1 border-bottom small';
+                li.innerHTML = '<b style="color:' + color + '">' + ETIQ[tipo] + '</b> · ' + esc(data.nombre) + ' — ' + esc(data.estado) + ' ' + esc(data.hora);
+                const ul = document.getElementById('bitacora');
+                if (ul.querySelector('.text-muted')) ul.innerHTML = '';
+                ul.prepend(li);
+                while (ul.children.length > 8) ul.lastChild.remove();
+            }
+        }
+
         async function registerAttendance(decodedText) {
+            const movimiento = document.querySelector('input[name="movimiento"]:checked').value;
             try {
                 const res = await fetch("{{ route('auxiliar.asistencias.scan') }}", {
                     method: "POST",
@@ -112,13 +140,13 @@
                         "X-CSRF-TOKEN": "{{ csrf_token() }}",
                         "Accept": "application/json"
                     },
-                    body: JSON.stringify({ codigo: decodedText })
+                    body: JSON.stringify({ codigo: decodedText, tipo: movimiento })
                 });
                 const data = await res.json().catch(() => ({}));
-                if (res.ok) { toast('success', 'Asistencia registrada', data.alumno ?? ''); return; }
-                if (res.status === 409) { toast('warning', 'Ya registrado hoy', data.alumno ?? ''); lastScanned = null; return; }
-                toast('error', data.message ?? 'No se pudo registrar', '');
-                lastScanned = null;
+                if (res.ok) { mostrar(data, true); toast('success', data.message ?? 'Registrado', data.nombre ?? ''); setTimeout(() => { lastScanned = null; }, 2500); return; }
+                mostrar(data, false);
+                toast(res.status === 409 ? 'warning' : 'error', data.message ?? 'No se pudo registrar', data.nombre ?? '');
+                setTimeout(() => { lastScanned = null; }, 2500);
             } catch (e) {
                 toast('error', 'Error de conexión', 'Intenta nuevamente.');
                 lastScanned = null;

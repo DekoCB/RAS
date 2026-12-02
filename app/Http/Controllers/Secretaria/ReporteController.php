@@ -105,6 +105,7 @@ class ReporteController extends Controller
             'metodosDisponibles' => $metodosDisponibles,
             'totalesPagina' => $totalesPagina,
             'fechaCorte' => now(),
+            'grados' => Grado::query()->orderBy('orden')->get(['id', 'nivel', 'nombre']),
         ]);
     }
 
@@ -447,6 +448,13 @@ class ReporteController extends Controller
         if ($filters['estado_pago'] !== 'todos') {
             $query->where('estado', $filters['estado_pago']);
         }
+        if (!empty($filters['grado_id'])) {
+            $gradoId = $filters['grado_id'];
+            $query->whereHas('deudas.matricula', function ($builder) use ($gradoId) {
+                $builder->where('grado_id', $gradoId);
+            });
+        }
+
         if ($filters['fecha_desde']) {
             $query->whereDate('fecha_pago', '>=', $filters['fecha_desde']);
         }
@@ -616,6 +624,7 @@ class ReporteController extends Controller
             'filters' => $filters,
             'kpis' => $kpis,
             'fechaCorte' => now(),
+            'grados' => Grado::query()->orderBy('orden')->get(['id', 'nivel', 'nombre']),
         ]);
     }
 
@@ -709,6 +718,7 @@ class ReporteController extends Controller
             'estado' => trim((string) $request->input('estado', 'todos')),
             'monto_min' => $this->parseDecimal($request->input('monto_min')),
             'monto_max' => $this->parseDecimal($request->input('monto_max')),
+            'grado_id' => (int) $request->input('grado_id', 0) ?: null,
             'orden' => $orden,
         ];
     }
@@ -930,6 +940,7 @@ class ReporteController extends Controller
             'saldo_max' => $this->parseDecimal($request->input('saldo_max')),
             'fecha_desde' => $fechaDesde?->toDateString(),
             'fecha_hasta' => $fechaHasta?->toDateString(),
+            'grado_id' => (int) $request->input('grado_id', 0) ?: null,
             'orden' => $orden,
         ];
     }
@@ -940,6 +951,12 @@ class ReporteController extends Controller
             $dni = $filters['dni'];
             $query->whereHas('matricula.estudiante', function ($builder) use ($dni) {
                 $builder->where('dni', 'like', "%{$dni}%");
+            });
+        }
+        if (!empty($filters['grado_id'])) {
+            $gradoId = $filters['grado_id'];
+            $query->whereHas('matricula', function ($builder) use ($gradoId) {
+                $builder->where('grado_id', $gradoId);
             });
         }
         if ($filters['periodo'] !== '') {
