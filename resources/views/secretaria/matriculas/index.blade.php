@@ -880,7 +880,7 @@
                 <div class="jp-inst-bar">
                     <i data-feather="award"></i>
                     <strong>R.A.S</strong>
-                    <span>&nbsp;·&nbsp; Valores: Estudio · Trabajo · Disciplina</span>
+                    <span>&nbsp;·&nbsp; Real American School</span>
                 </div>
 
                 {{-- Título + botón agregar --}}

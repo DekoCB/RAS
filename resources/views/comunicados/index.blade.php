@@ -90,12 +90,12 @@
                             <td class="text-end text-nowrap">
                                 <button type="button" class="btn btn-sm btn-outline-primary btn-edit-com"
                                     data-url="{{ route('comunicados.update', $c) }}"
-                                    data-json='@json([
-                                        "titulo" => $c->titulo, "contenido" => $c->contenido, "tipo" => $c->tipo,
-                                        "fecha_evento" => $c->fecha_evento?->format("Y-m-d"), "fecha_fin" => $c->fecha_fin?->format("Y-m-d"),
-                                        "publicar_desde" => $c->publicar_desde?->format("Y-m-d"), "publicar_hasta" => $c->publicar_hasta?->format("Y-m-d"),
-                                        "destinatarios" => $c->destinatarios, "importante" => $c->importante, "activo" => $c->activo,
-                                    ])'>Editar</button>
+                                    data-json="{{ json_encode([
+                                        'titulo' => $c->titulo, 'contenido' => $c->contenido, 'tipo' => $c->tipo,
+                                        'fecha_evento' => $c->fecha_evento?->format('Y-m-d'), 'fecha_fin' => $c->fecha_fin?->format('Y-m-d'),
+                                        'publicar_desde' => $c->publicar_desde?->format('Y-m-d'), 'publicar_hasta' => $c->publicar_hasta?->format('Y-m-d'),
+                                        'destinatarios' => $c->destinatarios, 'importante' => $c->importante, 'activo' => $c->activo,
+                                    ]) }}">Editar</button>
                                 <form method="POST" action="{{ route('comunicados.destroy', $c) }}" class="d-inline" onsubmit="return confirm('¿Eliminar este comunicado?')">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-sm btn-outline-danger">Eliminar</button>

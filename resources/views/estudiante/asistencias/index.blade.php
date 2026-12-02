@@ -11,31 +11,6 @@
 
 @section('sidebar')
     @include('estudiante.partials.sidebar')
-
-    {{-- Modal de justificación --}}
-    <div class="modal fade" id="modalJustificar" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <form method="POST" id="formJustificar" enctype="multipart/form-data" class="modal-content">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title">Justificar <span id="justTitulo"></span></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="text-muted small mb-3" id="justSub"></p>
-                    <label class="form-label fw-semibold" for="justMotivo">Motivo</label>
-                    <textarea id="justMotivo" name="justificacion_motivo" rows="4" class="form-control" minlength="10" maxlength="1000" required
-                        placeholder="Explica por qué no asististe o llegaste tarde (mínimo 10 caracteres)."></textarea>
-                    <label class="form-label fw-semibold mt-3" for="justArchivo">Documento de sustento <small class="text-muted">(opcional: certificado médico, constancia…)</small></label>
-                    <input id="justArchivo" type="file" name="justificacion_archivo" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.webp">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn" style="background:#e83222;color:#fff;font-weight:700;">Enviar justificación</button>
-                </div>
-            </form>
-        </div>
-    </div>
 @endsection
 
 @push('scripts')
@@ -203,6 +178,31 @@ document.addEventListener('DOMContentLoaded', function () {
                     @endforelse
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    {{-- Modal de justificación --}}
+    <div class="modal fade" id="modalJustificar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" id="formJustificar" enctype="multipart/form-data" class="modal-content">
+                @csrf
+                <div class="modal-header">
+                    <h5 class="modal-title">Justificar <span id="justTitulo"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small mb-3" id="justSub"></p>
+                    <label class="form-label fw-semibold" for="justMotivo">Motivo</label>
+                    <textarea id="justMotivo" name="justificacion_motivo" rows="4" class="form-control" minlength="10" maxlength="1000" required
+                        placeholder="Explica por qué no asististe o llegaste tarde (mínimo 10 caracteres)."></textarea>
+                    <label class="form-label fw-semibold mt-3" for="justArchivo">Documento de sustento <small class="text-muted">(opcional: certificado médico, constancia…)</small></label>
+                    <input id="justArchivo" type="file" name="justificacion_archivo" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.webp">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn" style="background:#e83222;color:#fff;font-weight:700;">Enviar justificación</button>
+                </div>
+            </form>
         </div>
     </div>
 @endsection

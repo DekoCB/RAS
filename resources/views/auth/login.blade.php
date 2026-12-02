@@ -14,12 +14,12 @@
                 pagos y reportes desde un solo lugar.
             </p>
 
-            <div class="auth-hero__pill">Valores: Estudio - Trabajo - Disciplina</div>
+            <div class="auth-hero__pill">Colegio científico humanista · Exigencia académica y valores</div>
 
             <div class="auth-hero__stats">
                 <div>
-                    <span class="auth-stat__num">25+</span>
-                    <span class="auth-stat__label">Años de experiencia</span>
+                    <span class="auth-stat__num">R.A.S</span>
+                    <span class="auth-stat__label">Real American School</span>
                 </div>
                 <div>
                     <span class="auth-stat__num">3</span>

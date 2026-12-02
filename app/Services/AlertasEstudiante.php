@@ -114,6 +114,9 @@ class AlertasEstudiante
             }
         }
 
-        return $alertas;
+        // Prioridad: deuda y citacion primero, luego eventos; maximo 4 tarjetas para no tapar la pantalla
+        usort($alertas, fn ($a, $b) => ['deuda' => 0, 'citacion' => 1, 'comunicado' => 2, 'feriado' => 3, 'evento' => 3][$a['tipo']] <=> ['deuda' => 0, 'citacion' => 1, 'comunicado' => 2, 'feriado' => 3, 'evento' => 3][$b['tipo']]);
+
+        return array_slice($alertas, 0, 4);
     }
 }

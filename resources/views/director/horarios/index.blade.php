@@ -612,7 +612,9 @@
                         </form>
 
                         @if ($anio && $periodo && $seccion)
-                            @php($todosLosCursos = \App\Models\Curso::orderBy('nombre')->get())
+                            @php
+                                $todosLosCursos = \App\Models\Curso::orderBy('nombre')->get();
+                            @endphp
                             <div class="mt-4 p-3 border rounded" style="background:#f7f8fc;">
                                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                                     <h6 class="mb-0">Cursos de {{ $seccion->grado?->nombre }} {{ $seccion->nombre }}</h6>

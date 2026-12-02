@@ -428,7 +428,7 @@ class EstudianteController extends Controller
         }
 
         $matricula = $estudiante->matriculas()
-            ->where('estado', Matricula::ESTADO_REGISTRADA)
+            ->whereIn('estado', [Matricula::ESTADO_REGISTRADA, Matricula::ESTADO_ACTIVA])
             ->with(['grado', 'seccion', 'anioEscolar'])
             ->latest()
             ->first();

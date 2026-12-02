@@ -395,7 +395,7 @@ $rolLabel = match(true) {
             <div class="sec-inst-bar">
                 <i data-feather="award"></i>
                 <strong>R.A.S</strong>
-                <span>&nbsp;|&nbsp; Valores: Estudio | Trabajo | Disciplina</span>
+                <span>&nbsp;|&nbsp; Real American School</span>
             </div>
 
             <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">

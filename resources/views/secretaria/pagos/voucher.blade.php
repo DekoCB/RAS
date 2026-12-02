@@ -287,7 +287,7 @@
 
     <div class="footer">
         <div>¡Gracias por su pago!</div>
-        <div style="margin-top: 5px;">Valores: Estudio - Trabajo - Disciplina</div>
+        <div style="margin-top: 5px;">Real American School · Exigencia académica y valores</div>
         <div class="separator"></div>
         <div>* NO SE ACEPTAN DEVOLUCIONES *</div>
         <div>Copia Estudiante</div>
