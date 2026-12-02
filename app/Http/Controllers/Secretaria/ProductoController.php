@@ -81,14 +81,16 @@ class ProductoController extends Controller
 
     public function categorias()
     {
+        // Subconsultas en lugar de GROUP BY: MariaDB/MySQL estrictos no aceptan select * agrupado por id.
+        $totales = fn (string $expr) => DB::table('inventario_productos as productos')
+            ->selectRaw($expr)->whereColumn('productos.categoria_id', 'inventario_categorias.id');
         $categorias = InventarioCategoria::query()
-            ->leftJoin('inventario_productos as productos', 'inventario_categorias.id', '=', 'productos.categoria_id')
-            ->select('inventario_categorias.*')
-            ->selectRaw('COUNT(productos.id) as productos_count')
-            ->selectRaw('COALESCE(SUM(productos.stock), 0) as stock_total')
-            ->selectRaw('COALESCE(SUM(productos.stock * productos.precio), 0) as valor_total')
-            ->groupBy('inventario_categorias.id')
-            ->orderBy('inventario_categorias.nombre')
+            ->addSelect([
+                'productos_count' => $totales('COUNT(*)'),
+                'stock_total' => $totales('COALESCE(SUM(productos.stock), 0)'),
+                'valor_total' => $totales('COALESCE(SUM(productos.stock * productos.precio), 0)'),
+            ])
+            ->orderBy('nombre')
             ->get();
 
         return view('secretaria.productos.categorias', compact('categorias'));

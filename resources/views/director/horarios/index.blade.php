@@ -335,19 +335,12 @@
             <div class="jp-horario-chooser">
                 @forelse ($horarios as $horario)
                     @php
-                        $inicio = \Illuminate\Support\Carbon::parse($horario->hora_inicio);
-                        $duracion = (int) $horario->duracion_clase_min;
-                        $recreo = (int) $horario->recreo_min;
-                        $clases = (int) $horario->clases_por_dia;
-                        $recreoDespues = (int) ($horario->recreo_despues_de ?? 0);
-                        $fin = $inicio->copy();
-
-                        for ($i = 1; $i <= $clases; $i++) {
-                            $fin->addMinutes($duracion);
-                            if ($recreo > 0 && $recreoDespues === $i) {
-                                $fin->addMinutes($recreo);
-                            }
-                        }
+                        $bloques = $horario->slots();
+                        $clasesNivel = collect($bloques)->filter(fn ($b) => $b['tipo'] !== 'Recreo');
+                        $recreosNivel = collect($bloques)->filter(fn ($b) => $b['tipo'] === 'Recreo');
+                        $inicioNivel = $bloques[0]['inicio'] ?? '';
+                        $finNivel = $bloques ? end($bloques)['fin'] : '';
+                        $minRecreos = $recreosNivel->sum(fn ($b) => \Illuminate\Support\Carbon::parse($b['inicio'])->diffInMinutes(\Illuminate\Support\Carbon::parse($b['fin'])));
                         $nivelInicial = strtoupper(substr($horario->nivel, 0, 1));
                     @endphp
                     <article class="jp-horario-level" data-level="{{ $horario->nivel }}">
@@ -356,14 +349,11 @@
                             <div class="jp-horario-level__icon">{{ $nivelInicial }}</div>
                         </div>
                         <div class="jp-horario-level__time">
-                            {{ $inicio->format('H:i') }} - {{ $fin->format('H:i') }}
-                            <small>{{ $clases }} clases &bull; {{ $duracion }} min c/u</small>
+                            {{ $inicioNivel }} - {{ $finNivel }}
+                            <small>{{ $clasesNivel->count() }} bloques de clase</small>
                         </div>
                         <div class="jp-horario-level__meta">
-                            <span>Recreo: <strong>{{ $recreo }} min</strong></span>
-                            @if ($recreo > 0 && $recreoDespues)
-                                <span>Recreo tras clase <strong>{{ $recreoDespues }}</strong></span>
-                            @endif
+                            <span>Recreos: <strong>{{ $recreosNivel->count() }} ({{ $minRecreos }} min)</strong></span>
                         </div>
                         <div class="jp-horario-level__footer">
                             <a class="btn jp-horario-btn"
@@ -405,6 +395,7 @@
             @php
                 $slots = $horario->slots();
                 $finJornada = end($slots)['fin'] ?? '';
+                $clases = collect($slots)->filter(fn ($b) => $b['tipo'] !== 'Recreo')->count();
                 $dias = ['Lunes', 'Martes', 'Mi&eacute;rcoles', 'Jueves', 'Viernes'];
                 $diasProgramacion = [
                     ['key' => 'Lunes', 'label' => 'Lunes'],
