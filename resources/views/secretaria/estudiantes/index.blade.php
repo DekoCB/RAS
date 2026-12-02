@@ -137,12 +137,15 @@
                 <table class="table jp-table jp-students-table mb-0">
                     <thead>
                         <tr>
-                            <th>DNI</th>
-                            <th>Alumno</th>
-                            <th>C&oacute;digo</th>
-                            <th>Apoderado principal</th>
-                            <th>Estado</th>
                             <th>Acciones</th>
+                            <th>Alumno</th>
+                            <th>Documento</th>
+                            <th>Grado y secci&oacute;n</th>
+                            <th>Estado</th>
+                            <th>F. nacimiento</th>
+                            <th>Usuario</th>
+                            <th>Apoderado principal</th>
+                            <th class="text-end">Mensualidad</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -157,39 +160,35 @@
                                         : 'ALU-' . str_pad((string) $estudiante->id, 5, '0', STR_PAD_LEFT);
                                 }
                             @endphp
-                            <tr>
-                                <td>{{ $estudiante->dni ?? '-' }}</td>
-                                <td>{{ $estudiante->apellidos }}, {{ $estudiante->nombres }}</td>
-                                <td>{{ $codigoEstudiante }}</td>
-                                <td>
-                                    {{ $principal ? $principal->apellidos . ' ' . $principal->nombres : '-' }}
-                                </td>
-                                <td>
-                                    @php
-                                        $estadoAlumno = strtolower(trim((string) ($estudiante->estado ?? 'activo')));
-                                        $estadoMatricula = strtolower(trim((string) ($estudiante->ultima_matricula_estado ?? '')));
-
-                                        if ($estadoMatricula === 'retirada') {
-                                            $estadoAlumno = 'retirado';
-                                        }
-
-                                        if ($estadoAlumno === '') {
-                                            $estadoAlumno = 'activo';
-                                        }
-
-                                        $estadoClass = $estadoAlumno === 'activo' ? 'is-activo' : 'is-inactivo';
-                                    @endphp
-                                    <span class="jp-status-pill {{ $estadoClass }}">
-                                        {{ strtoupper($estadoAlumno) }}
-                                    </span>
-                                </td>
+                            @php
+                                $mat = $ultimas->get($estudiante->id);
+                                $estMat = strtolower((string) ($estudiante->ultima_matricula_estado ?? ''));
+                                [$estTxt, $estCls] = match (true) {
+                                    $estMat === 'retirada' => ['RETIRADO', 'is-retirado'],
+                                    $estMat === 'registrada' => ['REGISTRADO', 'is-registrada'],
+                                    strtolower((string) $estudiante->estado) === 'inactivo' => ['INACTIVO', 'is-retirado'],
+                                    default => ['ESTUDIANDO', 'is-activo'],
+                                };
+                                $nInc = $incidencias[$estudiante->id] ?? 0;
+                            @endphp
+                            <tr class="{{ $estCls === 'is-retirado' ? 'jp-row-alerta' : '' }}">
                                 <td>
                                     <div class="jp-action-group">
+                                        <a href="{{ route('secretaria.estudiantes.edit', $estudiante) }}"
+                                            class="jp-action-icon is-edit" title="Editar ficha" aria-label="Editar ficha">
+                                            <i data-feather="edit-2"></i>
+                                        </a>
                                         <button type="button" class="jp-action-icon is-view jp-estudiante-info"
                                             data-bs-toggle="modal" data-bs-target="#estudianteInfoModal"
                                             data-url="{{ route('secretaria.estudiantes.info', $estudiante) }}"
-                                            title="Ver detalle" aria-label="Ver detalle">
-                                            <i data-feather="eye"></i>
+                                            title="Escolaridad y datos" aria-label="Escolaridad y datos">
+                                            <i data-feather="book-open"></i>
+                                        </button>
+                                        <button type="button" class="jp-action-icon is-print jp-estudiante-pagos"
+                                            data-bs-toggle="modal" data-bs-target="#estudiantePagosModal"
+                                            data-url="{{ route('secretaria.estudiantes.pagos', $estudiante) }}"
+                                            title="Pagos y boletas" aria-label="Pagos y boletas">
+                                            <i data-feather="dollar-sign"></i>
                                         </button>
                                         <button type="button" class="jp-action-icon is-view jp-estudiante-carnet"
                                             data-bs-toggle="modal" data-bs-target="#estudianteCarnetModal"
@@ -197,16 +196,12 @@
                                             title="Ver carnet" aria-label="Ver carnet">
                                             <i data-feather="credit-card"></i>
                                         </button>
-                                        <button type="button" class="jp-action-icon is-print jp-estudiante-pagos"
-                                            data-bs-toggle="modal" data-bs-target="#estudiantePagosModal"
-                                            data-url="{{ route('secretaria.estudiantes.pagos', $estudiante) }}"
-                                            title="Ver pagos" aria-label="Ver pagos">
-                                            <i data-feather="dollar-sign"></i>
+                                        <button type="button" class="jp-action-icon is-incidencia jp-estudiante-incidencias"
+                                            data-bs-toggle="modal" data-bs-target="#estudianteIncidenciasModal"
+                                            data-url="{{ route('secretaria.estudiantes.incidencias', $estudiante) }}"
+                                            title="Incidencias{{ $nInc ? ' (' . $nInc . ')' : '' }}" aria-label="Incidencias">
+                                            <i data-feather="alert-triangle"></i>@if ($nInc)<span class="jp-inc-count">{{ $nInc }}</span>@endif
                                         </button>
-                                        <a href="{{ route('secretaria.estudiantes.edit', $estudiante) }}"
-                                            class="jp-action-icon is-edit" title="Editar" aria-label="Editar">
-                                            <i data-feather="edit-2"></i>
-                                        </a>
                                         <button type="button"
                                             class="jp-action-icon is-delete btn-eliminar-estudiante"
                                             title="Eliminar" aria-label="Eliminar"
@@ -216,10 +211,18 @@
                                         </button>
                                     </div>
                                 </td>
+                                <td class="fw-bold">{{ $estudiante->apellidos }} {{ $estudiante->nombres }}</td>
+                                <td>{{ $estudiante->dni ?? '-' }}</td>
+                                <td>{{ $mat ? ($mat->grado?->nombre . ' ' . $mat->seccion?->nombre) : '-' }}</td>
+                                <td><span class="jp-status-pill {{ $estCls }}">{{ $estTxt }}</span></td>
+                                <td>{{ $estudiante->fecha_nacimiento ? \Carbon\Carbon::parse($estudiante->fecha_nacimiento)->format('d/m/Y') : '-' }}</td>
+                                <td>{{ $usuarios[$estudiante->user_id] ?? '-' }}</td>
+                                <td>{{ ($principal = $estudiante->apoderados?->firstWhere('pivot.principal', true) ?? $estudiante->apoderados?->first()) ? $principal->apellidos . ' ' . $principal->nombres : '-' }}</td>
+                                <td class="text-end">{{ $mat && isset($mensualidades[$mat->id]) ? 'S/ ' . number_format($mensualidades[$mat->id], 2) : '-' }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center text-muted">No hay estudiantes registrados.</td>
+                                <td colspan="9" class="text-center text-muted">No hay estudiantes registrados.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -228,6 +231,25 @@
         </div>
         <div class="card-footer">
             {{ $estudiantes->links() }}
+        </div>
+    </div>
+
+    <style>
+        .jp-row-alerta > td { background: #fff7e6 !important; }
+        .jp-status-pill.is-retirado { background: #fdecec; color: #8a1c1c; border-color: rgba(214, 52, 42, .25); }
+        .jp-status-pill.is-retirado::before { content: "!"; background: #d6342a; }
+        .jp-action-icon.is-incidencia { position: relative; background: #fff1e0; color: #b45309; }
+        .jp-inc-count { position: absolute; top: -6px; right: -6px; background: #d6342a; color: #fff; border-radius: 999px; font-size: .62rem; font-weight: 800; min-width: 17px; height: 17px; display: grid; place-items: center; padding: 0 4px; }
+    </style>
+    <div class="modal fade jp-info-modal" id="estudianteIncidenciasModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-white">Incidencias del alumno</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-3"></div>
+            </div>
         </div>
     </div>
 
@@ -306,6 +328,23 @@
                     }
                 } catch (error) {
                     body.innerHTML = '<div class="text-danger">No se pudo cargar el detalle.</div>';
+                }
+            });
+        }
+
+        const incModal = document.getElementById('estudianteIncidenciasModal');
+        if (incModal) {
+            incModal.addEventListener('show.bs.modal', async (event) => {
+                const url = event.relatedTarget?.getAttribute('data-url');
+                const body = incModal.querySelector('.modal-body');
+                if (!url || !body) return;
+                body.innerHTML = '<div class="jp-info-loading">Cargando incidencias...</div>';
+                try {
+                    const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                    if (!response.ok) throw new Error();
+                    body.innerHTML = await response.text();
+                } catch (error) {
+                    body.innerHTML = '<div class="text-danger">No se pudieron cargar las incidencias.</div>';
                 }
             });
         }

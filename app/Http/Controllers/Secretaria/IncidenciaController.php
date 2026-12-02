@@ -112,6 +112,10 @@ class IncidenciaController extends Controller
 
         AuditoriaService::log($request->user()?->id, 'crear', 'incidencias', $incidencia->id, $data, $request);
 
+        if ($request->boolean('desde_alumnos')) {
+            return redirect()->route($this->routePrefix() . 'estudiantes.index')->with('status', 'Incidencia registrada.');
+        }
+
         return redirect()->route($this->routePrefix() . 'incidencias.index')->with('status', 'Incidencia registrada.');
     }
 

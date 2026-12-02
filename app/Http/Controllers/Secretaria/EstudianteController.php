@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\Secretaria;
 
 use App\Http\Controllers\Controller;
+use App\Models\AnioEscolar;
 use App\Models\Apoderado;
+use App\Models\Deuda;
+use App\Models\Incidencia;
+use App\Models\User;
 use App\Models\Estudiante;
 use App\Models\Grado;
 use App\Models\Matricula;
@@ -122,9 +126,23 @@ class EstudianteController extends Controller
                 ->get(['id', 'nombre', 'grado_id'])
             : collect();
 
+        // Ultima matricula (grado y seccion), usuario, mensualidad e incidencias de cada alumno de la pagina
+        $ultimas = Matricula::with(['grado', 'seccion'])
+            ->whereIn('estudiante_id', $estudiantes->pluck('id'))
+            ->whereIn('estado', $estadosMatriculaVisibles)
+            ->orderByDesc('id')->get()->unique('estudiante_id')->keyBy('estudiante_id');
+        $usuarios = User::whereIn('id', $estudiantes->pluck('user_id')->filter())->pluck('dni', 'id');
+        $mensualidades = Deuda::whereIn('matricula_id', $ultimas->pluck('id'))
+            ->whereHas('concepto', fn ($c) => $c->where('tipo', 'mensual'))
+            ->orderBy('fecha_vencimiento')->get()->unique('matricula_id')
+            ->mapWithKeys(fn ($d) => [$d->matricula_id => (float) $d->monto]);
+        $incidencias = Incidencia::whereIn('estudiante_id', $estudiantes->pluck('id'))
+            ->selectRaw('estudiante_id, count(*) total')->groupBy('estudiante_id')->pluck('total', 'estudiante_id');
+
         return view('secretaria.estudiantes.index', compact(
             'estudiantes', 'nivel', 'conteosPorNivel',
-            'grados', 'secciones', 'gradoId', 'seccionId'
+            'grados', 'secciones', 'gradoId', 'seccionId',
+            'ultimas', 'usuarios', 'mensualidades', 'incidencias'
         ));
     }
 
@@ -331,6 +349,22 @@ class EstudianteController extends Controller
         AuditoriaService::log($request->user()?->id, 'eliminar', 'estudiantes', $estudiante->id, null, $request);
 
         return redirect()->route('secretaria.estudiantes.index')->with('status', 'Estudiante eliminado.');
+    }
+
+    /** Incidencias del alumno y formulario para registrar una nueva (ventana de la lista). */
+    public function incidencias(Estudiante $estudiante)
+    {
+        $incidencias = Incidencia::with(['curso', 'reportadoPor'])
+            ->where('estudiante_id', $estudiante->id)->orderByDesc('fecha_reporte')->orderByDesc('id')->get();
+        $matricula = $estudiante->matriculas()->orderByDesc('id')->first();
+
+        return view('secretaria.estudiantes.incidencias', [
+            'estudiante' => $estudiante,
+            'incidencias' => $incidencias,
+            'anioId' => $matricula?->anio_escolar_id ?? AnioEscolar::where('activo', true)->value('id'),
+            'tipos' => ['Fisico', 'Verbal', 'Bullying', 'Ciberbullying', 'Sexual', 'Disciplinaria', 'Conducta', 'Academica', 'Otro'],
+            'gravedades' => ['Leve', 'Moderada', 'Grave', 'Critica'],
+        ]);
     }
 
     public function info(Estudiante $estudiante)

@@ -371,6 +371,8 @@ Route::middleware(['auth', 'role:Secretaria|SuperAdmin', 'cleanup.matricula.draf
             ->name('estudiantes.carnet');
         Route::get('estudiantes/{estudiante}/info', [EstudianteController::class, 'info'])
             ->name('estudiantes.info');
+        Route::get('estudiantes/{estudiante}/incidencias', [EstudianteController::class, 'incidencias'])
+            ->name('estudiantes.incidencias');
         Route::resource('incidencias', SecretariaIncidenciaController::class)->only(['index', 'create', 'store']);
         Route::get('productos', [SecretariaProductoController::class, 'index'])->name('productos.index');
         Route::get('productos/categorias', [SecretariaProductoController::class, 'categorias'])->name('productos.categorias');
