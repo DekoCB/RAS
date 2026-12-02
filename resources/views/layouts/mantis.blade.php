@@ -6,7 +6,6 @@ $dashboardUrl = match(true) {
     auth()->user()?->hasRole('Docente')    => route('docente.dashboard'),
     auth()->user()?->hasRole('Auxiliar')   => route('auxiliar.dashboard'),
     auth()->user()?->hasRole('Estudiante') => route('estudiante.dashboard'),
-    auth()->user()?->hasRole('PadreFamilia') => route('padre.dashboard'),
     default => url('/'),
 };
 @endphp

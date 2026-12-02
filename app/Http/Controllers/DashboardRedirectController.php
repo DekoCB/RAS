@@ -38,10 +38,6 @@ class DashboardRedirectController extends Controller
             return redirect()->route('estudiante.dashboard');
         }
 
-        if ($user->hasRole('PadreFamilia')) {
-            return redirect()->route('padre.dashboard');
-        }
-
         // Roles de modulo (sin panel propio): entran directo a su modulo principal.
         $modulos = [
             'Bibliotecario' => 'biblioteca.index',
