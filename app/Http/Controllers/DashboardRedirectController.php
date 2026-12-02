@@ -38,6 +38,31 @@ class DashboardRedirectController extends Controller
             return redirect()->route('estudiante.dashboard');
         }
 
+        if ($user->hasRole('PadreFamilia')) {
+            return redirect()->route('padre.dashboard');
+        }
+
+        // Roles de modulo (sin panel propio): entran directo a su modulo principal.
+        $modulos = [
+            'Bibliotecario' => 'biblioteca.index',
+            'Comedor' => 'comedor.index',
+            'Psicologia' => 'psicologia.index',
+            'Pastoral' => 'pastoral.index',
+            'Academia' => 'academia.index',
+            'Administracion' => 'admision.index',
+            'Contador' => 'patrimonio.activos',
+            'CoordinadorGeneral' => 'academico.evaluaciones',
+            'CoordinadorAcademico' => 'academico.evaluaciones',
+            'CoordinadorNivel' => 'academico.evaluaciones',
+            'EspecialistaUGEL' => 'academico.evaluaciones',
+            'Promotora' => 'documentos.cumpleanos',
+        ];
+        foreach ($modulos as $rol => $ruta) {
+            if ($user->hasRole($rol)) {
+                return redirect()->route($ruta);
+            }
+        }
+
         abort(403, 'Tu usuario no tiene un rol asignado. Contacta con administracion.');
     }
 }

@@ -528,6 +528,13 @@ Route::middleware(['auth', 'role:Auxiliar'])
         Route::get('mis-asistencias', [\App\Http\Controllers\Auxiliar\MisAsistenciasController::class, 'index'])->name('mis-asistencias.index');
     });
 
+Route::middleware(['auth', 'role:PadreFamilia'])
+    ->prefix('padre')
+    ->name('padre.')
+    ->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Padre\DashboardController::class, 'index'])->name('dashboard');
+    });
+
 Route::middleware(['auth', 'role:Estudiante'])
     ->prefix('estudiante')
     ->name('estudiante.')
