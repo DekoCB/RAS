@@ -92,6 +92,32 @@ Route::get('/dashboard', DashboardRedirectController::class)
     ->middleware(['auth'])
     ->name('dashboard');
 
+Route::middleware(['auth', 'role:SuperAdmin|Contador'])
+    ->prefix('admin-sistema')
+    ->name('admin-sistema.')
+    ->group(function () {
+        Route::get('finanzas/ingresos', [AdminFinanzasController::class, 'ingresos'])
+            ->name('finanzas.ingresos');
+        Route::get('finanzas/ingresos/excel', [AdminFinanzasController::class, 'exportarIngresosExcel'])
+            ->name('finanzas.ingresos.excel');
+        Route::get('proveedores', [\App\Http\Controllers\Admin\ProveedorController::class, 'index'])->name('proveedores.index');
+        Route::post('proveedores', [\App\Http\Controllers\Admin\ProveedorController::class, 'store'])->name('proveedores.store');
+        Route::put('proveedores/{proveedor}', [\App\Http\Controllers\Admin\ProveedorController::class, 'update'])->name('proveedores.update');
+        Route::delete('proveedores/{proveedor}', [\App\Http\Controllers\Admin\ProveedorController::class, 'destroy'])->name('proveedores.destroy');
+        Route::post('proveedores/{proveedor}/cuentas', [\App\Http\Controllers\Admin\ProveedorController::class, 'cuentaStore'])->name('proveedores.cuentas.store');
+        Route::delete('proveedores/{proveedor}/cuentas/{cuenta}', [\App\Http\Controllers\Admin\ProveedorController::class, 'cuentaDestroy'])->name('proveedores.cuentas.destroy');
+        Route::get('finanzas/egresos', [AdminFinanzasController::class, 'egresos'])
+            ->name('finanzas.egresos');
+        Route::post('finanzas/egresos', [AdminFinanzasController::class, 'registrarEgreso'])
+            ->name('finanzas.egresos.store');
+        Route::get('finanzas/egresos/csv', [AdminFinanzasController::class, 'exportarEgresosCsv'])
+            ->name('finanzas.egresos.csv');
+        Route::patch('finanzas/egresos/{egreso}/anular', [AdminFinanzasController::class, 'anularEgreso'])
+            ->name('finanzas.egresos.anular');
+        Route::get('finanzas/flujo-caja', [AdminFinanzasController::class, 'flujoCaja'])
+            ->name('finanzas.flujo-caja');
+    });
+
 Route::middleware(['auth', 'role:SuperAdmin'])
     ->prefix('admin-sistema')
     ->name('admin-sistema.')
@@ -202,26 +228,6 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         ]);
 
         // Finanzas
-        Route::get('finanzas/ingresos', [AdminFinanzasController::class, 'ingresos'])
-            ->name('finanzas.ingresos');
-        Route::get('finanzas/ingresos/excel', [AdminFinanzasController::class, 'exportarIngresosExcel'])
-            ->name('finanzas.ingresos.excel');
-        Route::get('proveedores', [\App\Http\Controllers\Admin\ProveedorController::class, 'index'])->name('proveedores.index');
-        Route::post('proveedores', [\App\Http\Controllers\Admin\ProveedorController::class, 'store'])->name('proveedores.store');
-        Route::put('proveedores/{proveedor}', [\App\Http\Controllers\Admin\ProveedorController::class, 'update'])->name('proveedores.update');
-        Route::delete('proveedores/{proveedor}', [\App\Http\Controllers\Admin\ProveedorController::class, 'destroy'])->name('proveedores.destroy');
-        Route::post('proveedores/{proveedor}/cuentas', [\App\Http\Controllers\Admin\ProveedorController::class, 'cuentaStore'])->name('proveedores.cuentas.store');
-        Route::delete('proveedores/{proveedor}/cuentas/{cuenta}', [\App\Http\Controllers\Admin\ProveedorController::class, 'cuentaDestroy'])->name('proveedores.cuentas.destroy');
-        Route::get('finanzas/egresos', [AdminFinanzasController::class, 'egresos'])
-            ->name('finanzas.egresos');
-        Route::post('finanzas/egresos', [AdminFinanzasController::class, 'registrarEgreso'])
-            ->name('finanzas.egresos.store');
-        Route::get('finanzas/egresos/csv', [AdminFinanzasController::class, 'exportarEgresosCsv'])
-            ->name('finanzas.egresos.csv');
-        Route::patch('finanzas/egresos/{egreso}/anular', [AdminFinanzasController::class, 'anularEgreso'])
-            ->name('finanzas.egresos.anular');
-        Route::get('finanzas/flujo-caja', [AdminFinanzasController::class, 'flujoCaja'])
-            ->name('finanzas.flujo-caja');
         // Cierre de notas
         Route::get('notas/cierre', [DirectorNotasController::class, 'index'])->name('notas.cierre');
         Route::post('notas/estadisticas', [DirectorNotasController::class, 'estadisticas'])->name('notas.estadisticas');

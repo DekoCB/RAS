@@ -1,3 +1,6 @@
+@if (auth()->user()->hasRole('Contador') && !auth()->user()->hasRole('SuperAdmin'))
+    @include('admin.partials.sidebar-contador')
+@else
 <div class="navbar-wrapper">
     <div class="m-header">
         <a href="{{ route('admin-sistema.dashboard') }}" class="b-brand text-white">
@@ -693,3 +696,4 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+@endif

@@ -50,7 +50,7 @@ class DashboardRedirectController extends Controller
             'Pastoral' => 'pastoral.index',
             'Academia' => 'academia.index',
             'Administracion' => 'admision.index',
-            'Contador' => 'patrimonio.activos',
+            'Contador' => 'admin-sistema.finanzas.ingresos',
             'CoordinadorGeneral' => 'academico.evaluaciones',
             'CoordinadorAcademico' => 'academico.evaluaciones',
             'CoordinadorNivel' => 'academico.evaluaciones',
