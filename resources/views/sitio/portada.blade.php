@@ -30,9 +30,9 @@
     <link rel="apple-touch-icon" href="{{ url('images/logo-ras.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="{{ url('images/estudiante.webp') }}" type="image/webp">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap">
     <style>
-        @property --o { syntax: '<number>'; inherits: true; initial-value: 0; }
         :root {
             --navy-950: #070b24; --navy-900: #0b1236; --navy-800: #111a52; --navy-700: #1d2a7a;
             --red: #e83222; --red-d: #b5271a; --maroon: #60282b; --ink: #0d0f1a;
@@ -50,7 +50,7 @@
 
         /* ===== Escena 1440x810 ===== */
         .frame { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
-        .frame.glide { transition: transform var(--glide) cubic-bezier(.65, 0, .35, 1); }
+        .frame.glide { transition: transform var(--glide) cubic-bezier(.65, 0, .35, 1); will-change: transform; }
         .frame > * { position: absolute; }
 
         .wm { left: 0; top: 30px; width: 1440px; height: 330px; overflow: visible; z-index: 3; transition: transform .38s cubic-bezier(.5,0,.75,0), opacity .38s; }
@@ -58,21 +58,27 @@
         .script { z-index: 6; left: 36px; top: 262px; font: 400 66px/1 'Caveat Brush', cursive; color: #fff; white-space: nowrap;
             transform: rotate(-8deg); transform-origin: 0 50%; text-shadow: 0 2px 14px rgba(0,0,0,.3); transition: opacity .38s; }
         .script em { font-style: normal; color: #ff7b6b; }
-        .student { left: 0; top: 0; width: 1440px; height: 810px; z-index: 4; transition: opacity .6s ease, transform 1.2s cubic-bezier(.65,0,.35,1), filter .6s; }
+        .student { left: 0; top: 0; width: 1440px; height: 810px; z-index: 4; transition: opacity .6s ease, transform 1.2s cubic-bezier(.65,0,.35,1); will-change: transform, opacity; }
         .student img { position: absolute; left: 347px; top: 30px; width: 780px; height: 780px; display: block; filter: drop-shadow(0 24px 40px rgba(0,0,0,.5)); }
-        .stage.m-case .student { opacity: 0; transform: translateY(60px) scale(.97); filter: blur(6px); }
+        .stage.m-case .student { opacity: 0; transform: translateY(60px) scale(.97); }
 
         /* ===== Laptop 3D (CSS 3D: gira y se abre) ===== */
         .lap3d { left: 0; top: 0; width: 1440px; height: 810px; z-index: 5; pointer-events: none; perspective: 3400px; perspective-origin: 720px 400px;
-            filter: drop-shadow(0 34px 38px rgba(0,0,0,.5)); }
-        .lap-root { position: absolute; left: 720px; top: 742px; width: 0; height: 0; transform-style: preserve-3d; opacity: 0;
-            transform: translate3d(131px, -178px, 0) rotateZ(-8deg) rotateX(-90deg) rotateY(0deg) scale(.2);
-            transition: transform var(--glide) cubic-bezier(.65,0,.35,1), opacity .3s .55s, --o .55s ease-in; }
-        .frame.m-case .lap-root { transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(-7deg) rotateY(360deg) scale(1.07); opacity: 1; --o: 1; pointer-events: auto;
-            transition: transform var(--glide) cubic-bezier(.65,0,.35,1), opacity .25s 0s, --o 1.15s cubic-bezier(.3,1.35,.5,1) .5s; }
+            opacity: 0; transition: opacity .3s .55s; }
+        .frame.m-case .lap3d { opacity: 1; transition: opacity .25s 0s; }
+        /* sombra estatica bajo la laptop (barata) en lugar de un filtro sobre el modelo 3D */
+        .lap-shadow { left: 150px; top: 742px; width: 1140px; height: 110px; z-index: 4; pointer-events: none; opacity: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.55) 0%, rgba(0,0,0,.28) 40%, transparent 70%); transition: opacity .3s; }
+        .frame.m-case .lap-shadow { opacity: 1; transition: opacity .6s 1.2s; }
+        .lap-root { position: absolute; left: 720px; top: 742px; width: 0; height: 0; transform-style: preserve-3d; will-change: transform;
+            /* tamano pequeno = alejado en Z (perspectiva 3400 => 0.2 a -13600px); asi no se re-rasteriza al crecer */
+            transform: translate3d(655px, 478px, -13600px) rotateZ(-8deg) rotateX(-90deg) rotateY(0deg) scale(1.07);
+            transition: transform var(--glide) cubic-bezier(.65,0,.35,1); }
+        .frame.m-case .lap-root { transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(-7deg) rotateY(360deg) scale(1.07); pointer-events: auto; }
         .lap-drag { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform: rotateY(var(--dy, 0deg)) rotateX(var(--dx, 0deg)); }
         .lap-base, .lid { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
-        .lid { transform: translate3d(0, 0, -210px) rotateX(calc(-90deg * (1 - var(--o)) + 7deg * var(--o))); }
+        .lid { transform: translate3d(0, 0, -210px) rotateX(-90deg); transition: transform .5s ease-in; }
+        .frame.m-case .lid { transform: translate3d(0, 0, -210px) rotateX(7deg); transition: transform 1.15s cubic-bezier(.3,1.35,.5,1) .5s; }
         .f { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
         /* base */
@@ -120,29 +126,48 @@
         .pane { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
         .pane.on { opacity: 1; visibility: visible; transition: opacity .45s; }
         .pane iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+        .pane.loading::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid rgba(255,255,255,.2); border-top-color: #ff7b6b; animation: spin .8s linear infinite; }
+        .pane.loading iframe { opacity: 0; } .pane iframe { transition: opacity .35s; }
+        @keyframes spin { to { transform: rotate(360deg); } }
         .hit-hero { left: 742px; top: 468px; width: 220px; height: 200px; z-index: 9; cursor: pointer; display: none; transform: rotate(-8deg); }
         .frame:not(.m-case) .hit-hero { display: block; }
 
         /* login dentro de la pantalla */
-        .lg { position: absolute; inset: 0; display: flex; z-index: 2; color: #fff; }
-        .lg-brand { flex: 0 0 340px; padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; gap: 24px;
-            background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,0)); border-right: 1px solid rgba(255,255,255,.1); }
-        .lg-logo { background: #fff; border-radius: 22px; padding: 22px 26px 18px; box-shadow: 0 16px 36px rgba(0,0,0,.35); text-align: center; }
-        .lg-logo img { width: 124px; display: block; margin: 0 auto; }
-        .lg-brand p { margin: 0; font-size: 17px; line-height: 1.45; color: #cfd5f5; } .lg-brand p b { color: #fff; }
-        .lg-form { flex: 1; padding: 52px 56px 40px; display: flex; flex-direction: column; justify-content: center; }
-        .lg-form h3 { margin: 0; font: 800 34px/1.1 'Inter Tight'; letter-spacing: -.02em; }
-        .lg-form .sub { margin: 8px 0 24px; color: #aab3e6; font-size: 16px; }
-        .lg-form label { display: block; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #aab3e6; margin: 0 0 7px; }
-        .lg-form input[type=text], .lg-form input[type=password] { width: 100%; height: 52px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08);
-            color: #fff; font: 500 18px 'Inter Tight', sans-serif; padding: 0 18px; outline: none; margin-bottom: 18px; }
-        .lg-form input::placeholder { color: rgba(255,255,255,.4); }
-        .lg-form input:focus { border-color: #ff7b6b; background: rgba(255,255,255,.12); }
-        .lg-btn { height: 54px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #ff5a46, #c42415); color: #fff; font: 800 18px 'Inter Tight'; cursor: pointer;
-            box-shadow: 0 12px 26px rgba(232,50,34,.4); text-decoration: none; display: flex; align-items: center; justify-content: center; margin-top: 6px; width: 100%; }
-        .lg-btn:hover { filter: brightness(1.08); }
-        .lg-err { background: rgba(232,50,34,.18); border: 1px solid rgba(255,123,107,.6); color: #ffd1cb; border-radius: 12px; padding: 10px 14px; font-size: 15px; margin-bottom: 16px; }
-        .lg-foot { margin-top: 16px; font-size: 14px; color: #8e98d6; display: flex; justify-content: space-between; }
+        .lg { position: absolute; inset: 0; display: flex; z-index: 2; color: #fff; overflow: hidden;
+            background: radial-gradient(80% 70% at 0% 0%, rgba(232,50,34,.22) 0%, transparent 60%), radial-gradient(70% 70% at 100% 100%, rgba(77,99,255,.3) 0%, transparent 60%), linear-gradient(135deg, #0b1236 0%, #14206b 60%, #3a2250 130%); }
+        .lg::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+            background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 44px 44px; }
+        .lg-brand { position: relative; flex: 0 0 330px; padding: 40px 34px; display: flex; flex-direction: column; justify-content: center; gap: 20px;
+            background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border-right: 1px solid rgba(255,255,255,.12); }
+        .lg-logo { background: #fff; border-radius: 22px; padding: 18px 24px 14px; box-shadow: 0 6px 0 rgba(0,0,0,.2), 0 20px 36px rgba(0,0,0,.35); text-align: center; align-self: center; }
+        .lg-logo img { width: 116px; display: block; margin: 0 auto; }
+        .lg-lead { margin: 0; font-size: 16px; line-height: 1.4; color: #cfd5f5; text-align: center; } .lg-lead b { color: #fff; font: 400 26px/1 'Anton', sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+        .lg-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+        .lg-list li { display: flex; align-items: center; gap: 12px; font: 650 15px 'Inter Tight'; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 11px 14px; }
+        .lg-list svg { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: #ff9a8d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .lg-form { position: relative; flex: 1; padding: 44px 54px 34px; display: flex; flex-direction: column; justify-content: center; }
+        .lg-kick { align-self: flex-start; font: 800 11px 'Inter Tight'; letter-spacing: .22em; text-transform: uppercase; color: #ff9a8d; background: rgba(232,50,34,.16); border: 1px solid rgba(255,123,107,.4); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+        .lg-form h3 { margin: 0; font: 400 46px/1 'Anton', sans-serif; letter-spacing: 0; text-transform: uppercase; }
+        .lg-form h3 em { font: 400 54px/1 'Caveat Brush', cursive; text-transform: none; color: #ff7b6b; font-style: normal; display: block; margin-top: 2px; }
+        .lg-form .sub { margin: 10px 0 20px; color: #aab3e6; font-size: 16px; }
+        .lg-form label { display: block; font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #aab3e6; margin: 0 0 7px; }
+        .lg-in { position: relative; margin-bottom: 16px; }
+        .lg-in > svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: none; stroke: #8e98d6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+        .lg-in input { width: 100%; height: 54px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.18); background: rgba(8,13,43,.55); color: #fff; font: 500 17px 'Inter Tight', sans-serif; padding: 0 48px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+        .lg-in input::placeholder { color: rgba(255,255,255,.38); }
+        .lg-in input:focus { border-color: #ff7b6b; background: rgba(8,13,43,.8); box-shadow: 0 0 0 4px rgba(232,50,34,.2); }
+        .lg-in:focus-within > svg { stroke: #ff9a8d; }
+        .lg-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; display: grid; place-items: center; }
+        .lg-eye:hover { background: rgba(255,255,255,.1); }
+        .lg-eye svg { width: 20px; height: 20px; fill: none; stroke: #aab3e6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .lg-btn { height: 56px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #ff5a46, #c42415); color: #fff; font: 800 18px 'Inter Tight'; cursor: pointer; gap: 10px;
+            box-shadow: 0 5px 0 #8f1a0f, 0 16px 30px rgba(232,50,34,.4); text-decoration: none; display: flex; align-items: center; justify-content: center; margin-top: 8px; width: 100%; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+        .lg-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        .lg-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #8f1a0f, 0 20px 34px rgba(232,50,34,.45); }
+        .lg-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #8f1a0f; }
+        .lg-err { background: rgba(232,50,34,.2); border: 1px solid rgba(255,123,107,.6); color: #ffd1cb; border-radius: 14px; padding: 11px 15px; font: 600 15px 'Inter Tight'; margin-bottom: 16px; }
+        .lg-foot { margin-top: 18px; font-size: 14px; color: #8e98d6; display: grid; gap: 4px; }
+        .lg-foot a { color: #ff9a8d; font-weight: 750; text-decoration: none; } .lg-foot a:hover { text-decoration: underline; }
 
         /* credencial */
         .badge { left: 1006px; top: -150px; width: 330px; height: 560px; z-index: 5; transform-origin: 165px 0; pointer-events: none; transition: transform .38s cubic-bezier(.5,0,.75,0), opacity .38s; }
@@ -251,6 +276,8 @@
             .m-screen .lg { position: relative; display: block; min-height: 100%; background: linear-gradient(160deg, #111a52, #0b1236); overflow-y: auto; }
             .m-screen .lg-brand { flex: none; padding: 18px 22px 4px; border: 0; background: none; flex-direction: row; align-items: center; gap: 14px; }
             .m-screen .lg-logo { padding: 8px 12px; border-radius: 14px; flex: 0 0 auto; } .m-screen .lg-logo img { width: 56px; }
+            .m-screen .lg-list { display: none; } .m-screen .lg-lead { text-align: left; font-size: 13px; } .m-screen .lg-lead b { font-size: 20px; }
+            .m-screen .lg-form h3 { font-size: 34px; } .m-screen .lg-form h3 em { font-size: 40px; } .m-screen .lg-in input { height: 50px; font-size: 16px; }
             .m-screen .lg-brand p { font-size: 13px; }
             .m-screen .lg-form { padding: 14px 22px 22px; } .m-screen .lg-form h3 { font-size: 24px; } .m-screen .lg-form .sub { font-size: 14px; margin-bottom: 16px; }
             .m-screen .lg-form input[type=text], .m-screen .lg-form input[type=password] { height: 48px; font-size: 16px; }
@@ -304,7 +331,12 @@
                                         <div class="lg" id="lgDesk">
                                             <aside class="lg-brand">
                                                 <div class="lg-logo"><img src="{{ url('images/logo-ras-completo.png') }}" alt="{{ $nombre }}"></div>
-                                                <p><b>Intranet {{ $sigla }}.</b> Notas, asistencias, pagos y comunicados en un solo lugar para estudiantes, docentes y familias.</p>
+                                                <p class="lg-lead"><b>Intranet {{ $sigla }}</b><br>Todo tu colegio en un solo lugar.</p>
+                                                <ul class="lg-list">
+                                                    <li><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Notas y asistencias</li>
+                                                    <li><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pagos y deudas</li>
+                                                    <li><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Comunicados y agenda</li>
+                                                </ul>
                                             </aside>
                                             <div class="lg-form">
                                                 @if ($usuario)
@@ -315,18 +347,29 @@
                                                         <button class="lg-foot" style="background:none;border:0;color:#8e98d6;cursor:pointer;margin-top:14px;padding:0">Cerrar sesión</button>
                                                     </form>
                                                 @else
-                                                    <h3>Ingresar a la intranet</h3>
-                                                    <p class="sub">Usa tu DNI o usuario para continuar.</p>
-                                                    @if ($errors->any())<div class="lg-err">{{ $errors->first() }}</div>@endif
+                                                    <span class="lg-kick">Acceso seguro</span>
+                                                    <h3>Bienvenido <em>de vuelta</em></h3>
+                                                    <p class="sub">Ingresa con tu DNI o usuario.</p>
+                                                    @if ($errors->any())<div class="lg-err" role="alert">{{ $errors->first() }}</div>@endif
                                                     <form method="POST" action="{{ route('login') }}" autocomplete="on">
                                                         @csrf
                                                         <label for="dni">DNI o usuario</label>
-                                                        <input id="dni" type="text" name="dni" value="{{ old('dni') }}" required autocomplete="username" placeholder="Ingresa tu DNI o usuario">
+                                                        <div class="lg-in">
+                                                            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                                            <input id="dni" type="text" name="dni" value="{{ old('dni') }}" required autocomplete="username" placeholder="Ingresa tu DNI o usuario">
+                                                        </div>
                                                         <label for="password">Contraseña</label>
-                                                        <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
-                                                        <button type="submit" class="lg-btn">Ingresar</button>
+                                                        <div class="lg-in">
+                                                            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                                            <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+                                                            <button type="button" class="lg-eye" aria-label="Mostrar contraseña" data-eye><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                                        </div>
+                                                        <button type="submit" class="lg-btn">Ingresar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                                                     </form>
-                                                    <div class="lg-foot"><span>¿Olvidaste tu contraseña? Pídela en Secretaría.</span></div>
+                                                    <div class="lg-foot">
+                                                        <span>¿Primera vez? <a href="#admision" data-go="admision">Pre-inscríbete aquí</a></span>
+                                                        <span>¿Olvidaste tu clave? Pídela en Secretaría.</span>
+                                                    </div>
                                                 @endif
                                             </div>
                                         </div>
@@ -339,6 +382,7 @@
                 </div>
             </div>
         </div>
+        <div class="lap-shadow" aria-hidden="true"></div>
         <div class="hit-hero" id="hitHero" title="Abrir la laptop"></div>
     </div>
 </main>
@@ -477,7 +521,11 @@
 
     function loadPane(key) {
         var f = document.querySelector('.pane[data-tab="' + key + '"] iframe');
-        if (f && !f.getAttribute('src')) f.setAttribute('src', f.dataset.src);
+        if (f && !f.getAttribute('src')) {
+            var pane = f.parentNode; pane.classList.add('loading');
+            f.addEventListener('load', function () { pane.classList.remove('loading'); }, { once: true });
+            f.setAttribute('src', f.dataset.src);
+        }
     }
     function showPane(key) {
         loadPane(key);
@@ -500,7 +548,7 @@
 
     function toCase(key) {
         if (busy) return; busy = true; body.classList.add('busy'); tab = key; setJelly(key); setHash(key);
-        fillInfo(key, false); frame.classList.add('leaving'); loadPane(key);
+        fillInfo(key, false); frame.classList.add('leaving');
         delay(340).then(function () {
             frame.classList.add('glide'); root.style.setProperty('--glide', RM ? '0s' : '1.7s');
             place('case'); mode = 'case'; return delay(RM ? 0 : 1700);
@@ -569,6 +617,13 @@
         if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); mode === 'hero' ? go('intranet') : step(1); }
         else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); mode === 'hero' ? 0 : step(-1); }
         else if (e.key === 'Escape') { e.preventDefault(); go('inicio'); }
+    });
+
+    document.addEventListener('click', function (e) {
+        var eye = e.target.closest && e.target.closest('[data-eye]');
+        if (eye) { var i = eye.parentNode.querySelector('input'); i.type = i.type === 'password' ? 'text' : 'password'; return; }
+        var g = e.target.closest && e.target.closest('[data-go]');
+        if (g) { e.preventDefault(); go(g.dataset.go); }
     });
 
     /* mensajes de las paginas incrustadas en la laptop */

@@ -1,0 +1,192 @@
+/* ============================================================
+   Sitio publico R.A.S - rediseño v2
+   Mismo lenguaje visual que la portada: azul marino con rejilla,
+   rojo del escudo, tipografia Inter Tight / Anton / Caveat Brush,
+   botones tipo etiqueta con "repisa" y tarjetas limpias.
+   Se carga DESPUES de sitio.css y solo sobrescribe.
+   ============================================================ */
+
+:root {
+  --sw-cream: #eef1fb;
+  --sw-ink: #10163a;
+  --sw-ink-soft: #56608a;
+  --sw-line: #dde2f3;
+  --sw-r: 20px;
+  --sw-ledge: 0 4px 0 rgba(15, 23, 66, .14);
+  --sw-shadow: 0 4px 0 rgba(15, 23, 66, .06), 0 26px 56px rgba(11, 17, 51, .14);
+  --sw-shadow-lg: 0 40px 90px rgba(11, 17, 51, .34);
+  --sw-hero-bg: linear-gradient(180deg, #080d2b 0%, #101a55 55%, #3a2250 88%, #60282b 100%);
+}
+
+html { scroll-padding-top: 84px; }
+
+body.sw {
+  font-family: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  background: var(--sw-cream);
+  letter-spacing: -.005em;
+}
+
+.sw h1, .sw h2, .sw h3, .sw .serif {
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+/* ---------- Barra superior y cabecera ---------- */
+.sw-topbar { background: #070b24; font-size: .76rem; }
+.sw-topbar__item svg { stroke: #ff7b6b; }
+.sw-topbar a:hover { color: #ff9a8d; }
+
+.sw-header {
+  background: rgba(9, 14, 43, .82);
+  backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.sw-header.is-stuck { box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+.sw-brand img.sw-brand__full {
+  background: #fff; border-radius: 12px; padding: 5px 12px; height: 52px; width: auto;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .22), 0 8px 18px rgba(0, 0, 0, .25);
+}
+.sw-nav { gap: 6px; }
+.sw .sw-nav__link {
+  color: rgba(255, 255, 255, .86); font-weight: 650; font-size: .9rem; letter-spacing: -.01em;
+  padding: 9px 16px; border-radius: 12px; transition: background .2s, color .2s, transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.sw-nav__link::after { display: none; }
+.sw .sw-nav__link:hover { background: rgba(255, 255, 255, .1); color: #fff; transform: translateY(-2px) rotate(-1deg); }
+.sw-nav .sw-btn { margin-left: 8px; }
+.sw-burger { color: #fff; border-color: rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); }
+.sw-burger span, .sw-burger::before, .sw-burger::after { background: #fff; }
+@media (max-width: 900px) {
+  .sw-nav { background: #0b1236; border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+}
+
+/* ---------- Botones tipo etiqueta ---------- */
+.sw-btn {
+  border-radius: 14px; border-width: 0; padding: 14px 28px; font-weight: 750; font-size: .95rem; letter-spacing: -.01em;
+  background: #fff; color: #10163a; box-shadow: 0 4px 0 rgba(0, 0, 0, .18), 0 10px 22px rgba(0, 0, 0, .18);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s cubic-bezier(.2, .8, .2, 1), filter .2s;
+}
+.sw-btn:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 7px 0 rgba(0, 0, 0, .2), 0 16px 28px rgba(0, 0, 0, .22); }
+.sw-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(0, 0, 0, .2); }
+.sw .sw-btn--gold, .sw-btn--gold { background: linear-gradient(135deg, #ff5a46, #c42415); color: #fff; box-shadow: 0 4px 0 #8f1a0f, 0 12px 26px rgba(232, 50, 34, .38); }
+.sw .sw-btn--gold:hover { box-shadow: 0 7px 0 #8f1a0f, 0 18px 32px rgba(232, 50, 34, .45); }
+.sw .sw-btn--ghost { background: rgba(255, 255, 255, .08); color: #fff; border: 1.5px solid rgba(255, 255, 255, .3); box-shadow: none; }
+.sw .sw-btn--ghost:hover { background: rgba(255, 255, 255, .16); }
+.sw .sw-btn--navy { background: #1d2a7a; color: #fff; box-shadow: 0 4px 0 #0b1236, 0 12px 24px rgba(15, 23, 66, .3); }
+.sw .sw-btn--dark, .sw a.sw-btn--dark { background: #0b1236; color: #fff; box-shadow: 0 4px 0 #000, 0 12px 24px rgba(11, 17, 51, .3); border: 0; }
+.sw .sw-btn--dark:hover { background: #111a52; }
+.sw .sw-btn--claro { background: #fff; color: #10163a; }
+
+/* ---------- Portada /colegio ---------- */
+.sw-hero { background: var(--sw-hero-bg); }
+.sw-hero::before { -webkit-mask-image: none; mask-image: none; opacity: .55; background-size: 56px 56px; }
+.sw-hero .sw-shell { padding: 70px 0 110px; align-items: end; }
+.sw-hero__title { font-family: "Anton", "Inter Tight", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.005em; line-height: .98; font-size: clamp(2.6rem, 6.2vw, 5rem); }
+.sw-hero__title span { font-family: "Caveat Brush", cursive; text-transform: none; color: #ff7b6b; font-size: 1.12em; letter-spacing: 0; }
+.sw-hero__lema { font-family: "Inter Tight", sans-serif; font-style: normal; font-weight: 600; color: #cfd5f5; border-left: 3px solid #e83222; }
+.sw-eyebrow { color: #e83222; letter-spacing: .22em; font-weight: 800; }
+.sw-eyebrow--light { color: #ff9a8d; }
+.sw-tag { border-radius: 10px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); color: #fff; font-weight: 650; padding: 7px 14px; }
+
+/* estudiante con la palabra gigante detras */
+.sw-hero__crest { position: relative; align-self: stretch; display: block; min-height: 460px; }
+.sw-hero__crest .sw-crest { display: none; }
+.sw-hero__foto { position: absolute; inset: 0; }
+.sw-hero__foto .sw-wm { position: absolute; left: -4%; right: -4%; top: 6%; text-align: center; font: 900 clamp(120px, 17vw, 230px)/.9 "Inter Tight", sans-serif; letter-spacing: -.04em;
+  background: linear-gradient(180deg, #fff 0%, rgba(241, 245, 243, .85) 55%, rgba(215, 224, 255, .15) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+.sw-hero__foto img { position: absolute; left: 50%; bottom: -110px; width: min(520px, 98%); transform: translateX(-50%); filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .5)); }
+.sw-hero__foto .sw-script { position: absolute; left: 0; top: 52%; z-index: 2; font: 400 clamp(30px, 4.2vw, 50px)/1 "Caveat Brush", cursive; color: #fff; transform: rotate(-8deg); text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+.sw-hero__foto .sw-script em { font-style: normal; color: #ff7b6b; }
+@media (max-width: 900px) { .sw-hero .sw-shell { grid-template-columns: 1fr; } .sw-hero__crest { min-height: 400px; } }
+
+/* cifras */
+.sw-stats { margin-top: -62px; position: relative; z-index: 3; }
+.sw-stats__grid { background: #fff; border-radius: 24px; box-shadow: var(--sw-shadow); border: 1px solid #fff; }
+.sw-stat__num { font-family: "Anton", sans-serif; font-weight: 400; color: #0f1742; letter-spacing: -.01em; }
+.sw-stat__label { color: var(--sw-ink-soft); font-weight: 700; letter-spacing: .12em; }
+
+/* ---------- Secciones y tarjetas ---------- */
+.sw-section { padding: 96px 0; }
+.sw-section__head h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: #0f1742; }
+.sw-section__head p { color: var(--sw-ink-soft); }
+.sw-mv__card, .sw-nivel, .sw-sede, .sw-card, .sw-panel { border-radius: 22px; border: 1px solid var(--sw-line); background: #fff; box-shadow: var(--sw-shadow); }
+.sw-nivel, .sw-sede, .sw-mv__card { transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+.sw-nivel:hover, .sw-sede:hover, .sw-mv__card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 8px 0 rgba(15, 23, 66, .06), 0 36px 70px rgba(11, 17, 51, .2); }
+.sw-mv__card h3, .sw-nivel h3 { color: #0f1742; }
+.sw-nivel__badge { border-radius: 10px; }
+.sw-valores-wrap { background: var(--sw-hero-bg); }
+.sw-valor { border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(6px); transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .3s; }
+.sw-valor:hover { transform: translateY(-5px) rotate(.4deg); background: rgba(255, 255, 255, .1); }
+.sw-frases { background: linear-gradient(90deg, #c42415, #e83222, #c42415); }
+.sw-frase { font-family: "Caveat Brush", cursive; font-style: normal; font-size: 1.5rem; letter-spacing: 0; }
+.sw-tab { border-radius: 12px; font-weight: 700; box-shadow: 0 3px 0 rgba(15, 23, 66, .1); }
+.sw-cta { background: var(--sw-hero-bg); border-radius: 28px; }
+.sw-cta h2 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; }
+.sw-footer { background: #070b24; }
+.sw-footer h4 { color: #ff9a8d; letter-spacing: .16em; }
+
+/* ---------- Inscripcion: fondo azul con rejilla, tarjetas claras ---------- */
+body.sw:has(.sw-wizard), body.sw:has(.sw-page) {
+  background: var(--sw-hero-bg) fixed;
+}
+body.sw:has(.sw-wizard)::before, body.sw:has(.sw-page)::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .5; z-index: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px); background-size: 56px 56px;
+}
+body.sw:has(.sw-wizard) > *, body.sw:has(.sw-page) > * { position: relative; z-index: 1; }
+body.sw:has(.sw-wizard) .sw-header, body.sw:has(.sw-page) .sw-header { position: sticky; }
+body.sw:has(.sw-wizard) main, body.sw:has(.sw-page) main { color: #fff; }
+
+.sw .sw-wizard__title, .sw-page__head h1 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.005em; color: #fff; line-height: 1; font-size: clamp(2.2rem, 7vw, 3.4rem); }
+.sw-wizard__kicker, .sw-page__head .sw-eyebrow { color: #ff9a8d; letter-spacing: .22em; font-weight: 800; }
+.sw-page__head p { color: #cfd5f5; }
+.sw-progress__track { background: rgba(255, 255, 255, .14); height: 8px; }
+.sw-progress__fill { background: linear-gradient(90deg, #ff5a46, #ffb4a8); }
+.sw-progress__meta { color: #cfd5f5; font-weight: 600; }
+.sw-wizard__card, .sw-card { border-radius: 26px; border: 1px solid rgba(255, 255, 255, .6); box-shadow: 0 6px 0 rgba(0, 0, 0, .18), var(--sw-shadow-lg); color: var(--sw-ink); }
+.sw-wizard__banner { background: var(--sw-hero-bg); position: relative; }
+.sw-wizard__banner-text { font-family: "Inter Tight", sans-serif; }
+.sw .sw-wizard__banner-text, .sw-wizard__banner-text strong { color: #fff; }
+.sw-step__title, .sw .sw-step__title { font-family: "Inter Tight", sans-serif; font-weight: 800; letter-spacing: -.03em; color: #0f1742; }
+.sw-field label { font-weight: 750; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: #3b4470; }
+.sw-field input, .sw-field select, .sw-field textarea {
+  border-radius: 14px; border: 1.5px solid #d3d9ef; background: #f6f8ff; padding: 13px 15px; font: 500 16px "Inter Tight", sans-serif; color: #10163a;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.sw-field input:focus, .sw-field select:focus, .sw-field textarea:focus { border-color: #e83222; background: #fff; box-shadow: 0 0 0 4px rgba(232, 50, 34, .14); outline: none; }
+.sw-fieldset__legend { font-family: "Inter Tight", sans-serif; font-weight: 800; letter-spacing: -.02em; color: #0f1742; }
+.sw-fieldset__num { background: #0f1742; color: #fff; border-radius: 12px; box-shadow: 0 3px 0 #e83222; }
+.sw-alert { border-radius: 16px; }
+.sw-wizard__nav .sw-btn { box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
+.sw-wizard__pie, .sw-actions__note { color: #cfd5f5; }
+.sw-wizard__card + .sw-wizard__pie a, .sw-wizard__pie a { color: #ff9a8d; font-weight: 700; }
+
+/* ---------- Ventana de admision ---------- */
+.sw-modal__card { border-radius: 28px; box-shadow: 0 8px 0 rgba(0, 0, 0, .2), var(--sw-shadow-lg); border: 1px solid rgba(255, 255, 255, .5); }
+.sw .sw-modal__titulo, .sw-modal__anio { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+.sw-modal__banner { background: var(--sw-hero-bg); }
+
+/* ---------- Dentro de la laptop de la portada ---------- */
+.sw-embed .sw-header { position: sticky; top: 0; }
+.sw-embed .sw-hero .sw-shell { padding: 40px 0 90px; }
+
+.sw-page { background: transparent; padding: 56px 0 88px; }
+.sw .sw-nav__link.is-active, .sw .sw-nav__link[aria-current] { background: #fff; color: #0b1236; }
+.sw-footer { position: relative; z-index: 1; }
+/* el fondo azul de la pagina de inscripcion */
+body.sw:has(.sw-page) .sw-footer { margin-top: 0; }
+
+/* numeros y titulos con Anton; el resto Inter Tight */
+.sw .sw-wizard__banner-text strong, .sw-nivel__badge, .sw-valor__n, .sw-stat__num, .sw-modal__anio { font-family: "Anton", "Inter Tight", sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+.sw .sw-wizard__banner-text strong { color: #ff9a8d; font-size: 34px; }
+.sw-valor__n { color: #ff7b6b; font-size: 1.3rem; }
+
+.sw-wizard__card .sw-wizard__pie, .sw-wizard__card .sw-actions__note, .sw-card .sw-actions__note, .sw-card .sw-wizard__pie { color: #56608a; }
+.sw-wizard__card .sw-wizard__pie a, .sw-card .sw-actions__note a { color: #c42415; }
+
+.sw-brand { flex: 0 0 auto; }
+.sw-brand img.sw-brand__full { flex: 0 0 auto; max-width: none; }
+.sw-embed .sw-nav__link { padding: 8px 11px; font-size: .84rem; }
+.sw-embed .sw-nav .sw-btn { padding: 11px 18px; }

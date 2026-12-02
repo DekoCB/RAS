@@ -36,6 +36,10 @@
     <link rel="stylesheet"
         href="https://fonts.bunny.net/css?family=montserrat:400,500,600,700,800|playfair+display:600,700,700i&display=swap">
     <link rel="stylesheet" href="{{ url('css/sitio.css') }}?v={{ filemtime(public_path('css/sitio.css')) }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap">
+    <link rel="stylesheet" href="{{ url('css/sitio-v2.css') }}?v={{ filemtime(public_path('css/sitio-v2.css')) }}">
 </head>
 
 <body class="sw">
@@ -146,6 +150,11 @@
                     <span class="sw-crest__ring"></span>
                     <x-brand-logo :alt="'Escudo de ' . $nombre" class="" />
                 </div>
+                <div class="sw-hero__foto" aria-hidden="true">
+                    <div class="sw-wm">{{ $sigla }}</div>
+                    <img src="{{ url('images/estudiante.webp') }}" alt="" width="520" height="520" loading="eager">
+                    <div class="sw-script">Real <em>American</em> School</div>
+                </div>
             </div>
         </div>
     </section>
@@ -182,7 +191,7 @@
                 <h2>Una educación que forma la mente y el corazón</h2>
                 <p>
                     En {{ $nombre }} acompañamos a cada estudiante con exigencia académica y
-                    formación espiritual, para que crezca como una persona íntegra, capaz de servir
+                    formación en valores, para que crezca como una persona íntegra, capaz de servir
                     a su familia y a su comunidad.
                 </p>
             </div>
@@ -669,7 +678,7 @@
     @endif
 
     @if (!empty($videosTiktok))
-        <script async src="https://www.tiktok.com/embed.js"></script>
+        <script>if (window.top === window.self) { var t = document.createElement('script'); t.async = true; t.src = 'https://www.tiktok.com/embed.js'; document.body.appendChild(t); }</script>
     @endif
 
     <script>
@@ -738,6 +747,8 @@
         (function () {
             var aviso = document.getElementById('swAviso');
             if (!aviso) return;
+            // Dentro de la laptop de la portada el aviso sobra: la pestaña Admisión ya está a un toque.
+            if (window.top !== window.self) { aviso.hidden = true; return; }
 
             var campana = @json($campanaAdmision?->nombre);
             var ultimoFoco = null;
