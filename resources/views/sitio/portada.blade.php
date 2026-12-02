@@ -57,17 +57,17 @@
         }
         .script em { font-style: normal; color: #ff7b6b; }
         .student { left: 0; top: 0; width: 1440px; height: 810px; z-index: 4; transition: opacity .6s ease, transform 1.2s cubic-bezier(.65,0,.35,1), filter .6s; }
-        .student svg { width: 100%; height: 100%; display: block; }
+        .student img { position: absolute; left: 347px; top: 30px; width: 780px; height: 780px; display: block; filter: drop-shadow(0 24px 40px rgba(0,0,0,.5)); }
         .stage.m-case .student { opacity: 0; transform: translateY(60px) scale(.97); filter: blur(6px); }
 
         /* Laptop */
         .laptop {
             left: 0; top: 0; width: 1440px; height: 810px; z-index: 5; pointer-events: none;
-            transform-origin: 720px 422px; transform: translate(322px, 52px) rotate(-12deg) scale(.38);
-            transition: transform var(--glide) cubic-bezier(.65,0,.35,1);
+            transform-origin: 720px 422px; transform: translate(131px, 142px) rotate(-8deg) scale(.22); opacity: 0;
+            transition: transform var(--glide) cubic-bezier(.65,0,.35,1), opacity .35s .6s;
             filter: drop-shadow(0 30px 40px rgba(0,0,0,.35));
         }
-        .frame.m-case .laptop { transform: none; pointer-events: auto; }
+        .frame.m-case .laptop { transform: none; opacity: 1; pointer-events: auto; transition: transform var(--glide) cubic-bezier(.65,0,.35,1), opacity .25s 0s; }
         .laptop .lid { position: absolute; left: 255px; top: 79px; width: 930px; height: 654px; border-radius: 22px;
             background: linear-gradient(160deg, #e3e7ee, #b6bdc9 55%, #cdd2dc); }
         .laptop .bez { position: absolute; left: 266px; top: 91px; width: 908px; height: 630px; border-radius: 12px; background: #06070d; }
@@ -82,14 +82,14 @@
         .screen .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 4; pointer-events: none; }
         .screen-hit { z-index: 9; left: 272.8px; top: 102.7px; width: 894.4px; height: 604.7px; cursor: pointer; display: none; }
         .frame:not(.m-case) .hit-hero { display: block; }
-        .hit-hero { left: 880px; top: 330px; width: 340px; height: 280px; z-index: 9; cursor: pointer; display: none; transform: rotate(-12deg); }
+        .hit-hero { left: 742px; top: 468px; width: 220px; height: 200px; z-index: 9; cursor: pointer; display: none; transform: rotate(-8deg); }
 
         /* Login dentro de la pantalla */
         .lg { position: absolute; inset: 0; display: flex; z-index: 2; color: #fff; }
         .lg-brand { flex: 0 0 340px; padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; gap: 24px;
             background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,0)); border-right: 1px solid rgba(255,255,255,.1); }
         .lg-logo { background: #fff; border-radius: 22px; padding: 22px 26px 18px; box-shadow: 0 16px 36px rgba(0,0,0,.35); text-align: center; }
-        .lg-logo img { width: 190px; display: block; margin: 0 auto; }
+        .lg-logo img { width: 124px; display: block; margin: 0 auto; }
         .lg-brand p { margin: 0; font-size: 17px; line-height: 1.45; color: #cfd5f5; }
         .lg-brand p b { color: #fff; }
         .lg-form { flex: 1; padding: 52px 56px 40px; display: flex; flex-direction: column; justify-content: center; }
@@ -117,7 +117,9 @@
         .clip { position: absolute; left: 140px; top: 246px; width: 50px; height: 40px; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, #f3f4f8, #8f96a6); box-shadow: 0 4px 8px rgba(0,0,0,.3); }
         .sleeve { position: absolute; left: 41px; top: 282px; width: 248px; height: 268px; border-radius: 18px; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.55); box-shadow: 0 18px 30px rgba(0,0,0,.35); }
         .card { position: absolute; left: 12px; top: 12px; right: 12px; bottom: 12px; border-radius: 10px; background: #fff; color: #141615; padding: 12px 14px 0; overflow: hidden; }
-        .card img { width: 78px; display: block; margin: 0 auto 4px; }
+        .card .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; height: 90px; }
+        .card .top .blogo { width: 50px; height: auto; }
+        .card .top .ph { width: 74px; height: 86px; object-fit: cover; object-position: 50% 12%; border-radius: 8px; background: #dfe4e1; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
         .card h4 { margin: 0; text-align: center; font: 800 14px/1 'Inter Tight'; letter-spacing: .04em; color: #0f1742; }
         .card .band { height: 3px; margin: 7px 0; background: linear-gradient(90deg, #0f1742, #e83222); border-radius: 2px; }
         .card .row { display: flex; justify-content: space-between; align-items: flex-end; font: 700 9px 'Inter Tight'; padding: 5px 0 2px; border-bottom: 1.5px dotted #333; }
@@ -146,7 +148,7 @@
         body.is-case .center-logo { opacity: 1; pointer-events: auto; }
         .hint {
             left: 50%; bottom: calc(22 * var(--n)); transform: translateX(-50%); font: 600 calc(12 * var(--n)) 'Inter Tight'; letter-spacing: .18em; text-transform: uppercase; opacity: .85;
-            display: flex; align-items: center; gap: 12px; pointer-events: none; transition: opacity .3s;
+            display: flex; align-items: center; gap: 12px; pointer-events: none; transition: opacity .3s; background: rgba(7,11,36,.6); padding: 8px 18px; border-radius: 999px; backdrop-filter: blur(4px);
         }
         .hint i { position: relative; display: block; width: 1.5px; height: 22px; background: rgba(255,255,255,.35); overflow: hidden; }
         .hint i::after { content: ''; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: #fff; animation: drip 1.6s cubic-bezier(.6,0,.4,1) infinite; }
@@ -245,7 +247,7 @@
             <text x="14" y="285" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">R.A.S</text>
         </svg>
 
-        <div class="student pre">@include('sitio._estudiante')</div>
+        <div class="student pre"><img src="{{ url('images/estudiante.webp') }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async"></div>
 
         <div class="script pre">Real <em>American</em> School</div>
 
@@ -255,7 +257,7 @@
                 <div class="strap"></div><div class="clip"></div>
                 <div class="sleeve">
                     <div class="card">
-                        <img src="{{ url('images/logo-ras-completo.png') }}" alt="">
+                        <div class="top"><img class="blogo" src="{{ url('images/logo-ras-completo.png') }}" alt=""><img class="ph" src="{{ url('images/estudiante-rostro.webp') }}" alt=""></div>
                         <h4>CARNET ESTUDIANTIL</h4>
                         <div class="band"></div>
                         <div class="row"><span>NOMBRE</span><b>ESTUDIANTE R.A.S</b></div>
@@ -351,7 +353,7 @@
         W = innerWidth; H = innerHeight; mobile = W <= 820;
         var cover = Math.max(W / 1440, H / 810), u = Math.min(W / 1440, H / 900), s, x, y;
         if (mobile) {
-            if (m === 'hero') { s = Math.min(W / 650, .62 * H / 810); x = W / 2 - 800 * s; y = H - 790 * s; }
+            if (m === 'hero') { s = Math.min(W / 650, .66 * H / 810); x = W / 2 - 720 * s; y = H - 810 * s; }
             else { s = (W - 24) / 1030; x = W / 2 - 720 * s; y = H * .5 - 422 * s; }
         } else if (m === 'hero') {
             s = cover; x = (W - 1440 * s) / 2; y = 0;

@@ -1684,3 +1684,7 @@ body.sw {
 .sw-footer .sw-brand__full { background: #fff; border-radius: 12px; padding: 6px 12px; height: 62px; }
 .sw-brand img.sw-brand__full { border-radius: 0; border: 0; box-shadow: none; padding: 0; background: none; width: auto; height: 58px; }
 .sw-footer .sw-brand img.sw-brand__full { background: #fff; border-radius: 12px; padding: 6px 12px; height: 62px; }
+
+/* Los enlaces .sw-btn heredaban el color oscuro de `.sw a` */
+.sw .sw-btn--dark, .sw a.sw-btn--dark { color: #fff; }
+.sw .sw-btn--dark:hover { color: #fff; }
