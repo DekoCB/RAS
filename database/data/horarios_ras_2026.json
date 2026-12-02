@@ -1,0 +1,2442 @@
+[
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:15",
+"fin": "10:45",
+"curso": "Personal Social",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:45",
+"curso": "Comunicacion",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:45",
+"curso": "Comunicacion",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "10:00",
+"fin": "10:45",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "jueves",
+"ini": "10:00",
+"fin": "10:45",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:30",
+"fin": "12:15",
+"curso": "Ingles",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Matematica",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Matematica",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Ciencia y Tecnologia",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 4 años",
+"seccion": "A",
+"dia": "lunes",
+"ini": "12:15",
+"fin": "12:55",
+"curso": "Grafomotricidad",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:45",
+"curso": "Comunicacion",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:45",
+"curso": "Comunicacion",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "lunes",
+"ini": "10:00",
+"fin": "10:45",
+"curso": "Ingles",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "10:00",
+"fin": "10:45",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "viernes",
+"ini": "10:00",
+"fin": "10:45",
+"curso": "Grafomotricidad",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Matematica",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Personal Social",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Matematica",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Inicial",
+"grado": "Inicial 5 años",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:30",
+"fin": "12:55",
+"curso": "Ciencia y Tecnologia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Ingles",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Lenguaje",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Algebra",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Personal Social",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Aritmetica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Geometria",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Ciencia y Tecnologia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Redaccion y Produccion de Textos",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Expresion Oral",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "1ro de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Religion",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Ciencia y Tecnologia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Aritmetica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Redaccion y Produccion de Textos",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Lenguaje",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Geometria",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Expresion Oral",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Ingles",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Algebra",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Personal Social",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:45",
+"fin": "12:35",
+"curso": "Religion",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "2do de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "12:35",
+"fin": "13:25",
+"curso": "Caligrafia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Algebra",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Aritmetica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Comunicacion",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Geometria",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Ciencia y Tecnologia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Expresion Oral",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Redaccion y Produccion de Textos",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Personal Social",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:45",
+"fin": "12:35",
+"curso": "Expresion Oral",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "3ro de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "12:35",
+"fin": "13:25",
+"curso": "Religion",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Algebra",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Aritmetica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Algebra",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Quimica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Geografia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Fisica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Lenguaje y Literatura",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Biologia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "4to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Historia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Geometria",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Aritmetica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Biologia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Algebra",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Fisica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Geografia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Quimica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Historia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Lenguaje y Literatura",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "5to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Aritmetica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Geometria",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Computacion",
+"docente": "Vanesa"
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "08:00",
+"fin": "09:30",
+"curso": "Algebra",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Lenguaje y Caligrafia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Historia y Geografia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Literatura",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:45",
+"fin": "11:15",
+"curso": "Razonamiento Matematico",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:45",
+"fin": "10:30",
+"curso": "Razonamiento Verbal",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "10:30",
+"fin": "11:15",
+"curso": "Religion",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Biologia",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Quimica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Fisica",
+"docente": null
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Primaria",
+"grado": "6to de Primaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:45",
+"fin": "13:25",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Algebra",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Historia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Trigonometria",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Lenguaje",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Geografia y Economia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Religion y Tutoria",
+"docente": "Yoel Parrilla Choque"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Psicologia",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Computacion",
+"docente": "Jose Alvarez Perez"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Geometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Razonamiento Matematico",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Ciencia y Tecnologia",
+"docente": "Juvenal Pino Hilasaca"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Literatura",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "D.P.C.C.",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Fisica",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "lunes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "martes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Literatura",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "miercoles",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "jueves",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Trigonometria",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "viernes",
+"ini": "07:45",
+"fin": "08:30",
+"curso": "Psicologia",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "viernes",
+"ini": "08:30",
+"fin": "09:15",
+"curso": "Religion y Tutoria",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "lunes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Geometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Geometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "miercoles",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Geografia y Economia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "lunes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Algebra",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "martes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Lenguaje",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "miercoles",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Ciencia y Tecnologia",
+"docente": "Juvenal Pino Hilasaca"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "jueves",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "viernes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Fisica",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "lunes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Historia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "martes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Computacion",
+"docente": "Jose Alvarez Perez"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "miercoles",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "D.P.C.C.",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "jueves",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Razonamiento Matematico",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "1ro de Secundaria",
+"seccion": "B",
+"dia": "viernes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "07:45",
+"fin": "08:30",
+"curso": "Psicologia",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Geometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Trigonometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "D.P.C.C.",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Razonamiento Matematico",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "08:30",
+"fin": "10:00",
+"curso": "Computacion",
+"docente": "Jose Alvarez Perez"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Religion y Tutoria",
+"docente": "Yoel Parrilla Choque"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Ciencia y Tecnologia",
+"docente": "Juvenal Pino Hilasaca"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Historia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "10:20",
+"fin": "11:10",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Fisica",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Lenguaje",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:10",
+"fin": "12:00",
+"curso": "Geografia y Economia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Algebra",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Literatura",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Secundaria",
+"grado": "2do de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Historia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Algebra",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "D.P.C.C.",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Lenguaje",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Psicologia",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Razonamiento Matematico",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Geometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Literatura",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "10:20",
+"fin": "11:10",
+"curso": "Geografia y Economia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "10:20",
+"fin": "11:10",
+"curso": "Razonamiento Matematico",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "11:10",
+"fin": "12:00",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:10",
+"fin": "12:00",
+"curso": "Religion y Tutoria",
+"docente": "Richard Quispe Huancco"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Computacion",
+"docente": "Jose Alvarez Perez"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Trigonometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Ciencia y Tecnologia",
+"docente": "Juvenal Pino Hilasaca"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Fisica",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "3ro de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Geometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Lenguaje",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "07:45",
+"fin": "10:00",
+"curso": "Ciencia y Tecnologia",
+"docente": "Juvenal Pino Hilasaca"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Literatura",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Algebra",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Algebra",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Computacion",
+"docente": "Jose Alvarez Perez"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Trigonometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Razonamiento Matematico",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "10:20",
+"fin": "11:10",
+"curso": "Geografia y Economia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "11:10",
+"fin": "12:00",
+"curso": "D.P.C.C.",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Historia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Fisica",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "12:25",
+"fin": "13:10",
+"curso": "Psicologia",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "4to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "13:10",
+"fin": "13:55",
+"curso": "Religion y Tutoria",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "07:45",
+"fin": "10:00",
+"curso": "Ciencia y Tecnologia",
+"docente": "Juvenal Pino Hilasaca"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Computacion",
+"docente": "Jose Alvarez Perez"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Razonamiento Verbal",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Aritmetica",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "07:45",
+"fin": "09:15",
+"curso": "Educacion Fisica",
+"docente": "Romario Diaz Ccama"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Geografia y Economia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Religion y Tutoria",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "D.P.C.C.",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "09:15",
+"fin": "10:00",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Historia",
+"docente": "Pedro Romario Tinta Aroni"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Algebra",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Fisica",
+"docente": "Adolfo Sacaca Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "10:20",
+"fin": "12:00",
+"curso": "Literatura",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "10:20",
+"fin": "11:10",
+"curso": "Arte",
+"docente": "Enrique Choqueluque Quispe"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "11:10",
+"fin": "12:00",
+"curso": "Psicologia",
+"docente": "Pedro Alexi Tito Huanca"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "lunes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Geometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "martes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Lenguaje",
+"docente": "Brian Mateus Salas Palomino"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "miercoles",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Trigonometria",
+"docente": "Jhon Canaza Luque"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "jueves",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Ingles",
+"docente": "Luis Miguel Mamani Mamani"
+},
+{
+"nivel": "Secundaria",
+"grado": "5to de Secundaria",
+"seccion": "A",
+"dia": "viernes",
+"ini": "12:25",
+"fin": "13:55",
+"curso": "Razonamiento Matematico",
+"docente": "Alex Ramon Ccamapaza Valeriano"
+}
+]
