@@ -100,7 +100,7 @@
                     <input type="hidden" name="seccion_id" value="{{ $seccionId }}">
 
                     @php
-                        $tipos = ['Disciplinaria', 'Conducta', 'Academica', 'Convivencia', 'Otro'];
+                        $tipos = ['Fisico', 'Verbal', 'Bullying', 'Ciberbullying', 'Sexual', 'Disciplinaria', 'Conducta', 'Academica', 'Otro'];
                         $gravedades = ['Leve', 'Moderada', 'Grave', 'Critica'];
                     @endphp
 

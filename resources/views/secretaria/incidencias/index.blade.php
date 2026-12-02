@@ -293,6 +293,11 @@
                                                         'Disciplinaria' => 'shield',
                                                         'Conducta'      => 'frown',
                                                         'Academica'     => 'book-open',
+                                                        'Fisico'        => 'alert-triangle',
+                                                        'Verbal'        => 'message-circle',
+                                                        'Bullying'      => 'users',
+                                                        'Ciberbullying' => 'smartphone',
+                                                        'Sexual'        => 'alert-octagon',
                                                         'Convivencia'   => 'users',
                                                         default         => 'more-horizontal',
                                                     };

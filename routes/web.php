@@ -303,6 +303,13 @@ Route::middleware(['auth', 'role:Director|SuperAdmin'])
             ->name('personal.secretarias.store');
         Route::put('personal/{user}', [DirectorPersonalController::class, 'update'])
             ->name('personal.update');
+        Route::get('personal/{user}/ficha', [\App\Http\Controllers\Director\PersonalFichaController::class, 'ficha'])->name('personal.ficha');
+        Route::post('personal/{user}/ficha', [\App\Http\Controllers\Director\PersonalFichaController::class, 'guardarFicha'])->name('personal.ficha.guardar');
+        Route::get('personal/{user}/asistencias', [\App\Http\Controllers\Director\PersonalFichaController::class, 'asistencias'])->name('personal.asistencias');
+        Route::get('personal/{user}/pagos', [\App\Http\Controllers\Director\PersonalFichaController::class, 'pagos'])->name('personal.pagos');
+        Route::post('personal/{user}/pagos', [\App\Http\Controllers\Director\PersonalFichaController::class, 'guardarPago'])->name('personal.pagos.guardar');
+        Route::delete('personal/{user}/pagos/{pago}', [\App\Http\Controllers\Director\PersonalFichaController::class, 'eliminarPago'])->name('personal.pagos.eliminar');
+        Route::post('personal/descuentos/config', [\App\Http\Controllers\Director\PersonalFichaController::class, 'guardarConfig'])->name('personal.config');
         Route::get('horarios', [HorarioEscolarController::class, 'index'])->name('horarios.index');
         Route::get('horarios/lista', [HorarioEscolarController::class, 'lista'])->name('horarios.lista');
         Route::get('horarios/lista/excel', [HorarioEscolarController::class, 'listaExcel'])

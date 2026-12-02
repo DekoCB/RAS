@@ -65,7 +65,7 @@ class IncidenciaController extends Controller
 
         $incidencias = $query->paginate(15)->withQueryString();
 
-        $tipos = ['Disciplinaria', 'Conducta', 'Academica', 'Convivencia', 'Otro'];
+        $tipos = ['Fisico', 'Verbal', 'Bullying', 'Ciberbullying', 'Sexual', 'Disciplinaria', 'Conducta', 'Academica', 'Otro'];
         $gravedades = ['Leve', 'Moderada', 'Grave', 'Critica'];
         $estados = ['abierta', 'cerrada'];
 

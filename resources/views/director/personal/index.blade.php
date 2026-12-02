@@ -451,6 +451,9 @@
                                             <i data-feather="eye" style="width:14px;height:14px;"></i>
                                             Ver / Editar
                                         </button>
+                                        <a href="{{ route('director.personal.ficha', $usuario) }}" class="jp-btn-accion" title="Ficha laboral">Ficha</a>
+                                        <a href="{{ route('director.personal.asistencias', $usuario) }}" class="jp-btn-accion" title="Asistencia del mes">Asistencias</a>
+                                        <a href="{{ route('director.personal.pagos', $usuario) }}" class="jp-btn-accion is-blue" title="Pagos y adelantos">Pagos</a>
                                     </td>
                                 </tr>
                             @empty

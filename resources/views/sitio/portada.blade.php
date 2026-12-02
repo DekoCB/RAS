@@ -134,18 +134,18 @@
 
         /* login dentro de la pantalla */
         .lg { position: absolute; inset: 0; display: flex; z-index: 2; color: #fff; overflow: hidden;
-            background: radial-gradient(80% 70% at 0% 0%, rgba(232,50,34,.22) 0%, transparent 60%), radial-gradient(70% 70% at 100% 100%, rgba(77,99,255,.3) 0%, transparent 60%), linear-gradient(135deg, #0b1236 0%, #14206b 60%, #3a2250 130%); }
+            background: linear-gradient(115deg, rgba(8,13,43,.78) 0%, rgba(14,24,84,.46) 55%, rgba(40,24,64,.36) 100%), url('{{ url('images/aula-fondo.webp') }}') center / cover no-repeat, #0b1236; }
         .lg::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
             background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 44px 44px; }
         .lg-brand { position: relative; flex: 0 0 330px; padding: 40px 34px; display: flex; flex-direction: column; justify-content: center; gap: 20px;
-            background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border-right: 1px solid rgba(255,255,255,.12); }
+            background: rgba(8,13,43,.42); border-right: 1px solid rgba(255,255,255,.14); }
         .lg-logo { background: #fff; border-radius: 22px; padding: 18px 24px 14px; box-shadow: 0 6px 0 rgba(0,0,0,.2), 0 20px 36px rgba(0,0,0,.35); text-align: center; align-self: center; }
         .lg-logo img { width: 116px; display: block; margin: 0 auto; }
         .lg-lead { margin: 0; font-size: 16px; line-height: 1.4; color: #cfd5f5; text-align: center; } .lg-lead b { color: #fff; font: 400 26px/1 'Anton', sans-serif; letter-spacing: .01em; text-transform: uppercase; }
         .lg-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
         .lg-list li { display: flex; align-items: center; gap: 12px; font: 650 15px 'Inter Tight'; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 11px 14px; }
         .lg-list svg { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: #ff9a8d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .lg-form { position: relative; flex: 1; padding: 44px 54px 34px; display: flex; flex-direction: column; justify-content: center; }
+        .lg-form { position: relative; flex: 1; padding: 44px 54px 34px; display: flex; flex-direction: column; justify-content: center; background: rgba(8,13,43,.34); }
         .lg-kick { align-self: flex-start; font: 800 11px 'Inter Tight'; letter-spacing: .22em; text-transform: uppercase; color: #ff9a8d; background: rgba(232,50,34,.16); border: 1px solid rgba(255,123,107,.4); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
         .lg-form h3 { margin: 0; font: 400 46px/1 'Anton', sans-serif; letter-spacing: 0; text-transform: uppercase; }
         .lg-form h3 em { font: 400 54px/1 'Caveat Brush', cursive; text-transform: none; color: #ff7b6b; font-style: normal; display: block; margin-top: 2px; }
@@ -273,7 +273,7 @@
             .m-screen { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; z-index: 15; display: none; background: #0b1236; }
             body.is-case .m-screen { display: block; }
             .m-screen .panes { position: absolute; inset: 0; }
-            .m-screen .lg { position: relative; display: block; min-height: 100%; background: linear-gradient(160deg, #111a52, #0b1236); overflow-y: auto; }
+            .m-screen .lg { position: relative; display: block; min-height: 100%; background: linear-gradient(160deg, rgba(17,26,82,.9), rgba(11,18,54,.94)), url('{{ url('images/aula-fondo.webp') }}') center / cover no-repeat, #0b1236; overflow-y: auto; }
             .m-screen .lg-brand { flex: none; padding: 18px 22px 4px; border: 0; background: none; flex-direction: row; align-items: center; gap: 14px; }
             .m-screen .lg-logo { padding: 8px 12px; border-radius: 14px; flex: 0 0 auto; } .m-screen .lg-logo img { width: 56px; }
             .m-screen .lg-list { display: none; } .m-screen .lg-lead { text-align: left; font-size: 13px; } .m-screen .lg-lead b { font-size: 20px; }

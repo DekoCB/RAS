@@ -34,7 +34,7 @@
             <div class="card jp-soft-card">
                 <div class="card-body">
                     @php
-                        $tipos = ['Disciplinaria', 'Conducta', 'Academica', 'Convivencia', 'Otro'];
+                        $tipos = ['Fisico', 'Verbal', 'Bullying', 'Ciberbullying', 'Sexual', 'Disciplinaria', 'Conducta', 'Academica', 'Otro'];
                         $gravedades = ['Leve', 'Moderada', 'Grave', 'Critica'];
                     @endphp
 
