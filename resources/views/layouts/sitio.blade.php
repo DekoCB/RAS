@@ -120,6 +120,7 @@
             if (window.top === window.self) return;
             try { if (window.top.location.origin !== location.origin) return; } catch (e) { return; }
             document.documentElement.classList.add('sw-embed');
+            window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 60); });
             var tabDe = function (u) {
                 try {
                     var x = new URL(u, location.href); if (x.origin !== location.origin) return null;
