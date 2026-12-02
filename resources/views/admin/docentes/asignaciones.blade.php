@@ -347,6 +347,15 @@
         </div>
     </div>
 
+    @unless ($seccion)
+        <div class="alert alert-info d-flex align-items-start gap-2 mt-3 mb-0" role="alert">
+            <strong>Para asignar docentes:</strong>
+            <span>elige el año, el periodo y la <strong>sección</strong> arriba y pulsa <strong>Cargar cursos</strong>.
+            Aparecerá la lista de cursos de esa sección, cada uno con su docente, y el botón para guardar.
+            Lo de abajo es solo el resumen de lo ya asignado.</span>
+        </div>
+    @endunless
+
     {{-- ── RESUMEN GENERAL ── --}}
     @if ($anio)
         {{-- Stats --}}
@@ -461,7 +470,7 @@
 
     {{-- ── ASIGNACIÓN POR SECCIÓN ── --}}
     @if ($seccion)
-        <div class="asig-assign-card" style="margin-top:24px;">
+        <div class="asig-assign-card" id="asignar" style="margin-top:24px;">
             <div class="asig-assign-header">
                 <h6><i data-feather="edit-3"></i> Asignar docentes a la sección</h6>
             </div>
@@ -549,6 +558,15 @@
 @endsection
 
 @push('scripts')
+@if ($seccion)
+<script>
+    // Al cargar una seccion, lleva directo al formulario de asignacion
+    document.addEventListener('DOMContentLoaded', function () {
+        var f = document.getElementById('asignar');
+        if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+@endif
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         if (typeof feather !== 'undefined') feather.replace();

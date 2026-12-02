@@ -400,6 +400,15 @@
         </div>
     </div>
 
+    @unless ($seccion)
+        <div class="alert alert-info d-flex align-items-start gap-2 mt-3 mb-0" role="alert">
+            <strong>Para asignar docentes:</strong>
+            <span>elige el año, el periodo y la <strong>sección</strong> arriba y pulsa <strong>Cargar cursos</strong>.
+            Aparecerá la lista de cursos de esa sección, cada uno con su docente, y el botón para guardar.
+            Lo de abajo es solo el resumen de lo ya asignado.</span>
+        </div>
+    @endunless
+
     @if ($anio)
         <div class="card jp-soft-card jp-assign-card mt-3">
             <div class="card-header">
