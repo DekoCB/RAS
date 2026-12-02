@@ -27,20 +27,26 @@ use Illuminate\Support\Str;
  *
  * Inicial y Primaria no traen docente por curso, salvo las areas con
  * especialista (Arte, Computacion, Educacion Fisica, Ingles de 3ro a 6to).
- * El resto de cursos queda a cargo de la tutora del grado.
+ * El resto de cursos queda sin docente asignado hasta que el colegio lo indique.
  */
 class HorariosRasSeeder extends Seeder
 {
-    /** DNI de la tutora de cada seccion de Inicial y Primaria (DocenteSeeder). */
-    private const TUTORAS = [
-        'Inicial 4 años|A' => '48418283',
-        'Inicial 5 años|A' => '42244254',
-        '1ro de Primaria|A' => '71319830',
-        '2do de Primaria|A' => '74213467',
-        '3ro de Primaria|A' => '72797612',
-        '4to de Primaria|A' => '71202342',
-        '5to de Primaria|A' => '73273849',
-        '6to de Primaria|A' => '73270656',
+    /** Bloques de clase y recreo de cada nivel, tal como figuran en los cuadros del colegio. */
+    private const BLOQUES = [
+        'Inicial' => [
+            ['Clase', '09:15', '10:00'], ['Clase', '10:00', '10:45'], ['Recreo', '10:45', '11:30'],
+            ['Clase', '11:30', '12:15'], ['Clase', '12:15', '12:55'],
+        ],
+        'Primaria' => [
+            ['Clase', '08:00', '08:45'], ['Clase', '08:45', '09:30'], ['Recreo', '09:30', '09:45'],
+            ['Clase', '09:45', '10:30'], ['Clase', '10:30', '11:15'], ['Recreo', '11:15', '11:45'],
+            ['Clase', '11:45', '12:35'], ['Clase', '12:35', '13:25'],
+        ],
+        'Secundaria' => [
+            ['Clase', '07:45', '08:30'], ['Clase', '08:30', '09:15'], ['Clase', '09:15', '10:00'],
+            ['Recreo', '10:00', '10:20'], ['Clase', '10:20', '11:10'], ['Clase', '11:10', '12:00'],
+            ['Recreo', '12:00', '12:25'], ['Clase', '12:25', '13:10'], ['Clase', '13:10', '13:55'],
+        ],
     ];
 
     public function run(): void
@@ -56,7 +62,6 @@ class HorariosRasSeeder extends Seeder
         $this->asegurarSeccionB($anio);
 
         $docentes = $this->crearDocentes(collect($bloques)->pluck('docente')->filter()->unique());
-        $tutoras = Docente::whereIn('dni', array_values(self::TUTORAS))->whereNotNull('user_id')->pluck('user_id', 'dni');
         $cursos = [];
 
         $porSeccion = collect($bloques)->groupBy(fn ($b) => $b['grado'] . '|' . $b['seccion']);
@@ -69,7 +74,6 @@ class HorariosRasSeeder extends Seeder
                 $this->command?->warn("No existe la seccion {$clave}");
                 continue;
             }
-            $tutora = $tutoras[self::TUTORAS[$clave] ?? ''] ?? null;
 
             foreach ($periodos as $periodo) {
                 Horario::where('seccion_id', $seccion->id)
@@ -78,17 +82,20 @@ class HorariosRasSeeder extends Seeder
                 $cursosSeccion = [];
                 foreach ($items as $b) {
                     $cursos[$b['curso']] ??= Curso::firstOrCreate(['nombre' => $b['curso']])->id;
-                    $docenteId = $b['docente'] ? ($docentes[$b['docente']] ?? null) : $tutora;
-                    Horario::create([
-                        'anio_escolar_id' => $anio->id,
-                        'periodo_academico_id' => $periodo->id,
-                        'seccion_id' => $seccion->id,
-                        'curso_id' => $cursos[$b['curso']],
-                        'docente_id' => $docenteId,
-                        'dia_semana' => ucfirst($b['dia']),
-                        'hora_inicio' => $b['ini'] . ':00',
-                        'hora_fin' => $b['fin'] . ':00',
-                    ]);
+                    $docenteId = $b['docente'] ? ($docentes[$b['docente']] ?? null) : null;
+                    // Un bloque de 90 min ocupa dos bloques de 45: una fila por bloque, como la grilla del colegio.
+                    foreach ($this->partirEnBloques($b['nivel'], $b['ini'], $b['fin']) as [$ini, $fin]) {
+                        Horario::create([
+                            'anio_escolar_id' => $anio->id,
+                            'periodo_academico_id' => $periodo->id,
+                            'seccion_id' => $seccion->id,
+                            'curso_id' => $cursos[$b['curso']],
+                            'docente_id' => $docenteId,
+                            'dia_semana' => ucfirst($b['dia']),
+                            'hora_inicio' => $ini . ':00',
+                            'hora_fin' => $fin . ':00',
+                        ]);
+                    }
                     $cursosSeccion[$cursos[$b['curso']]][] = $docenteId;
                 }
 
@@ -117,20 +124,31 @@ class HorariosRasSeeder extends Seeder
         }
     }
 
-    /** Horas de clase de cada nivel segun los cuadros del colegio. */
+    /** Jornada de cada nivel segun los cuadros del colegio (hora de ingreso y bloques de clase). */
     private function ajustarHorariosEscolares(): void
     {
         $niveles = [
-            // Inicial: clases de 45 min desde las 9:15, recreo 10:45-11:30
-            'Inicial' => ['hora_inicio' => '09:15:00', 'duracion_clase_min' => 45, 'recreo_min' => 45, 'clases_por_dia' => 4, 'recreo_despues_de' => 2],
-            // Primaria: bloques de 90 min desde las 8:00, recreo 9:30-9:45
-            'Primaria' => ['hora_inicio' => '08:00:00', 'duracion_clase_min' => 90, 'recreo_min' => 15, 'clases_por_dia' => 3, 'recreo_despues_de' => 1],
-            // Secundaria: clases de 45 min desde las 7:45, recreo 10:00-10:20
-            'Secundaria' => ['hora_inicio' => '07:45:00', 'duracion_clase_min' => 45, 'recreo_min' => 20, 'clases_por_dia' => 8, 'recreo_despues_de' => 3],
+            'Inicial' => ['hora_inicio' => '08:30:00', 'duracion_clase_min' => 45, 'recreo_min' => 45, 'clases_por_dia' => 4, 'recreo_despues_de' => 2],
+            'Primaria' => ['hora_inicio' => '07:45:00', 'duracion_clase_min' => 45, 'recreo_min' => 15, 'clases_por_dia' => 6, 'recreo_despues_de' => 2],
+            'Secundaria' => ['hora_inicio' => '07:30:00', 'duracion_clase_min' => 45, 'recreo_min' => 20, 'clases_por_dia' => 7, 'recreo_despues_de' => 3],
         ];
         foreach ($niveles as $nivel => $datos) {
-            HorarioEscolar::updateOrCreate(['nivel' => $nivel], $datos);
+            $bloques = array_map(fn ($b) => ['tipo' => $b[0], 'inicio' => $b[1], 'fin' => $b[2]], self::BLOQUES[$nivel]);
+            HorarioEscolar::updateOrCreate(['nivel' => $nivel], $datos + ['bloques' => $bloques]);
         }
+    }
+
+    /** Divide un tramo en los bloques de clase del nivel; si no encaja, queda como una sola fila. */
+    private function partirEnBloques(string $nivel, string $ini, string $fin): array
+    {
+        $partes = [];
+        foreach (self::BLOQUES[$nivel] as [$tipo, $i, $f]) {
+            if ($tipo === 'Clase' && $i >= $ini && $f <= $fin) {
+                $partes[] = [$i, $f];
+            }
+        }
+
+        return $partes && $partes[0][0] === $ini && end($partes)[1] === $fin ? $partes : [[$ini, $fin]];
     }
 
     /** El cuadro de secundaria trae 1ro A y 1ro B; el sistema solo tenia la A. */

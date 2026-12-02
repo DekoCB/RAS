@@ -26,8 +26,8 @@ class HorarioController extends Controller
         [$anios, $anio, $periodos, $periodo] = $this->resolveFiltros($request);
 
         $horarios = $this->horarioQuery($anio, $periodo, $request->user()->id)
-            ->get()
-            ->groupBy('dia_semana');
+            ->get();
+        $horarios = Horario::fusionar($horarios)->groupBy('dia_semana');
 
         return view('docente.horarios.index', compact('horarios', 'anio', 'periodo', 'anios', 'periodos'));
     }
@@ -36,7 +36,7 @@ class HorarioController extends Controller
     {
         [$anios, $anio, $periodos, $periodo] = $this->resolveFiltros($request);
 
-        $horarios = $this->horarioQuery($anio, $periodo, $request->user()->id)->get();
+        $horarios = Horario::fusionar($this->horarioQuery($anio, $periodo, $request->user()->id)->get());
 
         $periodoLabel = $periodo ? $periodo->codigo . ' - ' . $periodo->nombre : '-';
         $headers = ['Anio', 'Periodo', 'Dia', 'Hora inicio', 'Hora fin', 'Curso', 'Seccion', 'Nivel/Grado'];

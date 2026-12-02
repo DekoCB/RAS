@@ -403,34 +403,8 @@
         <div class="row g-4 mt-1">
             @forelse ($horarios as $horario)
             @php
-                $inicio = \Illuminate\Support\Carbon::parse($horario->hora_inicio);
-                $duracion = (int) $horario->duracion_clase_min;
-                $recreo = (int) $horario->recreo_min;
-                $clases = (int) $horario->clases_por_dia;
-                $recreoDespues = (int) ($horario->recreo_despues_de ?? 0);
-                $slots = [];
-                $cursor = $inicio->copy();
-
-                for ($i = 1; $i <= $clases; $i++) {
-                    $finClase = $cursor->copy()->addMinutes($duracion);
-                    $slots[] = [
-                        'tipo' => 'Clase ' . $i,
-                        'inicio' => $cursor->format('H:i'),
-                        'fin' => $finClase->format('H:i'),
-                    ];
-                    $cursor = $finClase;
-
-                    if ($recreo > 0 && $recreoDespues === $i) {
-                        $finRecreo = $cursor->copy()->addMinutes($recreo);
-                        $slots[] = [
-                            'tipo' => 'Recreo',
-                            'inicio' => $cursor->format('H:i'),
-                            'fin' => $finRecreo->format('H:i'),
-                        ];
-                        $cursor = $finRecreo;
-                    }
-                }
-                $finJornada = $cursor->format('H:i');
+                $slots = $horario->slots();
+                $finJornada = end($slots)['fin'] ?? '';
                 $dias = ['Lunes', 'Martes', 'Mi&eacute;rcoles', 'Jueves', 'Viernes'];
                 $diasProgramacion = [
                     ['key' => 'Lunes', 'label' => 'Lunes'],
@@ -446,7 +420,7 @@
                         <div class="card-header d-flex justify-content-between align-items-center">
                             <div>
                                 <h6 class="mb-0">{{ $horario->nivel }}</h6>
-                                <small class="text-muted">Jornada: {{ $inicio->format('H:i') }} - {{ $finJornada }}</small>
+                                <small class="text-muted">Jornada: {{ $slots[0]['inicio'] ?? '' }} - {{ $finJornada }}</small>
                             </div>
                             <span class="badge bg-primary">{{ $clases }} clases</span>
                         </div>

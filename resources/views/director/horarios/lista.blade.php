@@ -305,32 +305,9 @@
                         );
                         $nivelHorario = $seccionActual?->grado?->nivel;
                         $horarioNivel = $nivelHorario ? $horariosEscolares->get($nivelHorario) : null;
-                        $recreoSlot = null;
-
-                        if ($horarioNivel && (int) $horarioNivel->recreo_min > 0) {
-                            $inicio = \Illuminate\Support\Carbon::parse($horarioNivel->hora_inicio);
-                            $duracion = (int) $horarioNivel->duracion_clase_min;
-                            $recreo = (int) $horarioNivel->recreo_min;
-                            $clases = (int) $horarioNivel->clases_por_dia;
-                            $recreoDespues = (int) $horarioNivel->recreo_despues_de;
-                            if ($recreoDespues <= 0) {
-                                $recreoDespues = min(2, max($clases - 1, 1));
-                            }
-                            $cursor = $inicio->copy();
-
-                            for ($i = 1; $i <= $clases; $i++) {
-                                $finClase = $cursor->copy()->addMinutes($duracion);
-                                if ($recreoDespues === $i) {
-                                    $finRecreo = $finClase->copy()->addMinutes($recreo);
-                                    $recreoSlot = [
-                                        'inicio' => $finClase->format('H:i'),
-                                        'fin' => $finRecreo->format('H:i'),
-                                    ];
-                                    break;
-                                }
-                                $cursor = $finClase;
-                            }
-                        }
+                        $recreos = $horarioNivel
+                            ? array_values(array_filter($horarioNivel->slots(), fn ($sl) => $sl['tipo'] === 'Recreo'))
+                            : [];
 
                         $horariosPorDia = $items->groupBy('dia_semana');
                     @endphp
@@ -351,7 +328,7 @@
                                                 ])
                                                 ->values();
 
-                                            if (!empty($recreoSlot)) {
+                                            foreach ($recreos as $recreoSlot) {
                                                 $eventos->push([
                                                     'tipo' => 'Recreo',
                                                     'inicio' => $recreoSlot['inicio'],

@@ -140,7 +140,8 @@ class HorarioEscolarController extends Controller
             }
         }
 
-        $horario->update($data);
+        // Al editar a mano la jornada se vuelve a calcular con estos valores.
+        $horario->update($data + ['bloques' => null]);
 
         $prefix = $this->routePrefix();
         return redirect()
@@ -180,33 +181,7 @@ class HorarioEscolarController extends Controller
 
         $horarioNivel = HorarioEscolar::where('nivel', $data['nivel'])->firstOrFail();
 
-        $inicio = Carbon::parse($horarioNivel->hora_inicio);
-        $duracion = (int) $horarioNivel->duracion_clase_min;
-        $recreo = (int) $horarioNivel->recreo_min;
-        $clases = (int) $horarioNivel->clases_por_dia;
-        $recreoDespues = (int) ($horarioNivel->recreo_despues_de ?? 0);
-        $slots = [];
-        $cursor = $inicio->copy();
-
-        for ($i = 1; $i <= $clases; $i++) {
-            $finClase = $cursor->copy()->addMinutes($duracion);
-            $slots[] = [
-                'tipo' => 'Clase ' . $i,
-                'inicio' => $cursor->format('H:i'),
-                'fin' => $finClase->format('H:i'),
-            ];
-            $cursor = $finClase;
-
-            if ($recreo > 0 && $recreoDespues === $i) {
-                $finRecreo = $cursor->copy()->addMinutes($recreo);
-                $slots[] = [
-                    'tipo' => 'Recreo',
-                    'inicio' => $cursor->format('H:i'),
-                    'fin' => $finRecreo->format('H:i'),
-                ];
-                $cursor = $finRecreo;
-            }
-        }
+        $slots = $horarioNivel->slots();
 
         $dias = ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes'];
 
@@ -431,6 +406,7 @@ class HorarioEscolarController extends Controller
                 ->orderByRaw("FIELD(dia_semana, 'Lunes','Martes','Miercoles','Jueves','Viernes','Sabado','Domingo')")
                 ->orderBy('hora_inicio')
                 ->get();
+            $horarios = Horario::fusionar($horarios);
         }
 
         $horariosEscolares = HorarioEscolar::all()->keyBy('nivel');
@@ -498,6 +474,7 @@ class HorarioEscolarController extends Controller
             ->orderByRaw("FIELD(dia_semana, 'Lunes','Martes','Miercoles','Jueves','Viernes','Sabado','Domingo')")
             ->orderBy('hora_inicio')
             ->get();
+        $horarios = Horario::fusionar($horarios);
 
         $titulo = 'Horarios';
         if ($anio) {
