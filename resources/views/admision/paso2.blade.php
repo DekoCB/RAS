@@ -70,8 +70,8 @@
 
         <section class="ad-card">
             <div class="ad-card__foot">
-                <a href="{{ route('admision.index') }}" class="ad-btn ad-btn--ghost">
-                    <i data-feather="arrow-left"></i> Volver
+                <a href="{{ route('admision.paso1', $postulante) }}" class="ad-btn ad-btn--ghost">
+                    <i data-feather="arrow-left"></i> Volver al paso 1
                 </a>
                 <button type="submit" class="ad-btn ad-btn--navy">
                     Continuar al paso 3 <i data-feather="arrow-right"></i>

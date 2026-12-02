@@ -84,6 +84,18 @@ class AdmisionController extends Controller
         ]);
     }
 
+    /** Vuelve al paso 1 de una postulacion existente para corregir sus datos. */
+    public function paso1(Postulante $postulante)
+    {
+        return view('admision.paso1', [
+            'postulante' => $postulante,
+            'sedes'      => Sede::where('activo', true)->orderBy('orden')->get(),
+            'grados'     => Grado::orderBy('orden')->get(),
+            'niveles'    => self::NIVELES,
+            'paso'       => 1,
+        ]);
+    }
+
     public function guardarPaso1(Request $request, ?Postulante $postulante = null)
     {
         $data = $this->validarPaso1($request);
@@ -225,7 +237,7 @@ class AdmisionController extends Controller
     {
         return view('admision.paso4', [
             'postulante' => $postulante->load('pagos'),
-            'tarifa'     => $this->tarifaAdmision(),
+            'tarifa'     => $this->tarifaAdmision($postulante),
             'metodos'    => PostulantePago::METODOS,
             'paso'       => 4,
         ]);
@@ -575,9 +587,28 @@ class AdmisionController extends Controller
             ?? AnioEscolar::orderByDesc('id')->firstOrFail();
     }
 
-    private function tarifaAdmision(): float
+    /**
+     * Monto predeterminado del derecho de admision: tarifa del nivel del
+     * postulante para el anio de la postulacion; si no existe, el monto base
+     * del concepto. El registro de pago lo deja editable.
+     */
+    private function tarifaAdmision(?Postulante $postulante = null): float
     {
-        return (float) (ConceptoPago::where('tipo', 'admision')->value('monto_base') ?? 0);
+        $concepto = ConceptoPago::where('tipo', 'admision')->first();
+        if (!$concepto) {
+            return 0.0;
+        }
+
+        $tarifa = null;
+        if ($postulante) {
+            $tarifa = \App\Models\Tarifa::where('concepto_pago_id', $concepto->id)
+                ->where('anio_escolar_id', $postulante->anio_escolar_id)
+                ->where('nivel', $postulante->nivel)
+                ->where('activo', true)
+                ->value('monto');
+        }
+
+        return (float) ($tarifa ?? $concepto->monto_base ?? 0);
     }
 
     private function borrarArchivo(?string $ruta): void

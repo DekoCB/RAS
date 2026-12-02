@@ -30,23 +30,16 @@ class InstitucionSeeder extends Seeder
         $institucion = Institucion::firstOrNew([]);
 
         $institucion->fill([
-            'nombre'  => 'R.A.S',
+            'nombre'  => 'Real American School',
             'sigla'   => 'R.A.S',
-            'lema'    => 'La Real Educación es revelada sobrenaturalmente por la inspiración Divina',
+            'lema'    => 'Excelencia académica y formación en valores',
             'ciudad'  => 'Arequipa',
-            'vision'  => 'Desarrollar el potencial de los estudiantes desde la infancia, formando líderes '
-                . 'con visión de desarrollo sostenible y apertura al mundo globalizado, a través de proyectos '
-                . 'productivos con identidad creativa, intercultural, ambientalista, emprendedora y espiritual, '
-                . 'con un alto índice de calidad pedagógica y uso de la ciencia y la tecnología moderna. '
-                . 'El colegio busca consolidarse como institución líder de la zona norte de Arequipa, brindando '
-                . 'una educación integral preuniversitaria basada en la formación bíblica, orientada a formar '
-                . 'estudiantes líderes, íntegros y justos para el servicio de Cristo Jesús y la sociedad.',
-            'mision'  => 'Preparar una generación de líderes tomando como modelo a Jesucristo, formando '
-                . 'estudiantes íntegros y justos sostenidos en la fe bíblica. Ofrecer una educación íntegra, '
-                . 'innovadora y de calidad, capaz de desarrollar las áreas del saber en un proceso personalizado, '
-                . 'investigativo, social y ecológico, contribuyendo a la conservación del medio ambiente, al '
-                . 'desarrollo de una familia unida e íntegra, y a una sociedad solidaria en el marco de la '
-                . 'justicia y la paz.',
+            'vision'  => 'Somos un Colegio científico humanista que ofrece un servicio educativo con fuerte énfasis '
+                . 'en la exigencia académica y en la formación en valores.',
+            'mision'  => 'Aspiramos a ser un colegio de excelencia, que privilegia una educación integral que potencia '
+                . 'talentos intelectuales, artísticos y deportivos. Queremos cultivar ambientes de armonía y sana '
+                . 'convivencia en un marco de inclusión, con docentes de excelencia que desarrollen competencias y '
+                . 'aporten herramientas innovadoras para la formación integral de nuestros estudiantes.',
             'telefono_central'     => '908 857 347',
             'telefono_secundaria'  => '958 683 851',
             'telefono_adicional'   => '910 087 346',
@@ -66,7 +59,7 @@ class InstitucionSeeder extends Seeder
     private function valores(): void
     {
         $valores = [
-            ['Obediencia', 'Se inicia en la Biblia; saber oír y poner en práctica la integridad.'],
+            ['Obediencia', 'Saber oír y poner en práctica la integridad.'],
             ['Responsabilidad', 'Responder por los actos generados en la toma de decisiones, previniendo los efectos del propio comportamiento.'],
             ['Disciplina', 'Dirigir y regular las acciones de la institución conforme al marco jurídico y las políticas institucionales y estatales.'],
             ['Respeto', 'Fomentar el reconocimiento de la dignidad e integridad de las personas y de la diversidad de pensamiento.'],

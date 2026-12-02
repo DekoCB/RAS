@@ -34,10 +34,11 @@ class NotasController extends Controller
             ->orderBy('anio_escolar_id')
             ->orderBy('orden')
             ->get();
-        $periodos = ['Mensual 1', 'Bimestre 1', 'Mensual 2', 'Bimestre 2'];
+        $periodos = AnioEscolar::evaluacionesDe(AnioEscolar::where('activo', true)->value('id'));
+        $evaluacionesPorAnio = $anios->mapWithKeys(fn ($a) => [$a->id => $a->evaluaciones()])->all();
 
         return view('director.notas.cierre', compact(
-            'anios', 'cursos', 'secciones', 'periodos', 'periodosAcademicos'
+            'anios', 'cursos', 'secciones', 'periodos', 'periodosAcademicos', 'evaluacionesPorAnio'
         ));
     }
 

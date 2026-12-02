@@ -40,45 +40,46 @@
             </div>
         </div>
 
-        <form method="POST" action="{{ route('admision.paso1.guardar') }}">
+        <form method="POST" action="{{ $postulante->exists ? route('admision.paso1.actualizar', $postulante) : route('admision.paso1.guardar') }}">
             @csrf
+            @if ($postulante->exists) @method('PUT') @endif
             <div class="ad-card__body ad-grid">
                 <div class="ad-field c-4">
                     <label for="nombres">Nombres</label>
                     <input id="nombres" type="text" name="nombres" class="ad-input" required maxlength="120"
-                           value="{{ old('nombres') }}" autofocus>
+                           value="{{ old('nombres', $postulante->nombres) }}" autofocus>
                 </div>
                 <div class="ad-field c-4">
                     <label for="apellidos">Apellidos</label>
                     <input id="apellidos" type="text" name="apellidos" class="ad-input" required maxlength="120"
-                           value="{{ old('apellidos') }}">
+                           value="{{ old('apellidos', $postulante->apellidos) }}">
                 </div>
                 <div class="ad-field c-2">
                     <label for="dni">DNI</label>
-                    <input id="dni" type="text" name="dni" class="ad-input" maxlength="20" value="{{ old('dni') }}">
+                    <input id="dni" type="text" name="dni" class="ad-input" maxlength="20" value="{{ old('dni', $postulante->dni) }}">
                 </div>
                 <div class="ad-field c-2">
                     <label for="sexo">Sexo</label>
                     <select id="sexo" name="sexo" class="ad-select">
                         <option value="">--</option>
-                        <option value="M" @selected(old('sexo') === 'M')>Masculino</option>
-                        <option value="F" @selected(old('sexo') === 'F')>Femenino</option>
+                        <option value="M" @selected(old('sexo', $postulante->sexo) === 'M')>Masculino</option>
+                        <option value="F" @selected(old('sexo', $postulante->sexo) === 'F')>Femenino</option>
                     </select>
                 </div>
 
                 <div class="ad-field c-3">
                     <label for="fecha_nacimiento">Fecha de nacimiento</label>
                     <input id="fecha_nacimiento" type="date" name="fecha_nacimiento" class="ad-input"
-                           value="{{ old('fecha_nacimiento') }}">
+                           value="{{ old('fecha_nacimiento', optional($postulante->fecha_nacimiento)->format('Y-m-d')) }}">
                 </div>
                 <div class="ad-field c-5">
                     <label for="direccion">Direccion</label>
-                    <input id="direccion" type="text" name="direccion" class="ad-input" value="{{ old('direccion') }}">
+                    <input id="direccion" type="text" name="direccion" class="ad-input" value="{{ old('direccion', $postulante->direccion) }}">
                 </div>
                 <div class="ad-field c-4">
                     <label for="colegio_procedencia">Colegio de procedencia</label>
                     <input id="colegio_procedencia" type="text" name="colegio_procedencia" class="ad-input"
-                           value="{{ old('colegio_procedencia') }}">
+                           value="{{ old('colegio_procedencia', $postulante->colegio_procedencia) }}">
                 </div>
 
                 <div class="ad-field c-4">
@@ -86,7 +87,7 @@
                     <select id="sede_id" name="sede_id" class="ad-select">
                         <option value="">Sin definir</option>
                         @foreach ($sedes as $sede)
-                            <option value="{{ $sede->id }}" @selected(old('sede_id') == $sede->id)>
+                            <option value="{{ $sede->id }}" @selected(old('sede_id', $postulante->sede_id) == $sede->id)>
                                 {{ $sede->nombre }} ({{ implode(', ', $sede->niveles ?? []) }})
                             </option>
                         @endforeach
@@ -96,7 +97,7 @@
                     <label for="nivel">Nivel</label>
                     <select id="nivel" name="nivel" class="ad-select" required>
                         @foreach ($niveles as $n)
-                            <option value="{{ $n }}" @selected(old('nivel') === $n)>{{ $n }}</option>
+                            <option value="{{ $n }}" @selected(old('nivel', $postulante->nivel) === $n)>{{ $n }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -106,7 +107,7 @@
                         <option value="">Sin definir</option>
                         @foreach ($grados as $g)
                             <option value="{{ $g->id }}" data-nivel="{{ $g->nivel }}"
-                                    @selected(old('grado_id') == $g->id)>{{ $g->nombre }}</option>
+                                    @selected(old('grado_id', $postulante->grado_id) == $g->id)>{{ $g->nombre }}</option>
                         @endforeach
                     </select>
                 </div>

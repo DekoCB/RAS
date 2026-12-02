@@ -59,7 +59,9 @@
                 <div class="ad-field c-2">
                     <label for="monto">Monto (S/)</label>
                     <input id="monto" type="number" step="0.01" min="0" name="monto" class="ad-input" required
-                           value="{{ old('monto', $tarifa) }}">
+                           value="{{ old('monto', number_format($tarifa, 2, '.', '')) }}" data-predeterminado="{{ number_format($tarifa, 2, '.', '') }}">
+                    <small style="font-size:.74rem;color:#64748b">Predeterminado: S/ {{ number_format($tarifa, 2) }}.
+                        <a href="#" onclick="var m=document.getElementById('monto');m.value=m.dataset.predeterminado;return false;">Restablecer</a></small>
                 </div>
                 <div class="ad-field c-2">
                     <label for="metodo">Metodo de pago</label>

@@ -2,12 +2,12 @@
 
 @php
     // Se prefiere el archivo real si existe; si no, cae al escudo SVG.
-    // Basta con dejar el logo en public/images/logo-ras.svg para reemplazarlo.
+    // Basta con dejar el logo en public/images/logo-ras.png para reemplazarlo.
     $candidatos = [
-        'images/logo-ras.svg',
+        'images/logo-ras.png',
     ];
 
-    $ruta = 'images/logo-ras.svg';
+    $ruta = 'images/logo-ras.png';
     foreach ($candidatos as $candidato) {
         if (is_file(public_path($candidato))) {
             $ruta = $candidato;

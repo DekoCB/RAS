@@ -611,6 +611,66 @@
                             </div>
                         </form>
 
+                        @if ($anio && $periodo && $seccion)
+                            @php($todosLosCursos = \App\Models\Curso::orderBy('nombre')->get())
+                            <div class="mt-4 p-3 border rounded" style="background:#f7f8fc;">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <h6 class="mb-0">Cursos de {{ $seccion->grado?->nombre }} {{ $seccion->nombre }}</h6>
+                                    <small class="text-muted">Agrega aqu&iacute; los cursos que se dictan en esta secci&oacute;n.</small>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    @forelse ($cursos as $cursoItem)
+                                        <form method="POST" action="{{ route($rp . 'horarios.cursos.quitar') }}" class="d-inline">
+                                            @csrf
+                                            <input type="hidden" name="nivel" value="{{ $nivel }}">
+                                            <input type="hidden" name="anio_escolar_id" value="{{ $anio->id }}">
+                                            <input type="hidden" name="periodo_academico_id" value="{{ $periodo->id }}">
+                                            <input type="hidden" name="seccion_id" value="{{ $seccion->id }}">
+                                            <input type="hidden" name="curso_id" value="{{ $cursoItem->id }}">
+                                            <span class="badge bg-primary d-inline-flex align-items-center gap-2" style="font-size:.85rem;font-weight:600;">
+                                                {{ $cursoItem->nombre }}
+                                                <button type="submit" class="btn-close btn-close-white" style="font-size:.6rem;" title="Quitar curso" onclick="return confirm('Quitar este curso de la secci&oacute;n? Se borran sus bloques de horario.')"></button>
+                                            </span>
+                                        </form>
+                                    @empty
+                                        <span class="text-muted small">Todav&iacute;a no hay cursos en esta secci&oacute;n.</span>
+                                    @endforelse
+                                </div>
+                                <form method="POST" action="{{ route($rp . 'horarios.cursos.agregar') }}" class="row g-2 align-items-end">
+                                    @csrf
+                                    <input type="hidden" name="nivel" value="{{ $nivel }}">
+                                    <input type="hidden" name="anio_escolar_id" value="{{ $anio->id }}">
+                                    <input type="hidden" name="periodo_academico_id" value="{{ $periodo->id }}">
+                                    <input type="hidden" name="seccion_id" value="{{ $seccion->id }}">
+                                    <div class="col-md-4">
+                                        <label class="form-label small mb-1">Curso existente</label>
+                                        <select name="curso_id" class="form-select form-select-sm">
+                                            <option value="">— Elegir —</option>
+                                            @foreach ($todosLosCursos->whereNotIn('id', $cursos->pluck('id')) as $c)
+                                                <option value="{{ $c->id }}">{{ $c->nombre }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small mb-1">o curso nuevo</label>
+                                        <input type="text" name="curso_nuevo" class="form-control form-control-sm" maxlength="120" placeholder="Ej. Rob&oacute;tica">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small mb-1">Docente (opcional)</label>
+                                        <select name="docente_id" class="form-select form-select-sm">
+                                            <option value="">— Sin docente —</option>
+                                            @foreach ($docentes as $d)
+                                                <option value="{{ $d->id }}">{{ $d->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2 d-grid">
+                                        <button type="submit" class="btn btn-sm btn-primary">A&ntilde;adir curso</button>
+                                    </div>
+                                </form>
+                            </div>
+                        @endif
+
                         @if (!$anio)
                             <div class="alert alert-info mt-3 mb-0">
                                 No hay a&ntilde;os escolares disponibles.
@@ -625,7 +685,7 @@
                             </div>
                         @elseif ($cursos->isEmpty())
                             <div class="alert alert-warning mt-3 mb-0">
-                                Esta secci&oacute;n no tiene cursos asignados para el periodo seleccionado.
+                                Esta secci&oacute;n no tiene cursos asignados para el periodo seleccionado. Usa &ldquo;A&ntilde;adir curso&rdquo; arriba para agregarlos.
                             </div>
                         @else
                             <form method="POST" action="{{ route($rp . 'horarios.programar') }}" class="mt-4">

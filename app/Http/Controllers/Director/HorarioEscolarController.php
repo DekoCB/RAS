@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Director;
 
 use App\Http\Controllers\Controller;
 use App\Models\AnioEscolar;
+use App\Models\Curso;
 use App\Models\Horario;
 use App\Models\HorarioEscolar;
 use App\Models\PeriodoAcademico;
@@ -279,6 +280,96 @@ class HorarioEscolarController extends Controller
                 'seccion_id' => $seccion->id,
             ])
             ->with('status', 'Horario guardado correctamente.');
+    }
+
+    /** Agrega un curso (existente o nuevo) a la seccion para el periodo elegido. */
+    public function agregarCurso(Request $request)
+    {
+        $data = $request->validate([
+            'nivel' => ['required', 'in:Inicial,Primaria,Secundaria'],
+            'anio_escolar_id' => ['required', 'exists:anios_escolares,id'],
+            'periodo_academico_id' => ['required', 'exists:periodos_academicos,id'],
+            'seccion_id' => ['required', 'exists:secciones,id'],
+            'curso_id' => ['nullable', 'integer', 'exists:cursos,id'],
+            'curso_nuevo' => ['nullable', 'string', 'max:120'],
+            'docente_id' => ['nullable', 'integer', 'exists:users,id'],
+        ]);
+
+        $nombreNuevo = trim((string) ($data['curso_nuevo'] ?? ''));
+        if (empty($data['curso_id']) && $nombreNuevo === '') {
+            return back()->withErrors(['curso_id' => 'Elige un curso existente o escribe el nombre de uno nuevo.'])->withInput();
+        }
+
+        $seccion = Seccion::where('anio_escolar_id', $data['anio_escolar_id'])
+            ->where('id', $data['seccion_id'])->firstOrFail();
+
+        if (empty($data['curso_id'])) {
+            $curso = Curso::whereRaw('LOWER(nombre) = ?', [mb_strtolower($nombreNuevo)])->first();
+            if (!$curso) {
+                $max = Curso::where('codigo', 'like', 'CUR-%')->get(['codigo'])
+                    ->map(fn ($c) => (int) preg_replace('/\D/', '', (string) $c->codigo))->max() ?? 0;
+                $curso = Curso::create([
+                    'nombre' => $nombreNuevo,
+                    'codigo' => 'CUR-' . str_pad((string) ($max + 1), 6, '0', STR_PAD_LEFT),
+                ]);
+            }
+        } else {
+            $curso = Curso::findOrFail($data['curso_id']);
+        }
+
+        $yaExiste = $seccion->cursos()
+            ->wherePivot('anio_escolar_id', $data['anio_escolar_id'])
+            ->wherePivot('periodo_academico_id', $data['periodo_academico_id'])
+            ->where('cursos.id', $curso->id)->exists();
+
+        if (!$yaExiste) {
+            $seccion->cursos()->attach($curso->id, [
+                'anio_escolar_id' => $data['anio_escolar_id'],
+                'periodo_academico_id' => $data['periodo_academico_id'],
+                'docente_id' => $data['docente_id'] ?? null,
+            ]);
+        }
+
+        return $this->volverAProgramacion($data)
+            ->with('status', $yaExiste ? 'Ese curso ya estaba en la seccion.' : 'Curso "' . $curso->nombre . '" agregado a la seccion.');
+    }
+
+    /** Quita un curso de la seccion (y sus bloques de horario) para el periodo. */
+    public function quitarCurso(Request $request)
+    {
+        $data = $request->validate([
+            'nivel' => ['required', 'in:Inicial,Primaria,Secundaria'],
+            'anio_escolar_id' => ['required', 'exists:anios_escolares,id'],
+            'periodo_academico_id' => ['required', 'exists:periodos_academicos,id'],
+            'seccion_id' => ['required', 'exists:secciones,id'],
+            'curso_id' => ['required', 'integer', 'exists:cursos,id'],
+        ]);
+
+        \DB::table('seccion_curso')
+            ->where('anio_escolar_id', $data['anio_escolar_id'])
+            ->where('periodo_academico_id', $data['periodo_academico_id'])
+            ->where('seccion_id', $data['seccion_id'])
+            ->where('curso_id', $data['curso_id'])
+            ->delete();
+
+        Horario::where('anio_escolar_id', $data['anio_escolar_id'])
+            ->where('periodo_academico_id', $data['periodo_academico_id'])
+            ->where('seccion_id', $data['seccion_id'])
+            ->where('curso_id', $data['curso_id'])
+            ->delete();
+
+        return $this->volverAProgramacion($data)->with('status', 'Curso quitado de la seccion.');
+    }
+
+    private function volverAProgramacion(array $data)
+    {
+        return redirect()->route($this->routePrefix() . 'horarios.index', [
+            'nivel' => $data['nivel'],
+            'paso' => 2,
+            'anio_escolar_id' => $data['anio_escolar_id'],
+            'periodo_academico_id' => $data['periodo_academico_id'],
+            'seccion_id' => $data['seccion_id'],
+        ]);
     }
 
     public function lista(Request $request)

@@ -16,7 +16,7 @@
         @php
             $hecho = $numero < $paso;
             $ahora = $numero === $paso;
-            $enlazable = $stepperExiste && $numero >= 2 && $numero <= $stepperAlcanzado && !$ahora;
+            $enlazable = $stepperExiste && $numero >= 1 && $numero <= $stepperAlcanzado && !$ahora;
             $clase = $ahora ? 'is-now' : ($hecho ? 'is-done' : '');
         @endphp
         @if ($enlazable)

@@ -711,8 +711,20 @@
         return json;
     }
 
+    // ── Evaluaciones según el tipo del año (bimestres o trimestres) ───────────
+    const EVALUACIONES_POR_ANIO = @json($evaluacionesPorAnio);
+    function actualizarEvaluaciones() {
+        const lista = EVALUACIONES_POR_ANIO[$('anioSelect').value];
+        if (!lista) return;
+        const sel = $('periodoSelect');
+        const actual = sel.value;
+        sel.innerHTML = lista.map(n => `<option value="${n}">${n}</option>`).join('');
+        if (lista.includes(actual)) sel.value = actual;
+    }
+
     // ── Filtrado de periodos académicos por año ────────────────────────────────
     function filtrarPeriodos() {
+        actualizarEvaluaciones();
         const anioId = $('anioSelect').value;
         const opts   = $('periodoAcademicoSelect').querySelectorAll('option');
         let primero  = true;
@@ -820,7 +832,7 @@
 
         // Tabla de detalle
         if (!stats.detalle || stats.detalle.length === 0) {
-            $('cnTablaBody').innerHTML = `<tr><td colspan="8" class="text-center py-4 text-muted">No hay asignaciones de cursos para los filtros seleccionados.</td></tr>`;
+            $('cnTablaBody').innerHTML = `<tr><td colspan="8" class="text-center py-4 text-muted">No hay cursos asignados a las secciones para los filtros seleccionados. Agrégalos desde <a href="{{ route(auth()->user()->hasRole('SuperAdmin') ? 'admin-sistema.horarios.index' : 'director.horarios.index') }}">Horarios</a> (paso 2, “Añadir curso”).</td></tr>`;
         } else {
             $('cnTablaBody').innerHTML = stats.detalle.map(d => `
                 <tr>

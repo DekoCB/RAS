@@ -24,12 +24,7 @@ class NotaController extends Controller
         $periodoAcademicoId = null;
         $periodosAcademicos = collect();
 
-        $periodos = [
-            'Mensual 1',
-            'Bimestre 1',
-            'Mensual 2',
-            'Bimestre 2',
-        ];
+        $periodos = AnioEscolar::evaluacionesPara(AnioEscolar::where('activo', true)->value('tipo_periodo'));
 
         $cursosNotas = collect();
 
@@ -204,7 +199,7 @@ class NotaController extends Controller
         $user = $request->user();
         $estudiante = $user ? Estudiante::where('user_id', $user->id)->firstOrFail() : abort(403);
 
-        $periodos = ['Mensual 1', 'Bimestre 1', 'Mensual 2', 'Bimestre 2'];
+        $periodos = AnioEscolar::evaluacionesDe((int) $request->anio_escolar_id);
 
         // Todas las notas del alumno para ese año + periodo académico
         $notas = Nota::where('estudiante_id', $estudiante->id)

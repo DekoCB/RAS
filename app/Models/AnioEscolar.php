@@ -30,6 +30,51 @@ class AnioEscolar extends Model
             ->first();
     }
 
+    public const TIPO_BIMESTRE = 'bimestre';
+    public const TIPO_TRIMESTRE = 'trimestre';
+
+    /** Cantidad de bimestres/trimestres segun la modalidad del anio. */
+    public function cantidadEtapas(): int
+    {
+        return $this->tipo_periodo === self::TIPO_TRIMESTRE ? 3 : 4;
+    }
+
+    public function etiquetaEtapa(): string
+    {
+        return $this->tipo_periodo === self::TIPO_TRIMESTRE ? 'Trimestre' : 'Bimestre';
+    }
+
+    /**
+     * Nombres de evaluacion (notas.periodo) que maneja el anio: una mensual
+     * previa a cada bimestre/trimestre. Bimestres: Mensual 1, Bimestre 1,
+     * Mensual 2, Bimestre 2, ... ; Trimestres: Mensual 1, Trimestre 1, ...
+     */
+    public static function evaluacionesPara(?string $tipo): array
+    {
+        $etapa = $tipo === self::TIPO_TRIMESTRE ? 'Trimestre' : 'Bimestre';
+        $cantidad = $tipo === self::TIPO_TRIMESTRE ? 3 : 2;
+        $lista = [];
+        for ($i = 1; $i <= $cantidad; $i++) {
+            $lista[] = 'Mensual ' . $i;
+            $lista[] = $etapa . ' ' . $i;
+        }
+
+        return $lista;
+    }
+
+    public function evaluaciones(): array
+    {
+        return static::evaluacionesPara($this->tipo_periodo);
+    }
+
+    /** Union de evaluaciones de todos los tipos usados (para filtros sin anio). */
+    public static function evaluacionesDe(?int $anioId): array
+    {
+        $anio = $anioId ? static::find($anioId) : null;
+
+        return static::evaluacionesPara($anio?->tipo_periodo);
+    }
+
     public function secciones(): HasMany
     {
         return $this->hasMany(Seccion::class);

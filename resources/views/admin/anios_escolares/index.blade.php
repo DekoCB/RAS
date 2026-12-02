@@ -78,8 +78,9 @@
                                     @endif
                                 </td>
                                 <td>
+                                    <span class="badge bg-info text-dark mb-1">{{ $anio->tipo_periodo === 'trimestre' ? 'Por trimestres' : 'Por bimestres' }}</span>
                                     @if ($anio->bimestres->isEmpty())
-                                        <span class="text-muted">Sin bimestres</span>
+                                        <span class="text-muted">Sin etapas</span>
                                     @else
                                         <ul class="list-unstyled mb-0">
                                             @foreach ($anio->bimestres as $bimestre)
@@ -222,38 +223,48 @@
                         </div>
 
                         <hr class="my-4 jp-ano-divider">
-                        <h6 class="mb-3 jp-ano-section-title">Bimestres</h6>
-                        <div class="row g-3">
+                        <h6 class="mb-2 jp-ano-section-title">Organizacion del ano</h6>
+                        <div class="mb-3 d-flex flex-wrap gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="tipo_periodo" id="tipoBimestre" value="bimestre" checked>
+                                <label class="form-check-label" for="tipoBimestre">Por bimestres (4 etapas)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="tipo_periodo" id="tipoTrimestre" value="trimestre">
+                                <label class="form-check-label" for="tipoTrimestre">Por trimestres (3 etapas)</label>
+                            </div>
+                        </div>
+                        <div class="row g-3" id="etapasRow">
                             <div class="col-md-6">
-                                <label class="form-label">Bimestre 1 inicio</label>
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 1 inicio</label>
                                 <input type="date" name="bimestre_1_inicio" class="form-control" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Bimestre 1 fin</label>
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 1 fin</label>
                                 <input type="date" name="bimestre_1_fin" class="form-control" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Bimestre 2 inicio</label>
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 2 inicio</label>
                                 <input type="date" name="bimestre_2_inicio" class="form-control" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Bimestre 2 fin</label>
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 2 fin</label>
                                 <input type="date" name="bimestre_2_fin" class="form-control" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Bimestre 3 inicio</label>
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 3 inicio</label>
                                 <input type="date" name="bimestre_3_inicio" class="form-control" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Bimestre 3 fin</label>
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 3 fin</label>
                                 <input type="date" name="bimestre_3_fin" class="form-control" required>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Bimestre 4 inicio</label>
+                            <div class="col-md-6" id="etapa4Campos">
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 4 inicio</label>
                                 <input type="date" name="bimestre_4_inicio" class="form-control" required>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Bimestre 4 fin</label>
+                            <div class="col-md-6" data-etapa4="1">
+                                <label class="form-label"><span class="etapa-label">Bimestre</span> 4 fin</label>
                                 <input type="date" name="bimestre_4_fin" class="form-control" required>
                             </div>
                         </div>
@@ -320,7 +331,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    btnPreset?.addEventListener('click', () => aplicarPreset(true));
+    const etapa4 = [get('bimestre_4_inicio'), get('bimestre_4_fin')];
+    const aplicarTipo = () => {
+        const tri = document.getElementById('tipoTrimestre')?.checked;
+        document.querySelectorAll('.etapa-label').forEach(l => l.textContent = tri ? 'Trimestre' : 'Bimestre');
+        etapa4.forEach(i => { if (!i) return; i.closest('.col-md-6').style.display = tri ? 'none' : ''; i.required = !tri; if (tri) i.value = ''; });
+        if (tri) {
+            const anio = resolverAnio();
+            const t = { 1: [3, 5], 2: [6, 8], 3: [9, 12] };
+            Object.entries(t).forEach(([n, [m1, m2]]) => {
+                const ini = get(`bimestre_${n}_inicio`), fin = get(`bimestre_${n}_fin`);
+                if (ini && !ini.value) ini.value = dateStr(anio, m1, 1);
+                if (fin && !fin.value) fin.value = dateStr(anio, m2, endOfMonth(anio, m2));
+            });
+        }
+    };
+    document.querySelectorAll('input[name=\"tipo_periodo\"]').forEach(r => r.addEventListener('change', aplicarTipo));
+
+    btnPreset?.addEventListener('click', () => { aplicarPreset(true); aplicarTipo(); });
     get('nombre')?.addEventListener('blur', () => aplicarPreset(false));
 });
 </script>

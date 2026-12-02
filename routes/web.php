@@ -151,6 +151,8 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         Route::get('horarios/lista', [HorarioEscolarController::class, 'lista'])->name('horarios.lista');
         Route::get('horarios/lista/excel', [HorarioEscolarController::class, 'listaExcel'])->name('horarios.lista.excel');
         Route::post('horarios/programar', [HorarioEscolarController::class, 'programar'])->name('horarios.programar');
+        Route::post('horarios/cursos', [HorarioEscolarController::class, 'agregarCurso'])->name('horarios.cursos.agregar');
+        Route::post('horarios/cursos/quitar', [HorarioEscolarController::class, 'quitarCurso'])->name('horarios.cursos.quitar');
         Route::post('horarios/{horario}', [HorarioEscolarController::class, 'update'])
             ->whereNumber('horario')
             ->name('horarios.update');
@@ -306,6 +308,8 @@ Route::middleware(['auth', 'role:Director|SuperAdmin'])
         Route::get('horarios/lista/excel', [HorarioEscolarController::class, 'listaExcel'])
             ->name('horarios.lista.excel');
         Route::post('horarios/programar', [HorarioEscolarController::class, 'programar'])->name('horarios.programar');
+        Route::post('horarios/cursos', [HorarioEscolarController::class, 'agregarCurso'])->name('horarios.cursos.agregar');
+        Route::post('horarios/cursos/quitar', [HorarioEscolarController::class, 'quitarCurso'])->name('horarios.cursos.quitar');
         Route::post('horarios/{horario}', [HorarioEscolarController::class, 'update'])
             ->whereNumber('horario')
             ->name('horarios.update');
@@ -657,6 +661,7 @@ Route::middleware(['auth', 'permission:admision.ver'])
             // Asistente de 5 pasos
             Route::get('nuevo', [AdmisionController::class, 'crear'])->name('crear');
             Route::post('nuevo', [AdmisionController::class, 'guardarPaso1'])->name('paso1.guardar');
+            Route::get('{postulante}/paso1', [AdmisionController::class, 'paso1'])->name('paso1');
             Route::put('{postulante}/paso1', [AdmisionController::class, 'guardarPaso1'])->name('paso1.actualizar');
 
             Route::get('{postulante}/paso2', [AdmisionController::class, 'paso2'])->name('paso2');

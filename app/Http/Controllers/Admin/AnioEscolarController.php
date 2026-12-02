@@ -37,8 +37,9 @@ class AnioEscolarController extends Controller
             'bimestre_2_fin' => ['required', 'date', 'after_or_equal:bimestre_2_inicio'],
             'bimestre_3_inicio' => ['required', 'date'],
             'bimestre_3_fin' => ['required', 'date', 'after_or_equal:bimestre_3_inicio'],
-            'bimestre_4_inicio' => ['required', 'date'],
-            'bimestre_4_fin' => ['required', 'date', 'after_or_equal:bimestre_4_inicio'],
+            'tipo_periodo' => ['required', 'in:bimestre,trimestre'],
+            'bimestre_4_inicio' => ['required_if:tipo_periodo,bimestre', 'nullable', 'date'],
+            'bimestre_4_fin' => ['required_if:tipo_periodo,bimestre', 'nullable', 'date', 'after_or_equal:bimestre_4_inicio'],
         ]);
 
         $errores = $this->validarRangosPeriodos($data);
@@ -49,6 +50,7 @@ class AnioEscolarController extends Controller
         DB::transaction(function () use ($data) {
             $anio = AnioEscolar::create([
                 'nombre' => $data['nombre'],
+                'tipo_periodo' => $data['tipo_periodo'],
                 'fecha_inicio' => $data['fecha_inicio'],
                 'fecha_fin' => $data['fecha_fin'],
                 'activo' => false,
@@ -99,12 +101,16 @@ class AnioEscolarController extends Controller
 
             $anio->periodosAcademicos()->createMany($periodos);
 
-            $bimestres = [
-                ['nombre' => 'Bimestre 1', 'fecha_inicio' => $data['bimestre_1_inicio'], 'fecha_fin' => $data['bimestre_1_fin']],
-                ['nombre' => 'Bimestre 2', 'fecha_inicio' => $data['bimestre_2_inicio'], 'fecha_fin' => $data['bimestre_2_fin']],
-                ['nombre' => 'Bimestre 3', 'fecha_inicio' => $data['bimestre_3_inicio'], 'fecha_fin' => $data['bimestre_3_fin']],
-                ['nombre' => 'Bimestre 4', 'fecha_inicio' => $data['bimestre_4_inicio'], 'fecha_fin' => $data['bimestre_4_fin']],
-            ];
+            $etapa = $data['tipo_periodo'] === 'trimestre' ? 'Trimestre' : 'Bimestre';
+            $cantidad = $data['tipo_periodo'] === 'trimestre' ? 3 : 4;
+            $bimestres = [];
+            for ($i = 1; $i <= $cantidad; $i++) {
+                $bimestres[] = [
+                    'nombre' => $etapa . ' ' . $i,
+                    'fecha_inicio' => $data["bimestre_{$i}_inicio"],
+                    'fecha_fin' => $data["bimestre_{$i}_fin"],
+                ];
+            }
 
             foreach ($bimestres as $bimestre) {
                 $anio->bimestres()->create($bimestre);

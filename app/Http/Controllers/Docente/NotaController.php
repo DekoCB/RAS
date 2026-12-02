@@ -39,12 +39,7 @@ class NotaController extends Controller
         $periodo = $request->input('periodo');
         $buscar = trim((string) $request->input('buscar', ''));
 
-        $periodos = [
-            'Mensual 1',
-            'Bimestre 1',
-            'Mensual 2',
-            'Bimestre 2',
-        ];
+        $periodos = AnioEscolar::evaluacionesDe($anioId ? (int) $anioId : null);
 
         $periodosAcademicos = $anioId
             ? PeriodoAcademico::where('anio_escolar_id', $anioId)->orderBy('orden')->get()
@@ -145,12 +140,7 @@ class NotaController extends Controller
         $periodoAcademicoId = $request->input('periodo_academico_id');
         $periodo = $request->input('periodo');
 
-        $periodos = [
-            'Mensual 1',
-            'Bimestre 1',
-            'Mensual 2',
-            'Bimestre 2',
-        ];
+        $periodos = AnioEscolar::evaluacionesDe($anioId ? (int) $anioId : null);
 
         $periodosAcademicos = $anioId
             ? PeriodoAcademico::where('anio_escolar_id', $anioId)->orderBy('orden')->get()

@@ -17,8 +17,8 @@ $dashboardUrl = match(true) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <link rel="icon" type="image/svg+xml" href="{{ url('images/logo-ras.svg') }}">
-    <link rel="apple-touch-icon" href="{{ url('images/logo-ras.svg') }}">
+    <link rel="icon" type="image/png" href="{{ url('images/favicon-ras.png') }}">
+    <link rel="apple-touch-icon" href="{{ url('images/logo-ras.png') }}">
 
     <title>@yield('title', 'Sistema de Raul')</title>
 
