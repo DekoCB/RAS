@@ -73,10 +73,6 @@
                     </span>
                 @endif
             </div>
-
-            @if ($institucion->himno_titulo)
-                <span class="sw-topbar__lema">{{ $institucion->himno_titulo }}</span>
-            @endif
         </div>
     </div>
 
@@ -84,11 +80,7 @@
     <header class="sw-header" id="swHeader">
         <div class="sw-shell">
             <a class="sw-brand" href="#inicio">
-                <x-brand-logo :alt="$nombre" />
-                <span>
-                    <span class="sw-brand__name">{{ $sigla }}</span>
-                    <span class="sw-brand__sub">Institución Educativa Privada</span>
-                </span>
+                <img class="sw-brand__full" src="{{ url('images/logo-ras-horizontal.png') }}" alt="{{ $nombre }}">
             </a>
 
             <nav class="sw-nav" id="swNav">
@@ -144,7 +136,7 @@
                     @foreach ($ordenNiveles as $nivel)
                         <span class="sw-tag">{{ $nivel }}</span>
                     @endforeach
-                    <span class="sw-tag">Formación bíblica</span>
+                    <span class="sw-tag">Formación en valores</span>
                     <span class="sw-tag">Preuniversitario</span>
                 </div>
             </div>
@@ -312,7 +304,7 @@
             <div class="sw-section__head sw-reveal">
                 <span class="sw-eyebrow">Conócenos</span>
                 <h2>Vive la experiencia R.A.S</h2>
-                <p>Fotos, videos y el himno que nos representan como familia {{ $sigla }}.</p>
+                <p>Fotos y videos que nos representan como familia {{ $sigla }}.</p>
             </div>
 
             <div class="sw-tabs sw-reveal" role="tablist">
@@ -330,14 +322,6 @@
                         <path d="m17 10 5-3v10l-5-3"/>
                     </svg>
                     Videos
-                </button>
-                <button class="sw-tab" type="button" data-tab="himno" role="tab" aria-selected="false">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 18V5l12-2v13"/>
-                        <circle cx="6" cy="18" r="3"/>
-                        <circle cx="18" cy="16" r="3"/>
-                    </svg>
-                    Himno
                 </button>
             </div>
 
@@ -389,57 +373,6 @@
                 @endforelse
             </div>
 
-            {{-- Himno --}}
-            <div class="sw-tabpanel" id="tab-himno" role="tabpanel">
-                <div class="sw-himno">
-                    <h3>{{ $institucion->himno_titulo ?: 'Himno R.A.S' }}</h3>
-                    @if ($institucion->himno_autor)
-                        <p class="sw-himno__autor">Letra: {{ $institucion->himno_autor }}</p>
-                    @endif
-
-                    <div class="sw-himno__letra">
-                        <p>
-                            JESUCRISTO El gran maestro, hermoso<br>
-                            Templo del saber, eres Señor y<br>
-                            Maestro guardián de las letras doradas<br>
-                            defendemos con justicia, sabiduría y verdad
-                        </p>
-                        <p class="sw-himno__coro">
-                            ¡¡Adelante R.A.S<br>
-                            Que la meta cerca está<br>
-                            El triunfar es su destino<br>
-                            Generación tras generación<br>
-                            Será la Historia la que Ganará!!
-                        </p>
-                        <p>
-                            Tu nombre R.A.S puesta a gran altura<br>
-                            para que nos pueda guiar, alumbrando<br>
-                            Por el valle oscuro, aunque sea dura<br>
-                            ¡No temeré! A la cumbre sabemos llegar
-                        </p>
-                        <p class="sw-himno__coro">
-                            ¡Adelante! R.A.S<br>
-                            Que la meta cerca está<br>
-                            El triunfar es su destino<br>
-                            Generación tras generación<br>
-                            Será la Historia la que Ganará.
-                        </p>
-                        <p>
-                            ¡Oh! Gran Señor, Mártir del saber,<br>
-                            Lucharemos cuando tu Espíritu<br>
-                            Nos recordará que tu Reino será siempre Primero<br>
-                            Y el futuro así nos juzgará
-                        </p>
-                        <p class="sw-himno__coro">
-                            ¡¡Adelante R.A.S<br>
-                            Que la meta cerca está<br>
-                            El triunfar es su destino<br>
-                            Generación tras generación<br>
-                            Será la Historia la que Ganará!!
-                        </p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -649,18 +582,9 @@
             <div class="sw-footer__grid">
                 <div>
                     <a class="sw-brand" href="#inicio">
-                        <x-brand-logo :alt="$nombre" />
-                        <span>
-                            <span class="sw-brand__name">{{ $sigla }}</span>
-                            <span class="sw-brand__sub">Institución Educativa Privada</span>
-                        </span>
+                        <img class="sw-brand__full" src="{{ url('images/logo-ras-horizontal.png') }}" alt="{{ $nombre }}">
                     </a>
                     <p>{{ $nombre }}@if ($institucion->ciudad) - {{ $institucion->ciudad }}, Perú @endif</p>
-                    @if ($institucion->himno_titulo)
-                        <p style="color:var(--sw-gold-300);font-style:italic;">
-                            {{ $institucion->himno_titulo }}@if ($institucion->himno_autor), letra de {{ $institucion->himno_autor }}@endif
-                        </p>
-                    @endif
                 </div>
 
                 <div>

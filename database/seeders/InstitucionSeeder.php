@@ -48,8 +48,8 @@ class InstitucionSeeder extends Seeder
                 'Primaria'   => '1755172',
                 'Secundaria' => '1799857',
             ],
-            'himno_titulo' => 'Himno R.A.S',
-            'himno_autor'  => 'Dionisio Alejandro Fernández Tanga',
+            'himno_titulo' => null,
+            'himno_autor'  => null,
         ]);
 
         $institucion->save();

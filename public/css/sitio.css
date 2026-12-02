@@ -1678,3 +1678,9 @@ body.sw {
   .sw-ticket__icon { display: none; }
   .sw-doc { break-inside: avoid; }
 }
+
+/* Logo completo (escudo + nombre) */
+.sw-brand img.sw-brand__full, .sw-brand__full { height: 58px; width: auto; display: block; }
+.sw-footer .sw-brand__full { background: #fff; border-radius: 12px; padding: 6px 12px; height: 62px; }
+.sw-brand img.sw-brand__full { border-radius: 0; border: 0; box-shadow: none; padding: 0; background: none; width: auto; height: 58px; }
+.sw-footer .sw-brand img.sw-brand__full { background: #fff; border-radius: 12px; padding: 6px 12px; height: 62px; }

@@ -19,6 +19,14 @@ use Illuminate\Support\Facades\File;
  */
 class SitioWebController extends Controller
 {
+    /** Portada: escena del estudiante; al entrar a la laptop aparece el login. */
+    public function portada(): View
+    {
+        $institucion = Institucion::first() ?? new Institucion(['nombre' => 'Real American School', 'sigla' => 'R.A.S']);
+
+        return view('sitio.portada', compact('institucion'));
+    }
+
     public function inicio(): View
     {
         $institucion = Institucion::first() ?? new Institucion(['nombre' => 'R.A.S']);

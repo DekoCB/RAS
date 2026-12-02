@@ -24,6 +24,15 @@ class LoginRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
+    public function messages(): array
+    {
+        return [
+            'dni.required' => 'Ingresa tu DNI o usuario.',
+            'dni.regex'    => 'Ingresa un DNI o usuario válido (mínimo 4 caracteres, sin símbolos raros).',
+            'password.required' => 'Ingresa tu contraseña.',
+        ];
+    }
+
     public function rules(): array
     {
         return [

@@ -62,11 +62,7 @@
     <header class="sw-header">
         <div class="sw-shell">
             <a class="sw-brand" href="{{ $inicio }}">
-                <x-brand-logo :alt="$nombre" />
-                <span>
-                    <span class="sw-brand__name">{{ $sigla }}</span>
-                    <span class="sw-brand__sub">Institución Educativa Privada</span>
-                </span>
+                <img class="sw-brand__full" src="{{ url('images/logo-ras-horizontal.png') }}" alt="{{ $nombre }}">
             </a>
 
             <nav class="sw-nav" id="swNav">
