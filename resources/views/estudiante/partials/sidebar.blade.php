@@ -46,6 +46,48 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('estudiante.agenda') ? 'active' : '' }}">
+                <a href="{{ route('estudiante.agenda') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="calendar"></i></span>
+                    <span class="pc-mtext">Agenda</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('estudiante.comunicados') ? 'active' : '' }}">
+                <a href="{{ route('estudiante.comunicados') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="bell"></i></span>
+                    <span class="pc-mtext">Comunicados</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('estudiante.incidencias') ? 'active' : '' }}">
+                <a href="{{ route('estudiante.incidencias') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="alert-triangle"></i></span>
+                    <span class="pc-mtext">Incidencias</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('estudiante.citaciones') ? 'active' : '' }}">
+                <a href="{{ route('estudiante.citaciones') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="user-check"></i></span>
+                    <span class="pc-mtext">Citaciones</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('estudiante.reglamento') ? 'active' : '' }}">
+                <a href="{{ route('estudiante.reglamento') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="book-open"></i></span>
+                    <span class="pc-mtext">Reglamento</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('estudiante.perfil') || request()->routeIs('estudiante.password') ? 'active' : '' }}">
+                <a href="{{ route('estudiante.perfil') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="user"></i></span>
+                    <span class="pc-mtext">Mi perfil</span>
+                </a>
+            </li>
+
             <li class="pc-item">
                 <a href="{{ route('logout') }}" class="pc-link"
                     onclick="event.preventDefault(); document.getElementById('logout-form-estudiante').submit();">

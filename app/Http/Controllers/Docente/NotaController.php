@@ -320,6 +320,8 @@ class NotaController extends Controller
 
     public function show(Nota $nota)
     {
+        \App\Support\AlcanceDocente::autorizarSeccion(Auth::user(), $nota->seccion_id);
+
         return view('docente.notas.show', compact('nota'));
     }
 

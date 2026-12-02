@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Estudiante;
 
 use App\Http\Controllers\Controller;
 use App\Models\Asistencia;
+use App\Models\Citacion;
+use App\Models\Comunicado;
+use App\Models\Incidencia;
 use App\Models\Deuda;
 use App\Models\Estudiante;
 use App\Models\Nota;
@@ -63,6 +66,39 @@ class DashboardController extends Controller
                 ->sum('saldo');
         }
 
-        return view('estudiante.dashboard', compact('estudiante', 'asistencias', 'notas', 'deudas', 'resumen'));
+        $matricula = null;
+        $apoderados = collect();
+        $incidenciasRecientes = collect();
+        $citacionesProximas = collect();
+        $resumen['incidencias'] = 0;
+        $resumen['citaciones'] = 0;
+
+        if ($estudiante) {
+            $matricula = $estudiante->matriculas()
+                ->with(['grado', 'seccion.aula', 'anioEscolar', 'periodoAcademico'])
+                ->latest('fecha_matricula')->latest('id')
+                ->first();
+            $apoderados = $estudiante->apoderados()->get();
+
+            $incidenciasRecientes = Incidencia::with('curso')
+                ->where('estudiante_id', $estudiante->id)
+                ->orderByDesc('fecha_reporte')->limit(3)->get();
+            $resumen['incidencias'] = Incidencia::where('estudiante_id', $estudiante->id)->count();
+
+            $citacionesProximas = Citacion::with('docente')
+                ->where('estudiante_id', $estudiante->id)
+                ->whereIn('estado', ['pendiente', 'confirmada'])
+                ->whereDate('fecha', '>=', now()->toDateString())
+                ->orderBy('fecha')->orderBy('hora')->limit(3)->get();
+            $resumen['citaciones'] = $citacionesProximas->count();
+        }
+
+        $comunicadosRecientes = Comunicado::visiblesPara('estudiantes')
+            ->orderByDesc('importante')->orderByDesc('created_at')->limit(3)->get();
+
+        return view('estudiante.dashboard', compact(
+            'estudiante', 'asistencias', 'notas', 'deudas', 'resumen',
+            'matricula', 'apoderados', 'incidenciasRecientes', 'citacionesProximas', 'comunicadosRecientes'
+        ));
     }
 }

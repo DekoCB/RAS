@@ -25,7 +25,15 @@ class IncidenciaController extends Controller
 
     public function index()
     {
+        $user = Auth::user();
         $incidencias = Incidencia::with(['estudiante', 'seccion.grado', 'curso'])
+            ->when(!\App\Support\AlcanceDocente::sinRestriccion($user), function ($q) use ($user) {
+                // El docente solo ve las incidencias de sus secciones o las que reporto.
+                $q->where(function ($w) use ($user) {
+                    $w->whereIn('seccion_id', \App\Support\AlcanceDocente::seccionIds($user))
+                        ->orWhere('reportado_por', $user->id);
+                });
+            })
             ->orderByDesc('fecha_reporte')
             ->paginate(15);
 
@@ -152,16 +160,22 @@ class IncidenciaController extends Controller
 
     public function show(Incidencia $incidencia)
     {
+        $this->autorizarIncidencia($incidencia);
+
         return view('docente.incidencias.show', compact('incidencia'));
     }
 
     public function edit(Incidencia $incidencia)
     {
+        $this->autorizarIncidencia($incidencia);
+
         return view('docente.incidencias.edit', compact('incidencia'));
     }
 
     public function update(Request $request, Incidencia $incidencia)
     {
+        $this->autorizarIncidencia($incidencia);
+
         $data = $request->validate([
             'estado' => ['required', 'string', 'max:30'],
             'seguimiento' => ['nullable', 'string'],
@@ -176,10 +190,21 @@ class IncidenciaController extends Controller
 
     public function destroy(Request $request, Incidencia $incidencia)
     {
+        $this->autorizarIncidencia($incidencia);
+
         $incidencia->delete();
 
         AuditoriaService::log($request->user()?->id, 'eliminar', 'incidencias', $incidencia->id, null, $request);
 
         return redirect()->route('docente.incidencias.index')->with('status', 'Incidencia eliminada.');
+    }
+
+    private function autorizarIncidencia(Incidencia $incidencia): void
+    {
+        $user = Auth::user();
+        if (\App\Support\AlcanceDocente::sinRestriccion($user) || (int) $incidencia->reportado_por === (int) $user->id) {
+            return;
+        }
+        \App\Support\AlcanceDocente::autorizarSeccion($user, $incidencia->seccion_id);
     }
 }

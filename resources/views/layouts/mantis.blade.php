@@ -210,6 +210,8 @@ $dashboardUrl = match(true) {
 
     @stack('scripts')
 
+    @include('partials.alertas-estudiante')
+
     <script>
         (function () {
             var sidebar = document.querySelector('.navbar-content');

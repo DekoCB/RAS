@@ -121,6 +121,20 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('docente.citaciones.*') ? 'active' : '' }}">
+                <a href="{{ route('docente.citaciones.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="user-check"></i></span>
+                    <span class="pc-mtext">Citaciones</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('justificaciones.*') ? 'active' : '' }}">
+                <a href="{{ route('justificaciones.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="check-circle"></i></span>
+                    <span class="pc-mtext">Justificaciones</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('docente.perfil') ? 'active' : '' }}">
                 <a href="{{ route('docente.perfil') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="user"></i></span>

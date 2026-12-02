@@ -41,7 +41,7 @@ class DashboardController extends Controller
         $estudiantesAsignados = Matricula::query()
             ->when($anioId, fn($q) => $q->where('anio_escolar_id', $anioId))
             ->when($periodoActivo, fn($q) => $q->where('periodo_academico_id', $periodoActivo->id))
-            ->when($seccionesIds->isNotEmpty(), fn($q) => $q->whereIn('seccion_id', $seccionesIds))
+            ->whereIn('seccion_id', $seccionesIds)
             ->count();
 
         $cursosAsignados = Curso::query()
@@ -87,7 +87,28 @@ class DashboardController extends Controller
             'cursos' => $cursosAsignados,
         ];
 
+        // Area (especialidad) y grados/secciones/cursos que dicta en el periodo vigente
+        $docente = $user->docente;
+        $asignaciones = \DB::table('seccion_curso as sc')
+            ->join('secciones as s', 's.id', '=', 'sc.seccion_id')
+            ->join('grados as g', 'g.id', '=', 's.grado_id')
+            ->join('cursos as c', 'c.id', '=', 'sc.curso_id')
+            ->where('sc.docente_id', $user->id)
+            ->when($anioId, fn ($q) => $q->where('sc.anio_escolar_id', $anioId))
+            ->when($periodoActivo, fn ($q) => $q->where('sc.periodo_academico_id', $periodoActivo->id))
+            ->orderBy('g.orden')->orderBy('s.nombre')->orderBy('c.nombre')
+            ->get(['g.nivel', 'g.nombre as grado', 's.id as seccion_id', 's.nombre as seccion', 'c.nombre as curso'])
+            ->groupBy('seccion_id')
+            ->map(fn ($filas) => [
+                'nivel'   => $filas->first()->nivel,
+                'grado'   => $filas->first()->grado,
+                'seccion' => $filas->first()->seccion,
+                'cursos'  => $filas->pluck('curso')->unique()->values()->all(),
+            ])->values();
+
         return view('dashboards.docente', compact(
+            'docente',
+            'asignaciones',
             'asistenciasRegistradas',
             'notasRegistradas',
             'incidenciasReportadas',

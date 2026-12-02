@@ -331,6 +331,28 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
+        /* ===== Ficha y avisos ===== */
+        .est-info-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .est-info-grid--3 { grid-template-columns: repeat(3, 1fr); }
+        @media (max-width: 991px) { .est-info-grid, .est-info-grid--3 { grid-template-columns: 1fr; } }
+        .est-info-card { background: #fff; border: 1.5px solid rgba(0,0,0,.07); border-radius: 20px; padding: 20px 22px; box-shadow: 0 6px 20px rgba(0,0,0,.06); min-width: 0; }
+        .est-info-card h3 { margin: 0 0 12px; font-size: .95rem; font-weight: 800; color: #0f1742; display: flex; align-items: center; gap: 8px; }
+        .est-info-card h3 i { width: 17px; height: 17px; color: #e83222; }
+        .est-info-card h3 a { margin-left: auto; font-size: .72rem; font-weight: 700; color: #1d2a7a; text-decoration: none; }
+        .est-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; }
+        .est-dl--1 { grid-template-columns: 1fr; gap: 8px; }
+        .est-dl div { border-bottom: 1px dashed #e3e6f3; padding-bottom: 6px; min-width: 0; }
+        .est-dl dt { font-size: .66rem; text-transform: uppercase; letter-spacing: .07em; color: #6b7194; font-weight: 800; }
+        .est-dl dd { margin: 2px 0 0; font-weight: 600; color: #161a33; word-break: break-word; }
+        @media (max-width: 575px) { .est-dl { grid-template-columns: 1fr; } }
+        .est-ap { display: grid; padding: 8px 12px; margin-bottom: 8px; background: #f6f7fc; border-radius: 12px; font-size: .86rem; }
+        .est-ap span { color: #6b7194; font-size: .78rem; }
+        .est-muted { color: #8a90b0; font-size: .86rem; margin: 0; }
+        .est-row { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid #eef0f8; align-items: flex-start; }
+        .est-row strong { display: block; font-size: .86rem; color: #161a33; line-height: 1.25; }
+        .est-row small { color: #6b7194; font-size: .74rem; }
+        .est-dot { flex: 0 0 9px; height: 9px; border-radius: 50%; margin-top: 6px; }
+
         @media (max-width: 575px) {
             .est-hero { flex-direction: column; padding: 24px 20px; }
             .est-hero__stats { justify-content: center; width: 100%; }
@@ -390,10 +412,65 @@
                 'saldo'   => $resumen['saldo'] ?? 0,
             ],
             [
-                'title'   => 'Cambiar contraseña',
-                'desc'    => 'Actualiza tu clave de acceso para mayor seguridad.',
+                'title'   => 'Agenda',
+                'desc'    => 'Feriados, festividades y actividades en formato calendario.',
+                'icon'    => 'calendar',
+                'url'     => route('estudiante.agenda'),
+                'accent'  => '#f59e0b',
+                'soft'    => '#fffbeb',
+                'stat'    => null,
+                'meta'    => 'Calendario',
+                'cta'     => 'Abrir agenda',
+            ],
+            [
+                'title'   => 'Incidencias',
+                'desc'    => 'Reportes de conducta registrados por tus docentes.',
+                'icon'    => 'alert-triangle',
+                'url'     => route('estudiante.incidencias'),
+                'accent'  => '#e83222',
+                'soft'    => '#fdecea',
+                'stat'    => (string) $resumen['incidencias'],
+                'meta'    => 'Registradas',
+                'cta'     => 'Ver incidencias',
+            ],
+            [
+                'title'   => 'Citaciones',
+                'desc'    => 'Reuniones agendadas por tus docentes.',
+                'icon'    => 'user-check',
+                'url'     => route('estudiante.citaciones'),
+                'accent'  => '#1d2a7a',
+                'soft'    => '#eef0fa',
+                'stat'    => (string) $resumen['citaciones'],
+                'meta'    => 'Próximas',
+                'cta'     => 'Ver citaciones',
+            ],
+            [
+                'title'   => 'Comunicados',
+                'desc'    => 'Avisos oficiales de la institución.',
+                'icon'    => 'bell',
+                'url'     => route('estudiante.comunicados'),
+                'accent'  => '#0f766e',
+                'soft'    => '#ecfdf5',
+                'stat'    => null,
+                'meta'    => 'Avisos',
+                'cta'     => 'Leer comunicados',
+            ],
+            [
+                'title'   => 'Reglamento',
+                'desc'    => 'Normas y documentos oficiales del colegio.',
+                'icon'    => 'book-open',
+                'url'     => route('estudiante.reglamento'),
+                'accent'  => '#0f1742',
+                'soft'    => '#f0f6ff',
+                'stat'    => null,
+                'meta'    => 'Documentos',
+                'cta'     => 'Ver reglamento',
+            ],
+            [
+                'title'   => 'Mi perfil',
+                'desc'    => 'Consulta tus datos y actualiza tu contraseña.',
                 'icon'    => 'lock',
-                'url'     => route('estudiante.password'),
+                'url'     => route('estudiante.perfil'),
                 'accent'  => '#1c2a81',
                 'soft'    => '#f0f6ff',
                 'stat'    => null,
@@ -439,6 +516,77 @@
             </div>
         </div>
     </div>
+
+    {{-- Ficha del estudiante + avisos (todo visible sin entrar a otro módulo) --}}
+    @if ($estudiante)
+        <div class="est-info-grid">
+            <section class="est-info-card">
+                <h3><i data-feather="user"></i> Mis datos</h3>
+                <dl class="est-dl">
+                    <div><dt>Nombres</dt><dd>{{ $estudiante->nombres }}</dd></div>
+                    <div><dt>Apellidos</dt><dd>{{ $estudiante->apellidos }}</dd></div>
+                    <div><dt>DNI</dt><dd>{{ $estudiante->dni ?: '—' }}</dd></div>
+                    <div><dt>Código</dt><dd>{{ $estudiante->codigo ?: '—' }}</dd></div>
+                    <div><dt>Fecha de nacimiento</dt><dd>{{ $estudiante->fecha_nacimiento ? \Illuminate\Support\Carbon::parse($estudiante->fecha_nacimiento)->format('d/m/Y') . ' (' . \Illuminate\Support\Carbon::parse($estudiante->fecha_nacimiento)->age . ' años)' : '—' }}</dd></div>
+                    <div><dt>Sexo</dt><dd>{{ ['M' => 'Masculino', 'F' => 'Femenino'][$estudiante->sexo] ?? ($estudiante->sexo ?: '—') }}</dd></div>
+                    <div><dt>Ciudad</dt><dd>{{ $estudiante->ciudad ?: '—' }}</dd></div>
+                    <div><dt>Dirección</dt><dd>{{ $estudiante->direccion ?: '—' }}</dd></div>
+                    <div><dt>Correo de acceso</dt><dd>{{ auth()->user()->email }}</dd></div>
+                    <div><dt>Estado</dt><dd>{{ ucfirst($estudiante->estado ?? '—') }}</dd></div>
+                </dl>
+            </section>
+
+            <section class="est-info-card">
+                <h3><i data-feather="book"></i> Matrícula actual</h3>
+                @if ($matricula)
+                    <dl class="est-dl est-dl--1">
+                        <div><dt>Año escolar</dt><dd>{{ $matricula->anioEscolar?->nombre ?? '—' }}@if ($matricula->periodoAcademico) · {{ $matricula->periodoAcademico->nombre }}@endif</dd></div>
+                        <div><dt>Nivel y grado</dt><dd>{{ $matricula->grado?->nivel }} · {{ $matricula->grado?->nombre ?? '—' }}</dd></div>
+                        <div><dt>Sección</dt><dd>{{ $matricula->seccion?->nombre ?? '—' }}@if ($matricula->seccion?->aula) · Aula {{ $matricula->seccion->aula->nombre }}@endif @if ($matricula->seccion?->turno) · Turno {{ $matricula->seccion->turno }}@endif</dd></div>
+                        <div><dt>Situación</dt><dd>{{ ucfirst($matricula->situacion_alumno ?? '—') }}@if ($matricula->repitente) · Repitente @endif</dd></div>
+                        <div><dt>Fecha de matrícula</dt><dd>{{ $matricula->fecha_matricula ? \Illuminate\Support\Carbon::parse($matricula->fecha_matricula)->format('d/m/Y') : '—' }}</dd></div>
+                        <div><dt>Procedencia</dt><dd>{{ $matricula->institucion_procedencia ?: '—' }}</dd></div>
+                    </dl>
+                @else
+                    <p class="est-muted">Aún no tienes una matrícula registrada.</p>
+                @endif
+                <h3 style="margin-top:18px"><i data-feather="users"></i> Apoderados</h3>
+                @forelse ($apoderados as $ap)
+                    <div class="est-ap">
+                        <strong>{{ trim($ap->nombres . ' ' . $ap->apellidos) }}</strong>
+                        <span>{{ $ap->pivot->relacion ?? 'Apoderado' }}@if ($ap->pivot->principal ?? false) · Principal @endif</span>
+                        <span>@if ($ap->telefono) Tel. {{ $ap->telefono }} @endif @if ($ap->dni) · DNI {{ $ap->dni }} @endif</span>
+                    </div>
+                @empty
+                    <p class="est-muted">Sin apoderados registrados.</p>
+                @endforelse
+            </section>
+        </div>
+
+        <div class="est-info-grid est-info-grid--3">
+            <section class="est-info-card">
+                <h3><i data-feather="bell"></i> Comunicados <a href="{{ route('estudiante.comunicados') }}">ver todos</a></h3>
+                @forelse ($comunicadosRecientes as $c)
+                    <div class="est-row"><span class="est-dot" style="background: {{ $c->colorTipo() }}"></span>
+                        <div><strong>{{ $c->titulo }}</strong><small>{{ $c->etiquetaTipo() }}@if ($c->fecha_evento) · {{ $c->fecha_evento->translatedFormat('d M') }}@endif</small></div></div>
+                @empty <p class="est-muted">Sin comunicados.</p> @endforelse
+            </section>
+            <section class="est-info-card">
+                <h3><i data-feather="alert-triangle"></i> Incidencias <a href="{{ route('estudiante.incidencias') }}">ver todas</a></h3>
+                @forelse ($incidenciasRecientes as $i)
+                    <div class="est-row"><span class="est-dot" style="background:#e83222"></span>
+                        <div><strong>{{ \Illuminate\Support\Str::limit($i->descripcion, 60) }}</strong><small>{{ \Illuminate\Support\Carbon::parse($i->fecha_reporte)->format('d/m/Y') }} · {{ ucfirst($i->estado) }}</small></div></div>
+                @empty <p class="est-muted">Sin incidencias registradas.</p> @endforelse
+            </section>
+            <section class="est-info-card">
+                <h3><i data-feather="user-check"></i> Citaciones <a href="{{ route('estudiante.citaciones') }}">ver todas</a></h3>
+                @forelse ($citacionesProximas as $c)
+                    <div class="est-row"><span class="est-dot" style="background:#1d2a7a"></span>
+                        <div><strong>{{ $c->motivo }}</strong><small>{{ $c->fecha->format('d/m/Y') }} {{ substr((string) $c->hora, 0, 5) }} · {{ $c->etiquetaEstado() }}</small></div></div>
+                @empty <p class="est-muted">Sin citaciones próximas.</p> @endforelse
+            </section>
+        </div>
+    @endif
 
     {{-- Cards Grid --}}
     <div class="est-grid">

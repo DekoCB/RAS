@@ -21,6 +21,8 @@
             body {
                 background: #ffffff;
                 padding: 0;
+                display: block;
+                min-height: 0;
             }
         }
     </style>

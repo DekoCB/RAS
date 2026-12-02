@@ -115,6 +115,26 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('comunicados.*') ? 'active' : '' }}">
+                <a href="{{ route('comunicados.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="bell"></i></span>
+                    <span class="pc-mtext">Comunicados</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('justificaciones.*') ? 'active' : '' }}">
+                <a href="{{ route('justificaciones.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="check-circle"></i></span>
+                    <span class="pc-mtext">Justificaciones</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('director.perfil') ? 'active' : '' }}">
+                <a href="{{ route('director.perfil') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="user"></i></span>
+                    <span class="pc-mtext">Mi perfil</span>
+                </a>
+            </li>
+
             {{-- Separador antes de logout --}}
             <li class="pc-item" style="padding: 0; margin: 8px 0;">
                 <div class="dir-sb-divider" style="margin: 0 6px;"></div>

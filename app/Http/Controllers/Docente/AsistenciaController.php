@@ -232,16 +232,22 @@ class AsistenciaController extends Controller
 
     public function show(Asistencia $asistencia)
     {
+        \App\Support\AlcanceDocente::autorizarSeccion(Auth::user(), $asistencia->seccion_id);
+
         return view('docente.asistencias.show', compact('asistencia'));
     }
 
     public function edit(Asistencia $asistencia)
     {
+        \App\Support\AlcanceDocente::autorizarSeccion(Auth::user(), $asistencia->seccion_id);
+
         return view('docente.asistencias.edit', compact('asistencia'));
     }
 
     public function update(Request $request, Asistencia $asistencia)
     {
+        \App\Support\AlcanceDocente::autorizarSeccion($request->user(), $asistencia->seccion_id);
+
         $data = $request->validate([
             'estado' => ['required', 'string', 'max:20'],
         ]);
@@ -253,6 +259,8 @@ class AsistenciaController extends Controller
 
     public function destroy(Request $request, Asistencia $asistencia)
     {
+        \App\Support\AlcanceDocente::autorizarSeccion($request->user(), $asistencia->seccion_id);
+
         $asistencia->delete();
 
         return redirect()->route('docente.asistencias.index')->with('status', 'Asistencia eliminada.');

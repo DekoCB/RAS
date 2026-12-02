@@ -47,6 +47,41 @@
     </div>
 </div>
 
+{{-- ══════════ MI ÁREA Y GRADOS ══════════ --}}
+<style>
+    .dd-area { background: #fff; border: 1px solid #e3e6f3; border-radius: 16px; box-shadow: 0 8px 24px rgba(15,23,66,.06); padding: 18px 22px; margin-bottom: 1.5rem; }
+    .dd-area__head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .dd-area__head h5 { margin: 0; font-weight: 800; color: #0f1742; font-size: 1.02rem; }
+    .dd-chip { display: inline-flex; align-items: center; gap: 6px; background: #0f1742; color: #fff; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    .dd-chip--red { background: #e83222; }
+    .dd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .dd-sec { border: 1px solid #e3e6f3; border-radius: 14px; padding: 12px 14px; background: #f8f9fd; }
+    .dd-sec strong { display: block; color: #0f1742; font-size: .95rem; }
+    .dd-sec small { color: #6b7194; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .66rem; }
+    .dd-sec .cursos { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .dd-sec .cursos span { background: #fff; border: 1px solid #d8dcf0; color: #1d2a7a; padding: 2px 9px; border-radius: 8px; font-size: .74rem; font-weight: 600; }
+</style>
+<div class="dd-area">
+    <div class="dd-area__head">
+        <h5><i data-feather="briefcase" style="width:17px;height:17px;vertical-align:-3px;color:#e83222;"></i> Mi área y grados</h5>
+        <span class="dd-chip dd-chip--red"><i data-feather="award" style="width:13px;height:13px;"></i> Área: {{ $docente?->especialidad ?: 'Sin área registrada' }}</span>
+        @if ($docente?->codigo)<span class="dd-chip">Código {{ $docente->codigo }}</span>@endif
+    </div>
+    @if ($asignaciones->isEmpty())
+        <p class="text-muted mb-0">Todavía no tienes grados ni cursos asignados en el periodo vigente. El Director los asigna desde “Asignar docentes”.</p>
+    @else
+        <div class="dd-grid">
+            @foreach ($asignaciones as $a)
+                <div class="dd-sec">
+                    <small>{{ $a['nivel'] }}</small>
+                    <strong>{{ $a['grado'] }} · Sección {{ $a['seccion'] }}</strong>
+                    <div class="cursos">@foreach ($a['cursos'] as $c)<span>{{ $c }}</span>@endforeach</div>
+                </div>
+            @endforeach
+        </div>
+    @endif
+</div>
+
 {{-- ══════════ KPI CARDS ══════════ --}}
 <div class="doc-kpi-grid mb-4">
 

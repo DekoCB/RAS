@@ -50,8 +50,10 @@ class AsistenciaController extends Controller
                 ->get();
 
             foreach ($asistencias as $asistencia) {
-                $estado = strtolower((string) $asistencia->estado);
-                if (array_key_exists($estado, $resumen)) {
+                $estado = $asistencia->estadoNormalizado();
+                if ($asistencia->justificada || $estado === 'justificado') {
+                    $resumen['justificado']++;
+                } elseif (array_key_exists($estado, $resumen)) {
                     $resumen[$estado]++;
                 }
             }

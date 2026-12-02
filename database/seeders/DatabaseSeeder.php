@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             TarifasSeeder::class,
             ReglamentoInternoSeeder::class,
             CursosSeccionSeeder::class,
+            ComunicadosSeeder::class,
             DeudaSeeder::class,
         ]);
     }

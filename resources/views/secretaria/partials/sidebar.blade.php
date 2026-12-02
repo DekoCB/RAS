@@ -149,6 +149,19 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('comunicados.*') ? 'active' : '' }}">
+                <a href="{{ route('comunicados.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="bell"></i></span>
+                    <span class="pc-mtext">Comunicados</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('justificaciones.*') ? 'active' : '' }}">
+                <a href="{{ route('justificaciones.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="check-circle"></i></span>
+                    <span class="pc-mtext">Justificaciones</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('secretaria.perfil') ? 'active' : '' }}">
                 <a href="{{ route('secretaria.perfil') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="user"></i></span>

@@ -20,7 +20,7 @@ class CarnetController extends Controller
 
         if (!$estudiante->carnet_codigo) {
             do {
-                $codigo = 'JP-' . strtoupper(Str::random(8));
+                $codigo = 'RAS-' . strtoupper(Str::random(8));
             } while (Estudiante::where('carnet_codigo', $codigo)->exists());
 
             $estudiante->carnet_codigo = $codigo;

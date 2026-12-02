@@ -31,7 +31,7 @@ class ImprimirQrController extends Controller
         foreach ($estudiantes as $est) {
             if (empty($est->carnet_codigo)) {
                 do {
-                    $codigo = 'JP-' . strtoupper(Str::random(8));
+                    $codigo = 'RAS-' . strtoupper(Str::random(8));
                 } while (Estudiante::where('carnet_codigo', $codigo)->exists());
                 $est->carnet_codigo = $codigo;
                 $est->save();

@@ -2865,7 +2865,7 @@ class MatriculaController extends Controller
     protected function generarCodigoCarnet(): string
     {
         do {
-            $codigo = 'JP-' . strtoupper(Str::random(8));
+            $codigo = 'RAS-' . strtoupper(Str::random(8));
         } while (Estudiante::where('carnet_codigo', $codigo)->exists());
 
         return $codigo;

@@ -11,9 +11,56 @@
 
 @section('sidebar')
     @include('estudiante.partials.sidebar')
+
+    {{-- Modal de justificación --}}
+    <div class="modal fade" id="modalJustificar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" id="formJustificar" enctype="multipart/form-data" class="modal-content">
+                @csrf
+                <div class="modal-header">
+                    <h5 class="modal-title">Justificar <span id="justTitulo"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small mb-3" id="justSub"></p>
+                    <label class="form-label fw-semibold" for="justMotivo">Motivo</label>
+                    <textarea id="justMotivo" name="justificacion_motivo" rows="4" class="form-control" minlength="10" maxlength="1000" required
+                        placeholder="Explica por qué no asististe o llegaste tarde (mínimo 10 caracteres)."></textarea>
+                    <label class="form-label fw-semibold mt-3" for="justArchivo">Documento de sustento <small class="text-muted">(opcional: certificado médico, constancia…)</small></label>
+                    <input id="justArchivo" type="file" name="justificacion_archivo" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.webp">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn" style="background:#e83222;color:#fff;font-weight:700;">Enviar justificación</button>
+                </div>
+            </form>
+        </div>
+    </div>
 @endsection
 
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var el = document.getElementById('modalJustificar');
+    if (!el || !window.bootstrap) return;
+    var modal = new bootstrap.Modal(el);
+    var base = @json(url('estudiante/asistencias'));
+    document.querySelectorAll('.btn-justificar').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.getElementById('formJustificar').action = base + '/' + b.dataset.id + '/justificar';
+            document.getElementById('justTitulo').textContent = b.dataset.estado.toLowerCase();
+            document.getElementById('justSub').textContent = 'Fecha: ' + b.dataset.fecha;
+            document.getElementById('justMotivo').value = '';
+            modal.show();
+        });
+    });
+});
+</script>
+@endpush
+
 @section('content')
+    @if (session('status'))<div class="alert alert-success">{{ session('status') }}</div>@endif
+    @if ($errors->any())<div class="alert alert-danger">@foreach ($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
     {{-- Botón volver --}}
     <a class="est-back-link" href="{{ route('estudiante.dashboard') }}">
         <i data-feather="arrow-left"></i> Volver al panel
@@ -99,6 +146,7 @@
                         <th>Día</th>
                         <th>Sección</th>
                         <th>Estado</th>
+                        <th>Justificación</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -128,12 +176,30 @@
                             <td>{{ $seccionLabel ?: '-' }}</td>
                             <td>
                                 <span class="jp-attendance-pill {{ $pill }}">
-                                    {{ ucfirst($estadoNormalizado ?: '-') }}
+                                    {{ $asistencia->etiquetaDetallada() }}
                                 </span>
+                            </td>
+                            <td>
+                                @if ($asistencia->justificacion_estado === 'pendiente')
+                                    <span class="jp-attendance-pill jp-attendance-pill--neutral">Solicitud en revisión</span>
+                                @elseif ($asistencia->justificacion_estado === 'rechazada')
+                                    <span class="jp-attendance-pill jp-attendance-pill--ausente" title="{{ $asistencia->justificacion_respuesta }}">Rechazada</span>
+                                    @if ($asistencia->puedeJustificar())
+                                        <button type="button" class="btn btn-sm btn-link btn-justificar" data-id="{{ $asistencia->id }}" data-fecha="{{ $fecha->translatedFormat('d M Y') }}" data-estado="{{ $asistencia->etiquetaDetallada() }}">Volver a enviar</button>
+                                    @endif
+                                    @if ($asistencia->justificacion_respuesta)<div class="small text-muted">{{ $asistencia->justificacion_respuesta }}</div>@endif
+                                @elseif ($asistencia->justificada || $estadoNormalizado === 'justificado')
+                                    <span class="jp-attendance-pill jp-attendance-pill--justificado">Aprobada</span>
+                                @elseif ($asistencia->puedeJustificar())
+                                    <button type="button" class="btn btn-sm btn-justificar" style="background:#0f1742;color:#fff;border-radius:8px;font-weight:700;"
+                                        data-id="{{ $asistencia->id }}" data-fecha="{{ $fecha->translatedFormat('d M Y') }}" data-estado="{{ $asistencia->etiquetaDetallada() }}">Justificar</button>
+                                @else
+                                    <span class="text-muted">—</span>
+                                @endif
                             </td>
                         </tr>
                     @empty
-                        <tr class="est-empty"><td colspan="4">No hay asistencias registradas en este mes.</td></tr>
+                        <tr class="est-empty"><td colspan="5">No hay asistencias registradas en este mes.</td></tr>
                     @endforelse
                 </tbody>
             </table>

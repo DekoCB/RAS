@@ -102,9 +102,7 @@ Route::middleware(['auth', 'role:SuperAdmin'])
             ->name('reportes.pagos.excel');
         Route::get('reportes/pagos-excel-unica', [AdminReporteGlobalController::class, 'exportarPagosExcelUnica'])
             ->name('reportes.pagos.excel.unica');
-        Route::get('perfil', function () {
-            return view('admin.perfil', ['user' => Auth::user()]);
-        })->name('perfil');
+        Route::get('perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');
         Route::get('usuarios', [AdminUsuarioController::class, 'index'])->name('usuarios.index');
         Route::post('usuarios', [AdminUsuarioController::class, 'store'])->name('usuarios.store');
         Route::put('usuarios/{user}', [AdminUsuarioController::class, 'update'])->name('usuarios.update');
@@ -295,6 +293,7 @@ Route::middleware(['auth', 'role:Director|SuperAdmin'])
     ->prefix('director')
     ->name('director.')
     ->group(function () {
+        Route::get('perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');
         Route::view('/dashboard', 'dashboards.director')->name('dashboard');
         Route::get('personal', [DirectorPersonalController::class, 'index'])->name('personal.index');
         Route::post('personal/docentes', [DirectorPersonalController::class, 'storeDocente'])
@@ -345,9 +344,7 @@ Route::middleware(['auth', 'role:Secretaria|SuperAdmin', 'cleanup.matricula.draf
     ->name('secretaria.')
     ->group(function () {
         Route::get('/dashboard', [SecretariaDashboardController::class, 'index'])->name('dashboard');
-        Route::get('perfil', function () {
-            return view('secretaria.perfil', ['user' => Auth::user()]);
-        })->name('perfil');
+        Route::get('perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');
         Route::resource('usuarios', PersonalSecretariaController::class)->only(['index', 'store']);
         Route::put('usuarios/{docente}/credenciales', [PersonalSecretariaController::class, 'updateCredenciales'])
             ->name('usuarios.credenciales');
@@ -473,9 +470,7 @@ Route::middleware(['auth', 'role:Docente'])
 
         Route::get('/dashboard', [DocenteDashboardController::class, 'index'])->name('dashboard');
 
-        Route::get('perfil', function () {
-            return view('docente.perfil', ['user' => Auth::user()]);
-        })->name('perfil');
+        Route::get('perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');
 
         // ✅ Asistencia (incluye QR)
         Route::get('asistencias/qr', [AsistenciaController::class, 'qr'])->name('asistencias.qr');
@@ -492,6 +487,10 @@ Route::middleware(['auth', 'role:Docente'])
 
         // ✅ Incidencias
         Route::resource('incidencias', IncidenciaController::class);
+        Route::get('citaciones', [\App\Http\Controllers\Docente\CitacionController::class, 'index'])->name('citaciones.index');
+        Route::post('citaciones', [\App\Http\Controllers\Docente\CitacionController::class, 'store'])->name('citaciones.store');
+        Route::put('citaciones/{citacion}', [\App\Http\Controllers\Docente\CitacionController::class, 'update'])->name('citaciones.update');
+        Route::delete('citaciones/{citacion}', [\App\Http\Controllers\Docente\CitacionController::class, 'destroy'])->name('citaciones.destroy');
 
         // ✅ Horarios
         Route::get('horarios', [DocenteHorarioController::class, 'index'])->name('horarios.index');
@@ -512,9 +511,7 @@ Route::middleware(['auth', 'role:Auxiliar'])
 
         Route::get('/dashboard', [AuxiliarDashboardController::class, 'index'])->name('dashboard');
 
-        Route::get('perfil', function () {
-            return view('auxiliar.perfil', ['user' => Auth::user()]);
-        })->name('perfil');
+        Route::get('perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');
 
         // Asistencias (incluye QR)
         Route::get('asistencias/qr', [AuxiliarAsistenciaController::class, 'qr'])->name('asistencias.qr');
@@ -538,13 +535,44 @@ Route::middleware(['auth', 'role:Estudiante'])
         Route::get('/asistencias', [EstudianteAsistenciaController::class, 'index'])->name('asistencias.index');
         Route::get('/notas', [EstudianteNotaController::class, 'index'])->name('notas.index');
         Route::get('/deudas', [EstudianteDeudaController::class, 'index'])->name('deudas.index');
-        Route::get('/contrasena', [EstudianteCuentaController::class, 'password'])->name('password');
+        Route::get('/contrasena', [\App\Http\Controllers\PerfilController::class, 'show'])->name('password');
+        Route::get('/perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');
+        Route::get('/agenda', [\App\Http\Controllers\Estudiante\PortalController::class, 'agenda'])->name('agenda');
+        Route::get('/comunicados', [\App\Http\Controllers\Estudiante\PortalController::class, 'comunicados'])->name('comunicados');
+        Route::get('/incidencias', [\App\Http\Controllers\Estudiante\PortalController::class, 'incidencias'])->name('incidencias');
+        Route::get('/reglamento', [\App\Http\Controllers\Estudiante\PortalController::class, 'reglamento'])->name('reglamento');
+        Route::get('/citaciones', [\App\Http\Controllers\Estudiante\PortalController::class, 'citaciones'])->name('citaciones');
+        Route::post('/citaciones/{citacion}/confirmar', [\App\Http\Controllers\Estudiante\PortalController::class, 'confirmarCitacion'])->name('citaciones.confirmar');
+        Route::post('/asistencias/{asistencia}/justificar', [\App\Http\Controllers\Estudiante\PortalController::class, 'justificar'])->name('asistencias.justificar');
         Route::get('/pagos/virtual', [EstudiantePagoController::class, 'create'])->name('pagos.create');
         Route::post('/pagos/virtual', [EstudiantePagoController::class, 'store'])->name('pagos.store');
         Route::get('/notas/detalle', [EstudianteNotaController::class, 'detalle'])
             ->name('notas.detalle');
         Route::get('/notas/detalle-todo', [EstudianteNotaController::class, 'detalleTodo'])
             ->name('notas.detalleTodo');
+    });
+
+// Revision de justificaciones de asistencia (docentes: sus secciones; personal: todas)
+Route::middleware(['auth', 'role:Docente|Auxiliar|Secretaria|Director|SuperAdmin'])
+    ->prefix('justificaciones')
+    ->name('justificaciones.')
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\JustificacionController::class, 'index'])->name('index');
+        Route::post('{asistencia}/resolver', [\App\Http\Controllers\JustificacionController::class, 'resolver'])->name('resolver');
+        Route::post('{asistencia}/marcar', [\App\Http\Controllers\JustificacionController::class, 'marcar'])->name('marcar');
+        Route::get('{asistencia}/archivo', [\App\Http\Controllers\JustificacionController::class, 'archivo'])->name('archivo');
+    });
+
+// Comunicados, feriados y festividades (administracion -> comunidad)
+Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria'])
+    ->prefix('comunicados')
+    ->name('comunicados.')
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\ComunicadoController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\ComunicadoController::class, 'store'])->name('store');
+        Route::put('{comunicado}', [\App\Http\Controllers\ComunicadoController::class, 'update'])->name('update');
+        Route::delete('{comunicado}', [\App\Http\Controllers\ComunicadoController::class, 'destroy'])->name('destroy');
+        Route::patch('{comunicado}/toggle', [\App\Http\Controllers\ComunicadoController::class, 'toggle'])->name('toggle');
     });
 
 Route::middleware('auth')->group(function () {

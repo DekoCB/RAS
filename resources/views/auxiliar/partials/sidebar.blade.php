@@ -96,6 +96,13 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('justificaciones.*') ? 'active' : '' }}">
+                <a href="{{ route('justificaciones.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="check-circle"></i></span>
+                    <span class="pc-mtext">Justificaciones</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('auxiliar.perfil') ? 'active' : '' }}">
                 <a href="{{ route('auxiliar.perfil') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="user"></i></span>
