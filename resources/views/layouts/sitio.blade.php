@@ -109,6 +109,31 @@
     </script>
 
     @stack('scripts')
+
+    {{-- Cuando la pagina se muestra dentro de la laptop de la portada --}}
+    <script>
+        (function () {
+            if (window.top === window.self) return;
+            try { if (window.top.location.origin !== location.origin) return; } catch (e) { return; }
+            document.documentElement.classList.add('sw-embed');
+            var tabDe = function (u) {
+                try {
+                    var x = new URL(u, location.href); if (x.origin !== location.origin) return null;
+                    if (x.pathname === '/login') return 'intranet';
+                    if (x.pathname === '/') return 'inicio';
+                    if (x.pathname === '/colegio' && !x.hash) return 'colegio';
+                    if (x.pathname === '/preinscripcion') return 'admision';
+                } catch (e) {}
+                return null;
+            };
+            var yo = location.pathname.indexOf('/preinscripcion') === 0 ? 'admision' : (location.pathname === '/colegio' ? 'colegio' : null);
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+                var t = tabDe(a.getAttribute('href')); if (!t || t === yo) return;
+                e.preventDefault(); window.parent.postMessage({ ras: 1, tab: t }, location.origin);
+            });
+        })();
+    </script>
 </body>
 
 </html>

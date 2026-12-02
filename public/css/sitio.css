@@ -1688,3 +1688,7 @@ body.sw {
 /* Los enlaces .sw-btn heredaban el color oscuro de `.sw a` */
 .sw .sw-btn--dark, .sw a.sw-btn--dark { color: #fff; }
 .sw .sw-btn--dark:hover { color: #fff; }
+
+/* Paginas incrustadas en la laptop de la portada */
+.sw-embed .sw-topbar { display: none; }
+.sw-embed .sw-footer .sw-footer__bottom a[href*="inicio"], .sw-embed [data-embed-hide] { display: none; }
