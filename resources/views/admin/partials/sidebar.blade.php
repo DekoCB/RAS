@@ -406,6 +406,12 @@
                             Egresos
                         </a>
                     </li>
+                    <li class="{{ request()->routeIs('admin-sistema.proveedores.*') ? 'jp-sub-active' : '' }}">
+                        <a href="{{ route('admin-sistema.proveedores.index') }}">
+                            <span class="jp-sub-dot"></span>
+                            Proveedores
+                        </a>
+                    </li>
                     <li class="{{ request()->routeIs('admin-sistema.finanzas.flujo-caja') ? 'jp-sub-active' : '' }}">
                         <a href="{{ route('admin-sistema.finanzas.flujo-caja') }}">
                             <span class="jp-sub-dot"></span>

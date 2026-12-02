@@ -290,6 +290,7 @@ class FinanzasController extends Controller
             'metodosEgreso' => self::EGRESO_METODOS,
             'tiposComprobanteEgreso' => self::EGRESO_TIPOS_COMPROBANTE,
             'tipoCategoriaMap' => $this->mapaCategoriaPorTipoEgreso(),
+            'proveedoresEgreso' => \App\Models\Proveedor::orderBy('nombre')->get(['id', 'nombre', 'alias']),
             'docentesEgreso' => $this->listarDocentesParaEgreso(),
             'administrativosEgreso' => $this->listarAdministrativosParaEgreso(),
         ]);
@@ -310,6 +311,7 @@ class FinanzasController extends Controller
             'fecha' => ['required', 'date'],
             'nro_comprobante' => ['nullable', 'string', 'max:100'],
             'docente_curso' => ['nullable', 'required_if:subtipo,pago_docente,salario_administrativo', 'string', 'max:255'],
+            'proveedor_id' => ['nullable', 'integer', 'exists:proveedores,id'],
             'observaciones' => ['nullable', 'string', 'max:1200'],
             'redirect_fecha_inicio' => ['nullable', 'date'],
             'redirect_fecha_fin' => ['nullable', 'date'],
@@ -338,6 +340,7 @@ class FinanzasController extends Controller
             'nro_comprobante' => $nroComprobante,
             'referencia' => $nroComprobante,
             'docente_curso' => $docenteCurso,
+            'proveedor_id' => $data['proveedor_id'] ?? null,
             'observaciones' => $observaciones,
             'estado' => 'registrado',
         ]);

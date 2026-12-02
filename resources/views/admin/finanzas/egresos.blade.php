@@ -1067,6 +1067,15 @@
                                     @enderror
                                 </div>
                                 <div class="col-12">
+                                    <label class="form-label">Proveedor (opcional)</label>
+                                    <select name="proveedor_id" class="form-select">
+                                        <option value="">Sin proveedor</option>
+                                        @foreach ($proveedoresEgreso as $prov)
+                                            <option value="{{ $prov->id }}" @selected(old('proveedor_id') == $prov->id)>{{ $prov->nombre }}@if ($prov->alias) ({{ $prov->alias }})@endif</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-12">
                                     <label class="form-label">Observaciones</label>
                                     <textarea
                                         name="observaciones"

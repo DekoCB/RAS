@@ -206,6 +206,12 @@ Route::middleware(['auth', 'role:SuperAdmin'])
             ->name('finanzas.ingresos');
         Route::get('finanzas/ingresos/excel', [AdminFinanzasController::class, 'exportarIngresosExcel'])
             ->name('finanzas.ingresos.excel');
+        Route::get('proveedores', [\App\Http\Controllers\Admin\ProveedorController::class, 'index'])->name('proveedores.index');
+        Route::post('proveedores', [\App\Http\Controllers\Admin\ProveedorController::class, 'store'])->name('proveedores.store');
+        Route::put('proveedores/{proveedor}', [\App\Http\Controllers\Admin\ProveedorController::class, 'update'])->name('proveedores.update');
+        Route::delete('proveedores/{proveedor}', [\App\Http\Controllers\Admin\ProveedorController::class, 'destroy'])->name('proveedores.destroy');
+        Route::post('proveedores/{proveedor}/cuentas', [\App\Http\Controllers\Admin\ProveedorController::class, 'cuentaStore'])->name('proveedores.cuentas.store');
+        Route::delete('proveedores/{proveedor}/cuentas/{cuenta}', [\App\Http\Controllers\Admin\ProveedorController::class, 'cuentaDestroy'])->name('proveedores.cuentas.destroy');
         Route::get('finanzas/egresos', [AdminFinanzasController::class, 'egresos'])
             ->name('finanzas.egresos');
         Route::post('finanzas/egresos', [AdminFinanzasController::class, 'registrarEgreso'])
