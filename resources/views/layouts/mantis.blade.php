@@ -22,6 +22,10 @@ $dashboardUrl = match(true) {
 
     <title>@yield('title', 'Sistema de Raul')</title>
 
+    <script>
+        /* Aplica el tema guardado antes de pintar, para que no parpadee */
+        try { var t = localStorage.getItem('ras-tema'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+    </script>
     <link rel="stylesheet" href="{{ url('assets/css/plugins/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ url('assets/css/style-preset.css') }}">
@@ -29,6 +33,8 @@ $dashboardUrl = match(true) {
     <link rel="stylesheet" href="{{ url('css/marca.css') }}">
 
     @stack('styles')
+    <link rel="stylesheet" href="{{ url('css/tema-oscuro.css') }}?v={{ filemtime(public_path('css/tema-oscuro.css')) }}">
+    <link rel="stylesheet" href="{{ url('css/tema-oscuro-base.css') }}?v={{ filemtime(public_path('css/tema-oscuro-base.css')) }}">
 </head>
 
 <body class="@yield('body-class')" data-pc-layout="vertical" data-pc-theme="light" data-pc-theme_contrast="false"
@@ -125,6 +131,12 @@ $dashboardUrl = match(true) {
             {{-- [Mobile Media Block end] --}}
             <div class="ms-auto">
                 <ul class="list-unstyled mb-0">
+                    <li class="pc-h-item">
+                        <button type="button" class="ras-tema-btn pc-head-link" id="ras-tema-toggle" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+                            <svg class="i-luna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                            <svg class="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        </button>
+                    </li>
                     
                     <li class="dropdown pc-h-item header-user-profile">
                         <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#"
@@ -275,6 +287,32 @@ $dashboardUrl = match(true) {
     })();
     </script>
 
+    <script>
+        (function () {
+            var btn = document.getElementById('ras-tema-toggle');
+            if (!btn) return;
+            var root = document.documentElement;
+            function aplicar(t) {
+                root.setAttribute('data-bs-theme', t);
+                try { localStorage.setItem('ras-tema', t); } catch (e) {}
+            }
+            btn.addEventListener('click', function () {
+                var nuevo = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+                var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!document.startViewTransition || reducir) { aplicar(nuevo); return; }
+                var r = btn.getBoundingClientRect();
+                var x = r.left + r.width / 2, y = r.top + r.height / 2;
+                var radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+                var t = document.startViewTransition(function () { aplicar(nuevo); });
+                t.ready.then(function () {
+                    root.animate(
+                        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radio + 'px at ' + x + 'px ' + y + 'px)'] },
+                        { duration: 650, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+                    );
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
