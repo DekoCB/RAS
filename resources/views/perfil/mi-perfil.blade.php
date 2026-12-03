@@ -34,6 +34,12 @@
             background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
             font-size: .8rem; font-weight: 600; letter-spacing: .04em;
         }
+        .pf-foto-form { display: inline-flex; gap: 8px; margin: 12px 8px 0 0; flex-wrap: wrap; }
+        .pf-foto-btn { display: inline-block; cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.12); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 600; transition: background .2s; }
+        .pf-foto-btn:hover { background: rgba(255,255,255,.24); color: #fff; }
+        .pf-foto-btn--ok { background: #e83222; border-color: #e83222; }
+        .pf-foto-btn--ok:hover { background: #c42415; }
+        .pf-foto-btn--link { border-color: transparent; background: transparent; text-decoration: underline; padding-left: 4px; }
         .pf-card {
             border: 1px solid #e3e6f3; border-radius: 16px; background: #fff;
             box-shadow: 0 8px 24px rgba(15, 23, 66, .06);
@@ -60,9 +66,11 @@
     </style>
 @endpush
 
-@section('sidebar')
-    @include($perfil['sidebar'])
-@endsection
+@if ($perfil['sidebar'])
+    @section('sidebar')
+        @include($perfil['sidebar'])
+    @endsection
+@endif
 
 @section('content')
     @php
@@ -70,18 +78,51 @@
     @endphp
 
     <div class="pf-hero mb-4">
-        <div class="pf-avatar">
+        <div class="pf-avatar" id="pfAvatar">
             @if ($user->avatar_path)
-                <img src="{{ Storage::url($user->avatar_path) }}" alt="{{ $user->name }}">
+                <img src="{{ url('storage/' . ltrim($user->avatar_path, '/')) }}" alt="{{ $user->name }}" id="pfAvatarImg">
             @else
-                {{ $inicial }}
+                <span id="pfAvatarInicial">{{ $inicial }}</span>
             @endif
         </div>
         <div>
             <h2>{{ $user->name }}</h2>
             <span class="pf-role"><i data-feather="shield" style="width:14px;height:14px;"></i> {{ $perfil['rol'] }}</span>
+            <form method="POST" action="{{ route('perfil.foto') }}" enctype="multipart/form-data" class="pf-foto-form" id="pfFotoForm">
+                @csrf
+                <input type="file" name="foto" id="pfFoto" accept="image/png,image/jpeg,image/webp" hidden>
+                <label for="pfFoto" class="pf-foto-btn" id="pfElegir">Cambiar foto</label>
+                <button type="submit" class="pf-foto-btn pf-foto-btn--ok" id="pfGuardar" hidden>Guardar foto</button>
+                <button type="button" class="pf-foto-btn" id="pfCancelar" hidden>Cancelar</button>
+            </form>
+            @if ($user->avatar_path)
+                <form method="POST" action="{{ route('perfil.foto.quitar') }}" class="d-inline" onsubmit="return confirm('¿Quitar tu foto de perfil?')">
+                    @csrf @method('DELETE')
+                    <button class="pf-foto-btn pf-foto-btn--link" id="pfQuitar">Quitar foto</button>
+                </form>
+            @endif
         </div>
     </div>
+    @error('foto')<div class="alert alert-danger">{{ $message }}</div>@enderror
+    @if (session('status') === 'foto-updated')<div class="alert alert-success">Tu foto se actualizó.</div>@endif
+    @if (session('status') === 'foto-removed')<div class="alert alert-success">Quitaste tu foto de perfil.</div>@endif
+    <script>
+        (function () {
+            var inp = document.getElementById('pfFoto'), av = document.getElementById('pfAvatar');
+            var elegir = document.getElementById('pfElegir'), ok = document.getElementById('pfGuardar'), no = document.getElementById('pfCancelar');
+            var original = av.innerHTML;
+            inp.addEventListener('change', function () {
+                var f = inp.files[0];
+                if (!f) return;
+                av.innerHTML = '<img src="' + URL.createObjectURL(f) + '" alt="">';
+                elegir.hidden = true; ok.hidden = false; no.hidden = false;
+            });
+            no.addEventListener('click', function () {
+                inp.value = ''; av.innerHTML = original;
+                elegir.hidden = false; ok.hidden = true; no.hidden = true;
+            });
+        })();
+    </script>
 
     @if (session('status') === 'password-updated')
         <div class="alert alert-success">Tu contraseña se actualizó correctamente.</div>

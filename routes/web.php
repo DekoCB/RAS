@@ -88,6 +88,12 @@ Route::prefix('preinscripcion')->name('preinscripcion.')->group(function () {
         ->name('constancia');
 });
 
+Route::middleware(['auth'])->group(function () {
+    Route::get('/mi-perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil.mio');
+    Route::post('/mi-perfil/foto', [\App\Http\Controllers\PerfilController::class, 'foto'])->name('perfil.foto');
+    Route::delete('/mi-perfil/foto', [\App\Http\Controllers\PerfilController::class, 'quitarFoto'])->name('perfil.foto.quitar');
+});
+
 Route::get('/dashboard', DashboardRedirectController::class)
     ->middleware(['auth'])
     ->name('dashboard');

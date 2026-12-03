@@ -143,10 +143,27 @@ def convertir_var(prop, v):
     return None
 
 
+VARS = {}
+VAR_USO = re.compile(r'var\(\s*--([\w-]+)\s*(?:,[^)]*)?\)')
+
+
+def recolectar_vars(css):
+    for nombre, valor in re.findall(r'--([\w-]+)\s*:\s*([^;}{]+)', css):
+        valor = valor.strip()
+        if a_rgba(valor) and nombre not in VARS:
+            VARS[nombre] = valor
+
+
+def resolver_vars(v):
+    return VAR_USO.sub(lambda m: VARS.get(m.group(1), m.group(0)), v)
+
+
 def convertir_decls(decls):
     res = []
     for prop, val in decls:
         v = val.replace('!important', '').strip()
+        if not prop.startswith('--'):
+            v = resolver_vars(v)
         if prop.startswith('--'):
             nuevo = convertir_var(prop, v)
             if nuevo:
@@ -240,8 +257,59 @@ def procesar(css, salida, medios=''):
         salida.append(',\n'.join(sels) + ' {' + ' '.join(f'{p}: {v} !important;' for p, v in decls) + '}')
 
 
+def fuentes():
+    for f in sorted((RAIZ / 'public/css').glob('*.css')):
+        if f.stem in EXCLUIR or f.stem.startswith('sitio'):
+            continue
+        yield 'css', f, f.read_text(encoding='utf-8', errors='ignore')
+    for f in sorted((RAIZ / 'resources/views').rglob('*.blade.php')):
+        if 'sitio' in f.parts or f.name == 'portada.blade.php':
+            continue
+        yield 'blade', f, f.read_text(encoding='utf-8', errors='ignore')
+
+
+def estilos_en_linea(txt, salida, vistos):
+    """style="background:#f7f8fc" -> regla por atributo, para que el modo oscuro tambien los cubra."""
+    for m in re.finditer(r'style="([^"]*)"', txt):
+        attr = m.group(1)
+        if '{{' in attr or '{!!' in attr or '@' in attr:
+            continue
+        for d in attr.split(';'):
+            d = d.strip()
+            if ':' not in d:
+                continue
+            prop, val = [x.strip() for x in d.split(':', 1)]
+            prop = prop.lower()
+            if prop in ('background', 'background-color'):
+                if 'gradient' in val or 'url(' in val:
+                    continue
+                nuevo, cambio = reemplazar_colores(resolver_vars(val), mapear_fondo)
+                clave = 'background'
+            elif prop == 'color':
+                nuevo, cambio = reemplazar_colores(resolver_vars(val), mapear_texto)
+                clave = 'color'
+            elif prop.startswith('border'):
+                nuevo, cambio = reemplazar_colores(resolver_vars(val), mapear_borde)
+                clave = prop
+            else:
+                continue
+            if cambio and d not in vistos:
+                vistos.add(d)
+                salida.append('%s[style*="%s"] {%s: %s !important;}' % (PREFIJO, d.replace('"', "'"), clave, nuevo))
+
+
 def main():
+    for _tipo, _f, txt in fuentes():
+        if _tipo == 'css':
+            recolectar_vars(quitar_comentarios(txt))
+        else:
+            for m in re.finditer(r'<style[^>]*>(.*?)</style>', txt, flags=re.S):
+                recolectar_vars(quitar_comentarios(m.group(1)))
     salida = []
+    vistos = set()
+    for _tipo, _f, txt in fuentes():
+        if _tipo == 'blade':
+            estilos_en_linea(txt, salida, vistos)
     for f in sorted((RAIZ / 'public/css').glob('*.css')):
         if f.stem in EXCLUIR or f.stem.startswith('sitio'):
             continue

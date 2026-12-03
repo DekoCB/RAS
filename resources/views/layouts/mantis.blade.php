@@ -34,6 +34,7 @@ $dashboardUrl = match(true) {
 
     @stack('styles')
     <link rel="stylesheet" href="{{ url('css/tema-oscuro.css') }}?v={{ filemtime(public_path('css/tema-oscuro.css')) }}">
+    <link rel="stylesheet" href="{{ url('css/usuario-menu.css') }}?v={{ filemtime(public_path('css/usuario-menu.css')) }}">
     <link rel="stylesheet" href="{{ url('css/tema-oscuro-base.css') }}?v={{ filemtime(public_path('css/tema-oscuro-base.css')) }}">
 </head>
 
@@ -92,7 +93,7 @@ $dashboardUrl = match(true) {
         $avatarUrl = $avatarPath
             ? url('storage/' . ltrim($avatarPath, '/'))
             : url('assets/images/user/avatar-default.svg');
-        $profileRoute = route('profile.edit');
+        $profileRoute = route('perfil.mio');
         if (auth()->check()) {
             if (auth()->user()->hasRole('SuperAdmin') && \Illuminate\Support\Facades\Route::has('admin-sistema.perfil')) {
                 $profileRoute = route('admin-sistema.perfil');
@@ -141,7 +142,7 @@ $dashboardUrl = match(true) {
                     <li class="dropdown pc-h-item header-user-profile">
                         <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#"
                             role="button" aria-haspopup="false" data-bs-auto-close="outside" aria-expanded="false">
-                            <img src="{{ $avatarUrl }}" alt="user-image" class="user-avtar">
+                            @include('layouts.partials.avatar', ['size' => 36])
                             <span>
                                 <span class="d-flex align-items-center gap-1">
                                     <span class="h6 mb-0">{{ auth()->user()->name ?? 'Usuario' }}</span>
@@ -149,32 +150,37 @@ $dashboardUrl = match(true) {
                                 <span class="text-muted d-block text-xs">{{ $roleLabel }}</span>
                             </span>
                         </a>
-                        <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
-                            <div class="dropdown-header">
-                                <div class="d-flex mb-1">
-                                    <div class="flex-shrink-0">
-                                        <img src="{{ $avatarUrl }}" alt="user-image"
-                                            class="user-avtar wid-35">
-                                    </div>
-                                    <div class="flex-grow-1 ms-3">
-                                        <h6 class="mb-1">{{ auth()->user()->name ?? 'Usuario' }}</h6>
-                                        <span>{{ $roleLabel }}</span>
-                                    </div>
+                        <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown ras-um">
+                            <div class="ras-um__head">
+                                @include('layouts.partials.avatar', ['size' => 54])
+                                <div style="min-width:0;">
+                                    <p class="ras-um__name">{{ auth()->user()->name ?? 'Usuario' }}</p>
+                                    <span class="ras-um__rol">{{ $roleLabel }}</span>
+                                    @if (auth()->user()?->email && !str_ends_with(auth()->user()->email, '@ras.test'))
+                                        <span class="ras-um__mail">{{ auth()->user()->email }}</span>
+                                    @endif
                                 </div>
                             </div>
-                            <div class="dropdown-divider"></div>
-                            <a href="{{ $profileRoute }}" class="dropdown-item">
-                                <i class="ti ti-user"></i>
-                                <span>Mi Perfil</span>
-                            </a>
-                            <div class="dropdown-divider"></div>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="dropdown-item">
-                                    <i class="ti ti-power"></i>
-                                    <span>Cerrar Sesión</span>
+                            <div class="ras-um__body">
+                                <a href="{{ $profileRoute }}" class="ras-um__item">
+                                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                    <span>Mi perfil y foto</span>
+                                </a>
+                                <button type="button" class="ras-um__item ras-um__tema ras-tema-trigger">
+                                    <svg class="i-luna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                                    <svg class="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                                    <span>Cambiar tema</span>
+                                    <small>claro / oscuro</small>
                                 </button>
-                            </form>
+                                <div class="ras-um__sep"></div>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="ras-um__item ras-um__item--salir">
+                                        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                                        <span>Cerrar sesión</span>
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </li>
                 </ul>
@@ -289,14 +295,15 @@ $dashboardUrl = match(true) {
 
     <script>
         (function () {
-            var btn = document.getElementById('ras-tema-toggle');
-            if (!btn) return;
+            var botones = document.querySelectorAll('#ras-tema-toggle, .ras-tema-trigger');
+            if (!botones.length) return;
             var root = document.documentElement;
             function aplicar(t) {
                 root.setAttribute('data-bs-theme', t);
                 try { localStorage.setItem('ras-tema', t); } catch (e) {}
             }
-            btn.addEventListener('click', function () {
+            botones.forEach(function (btn) { btn.addEventListener('click', function () { cambiar(btn); }); });
+            function cambiar(btn) {
                 var nuevo = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
                 var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 if (!document.startViewTransition || reducir) { aplicar(nuevo); return; }
@@ -310,7 +317,7 @@ $dashboardUrl = match(true) {
                         { duration: 650, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
                     );
                 });
-            });
+            }
         })();
     </script>
 </body>
