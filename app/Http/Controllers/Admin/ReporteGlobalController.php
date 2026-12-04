@@ -642,8 +642,8 @@ class ReporteGlobalController extends Controller
 
         $estudiantesTotal = Estudiante::count();
         $estudiantesActivos = Estudiante::where('estado', 'activo')->count();
-        $docentesTotal = Docente::count();
-        $docentesActivos = Docente::where('estado', 'activo')->count();
+        $docentesTotal = Docente::whereNotNull('user_id')->count();
+        $docentesActivos = Docente::whereNotNull('user_id')->where('estado', 'activo')->count();
         $seccionesTotal = Seccion::when($anioId, fn($q) => $q->where('anio_escolar_id', $anioId))->count();
         $cursosTotal = Curso::count();
 

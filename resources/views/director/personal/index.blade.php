@@ -363,6 +363,12 @@
                     Secretarias
                     <span class="jp-tab-badge">{{ $secretarias->total() }}</span>
                 </button>
+                <button class="jp-tab-btn {{ $tab === 'apoyo' ? 'active' : '' }}"
+                        onclick="switchTab(event, 'apoyo')">
+                    <i data-feather="users" style="width:15px;height:15px;"></i>
+                    Personal de apoyo
+                    <span class="jp-tab-badge">{{ $apoyo->count() }}</span>
+                </button>
             </div>
 
             {{-- ────────── TAB: DOCENTES ────────── --}}
@@ -481,6 +487,28 @@
             </div>
 
             {{-- ────────── TAB: SECRETARIAS ────────── --}}
+            {{-- ────────── TAB: PERSONAL DE APOYO (sin usuario en el sistema) ────────── --}}
+            <div id="tab-apoyo" class="{{ $tab !== 'apoyo' ? 'd-none' : '' }}">
+                <div class="table-responsive">
+                    <table class="table table-hover jp-table align-middle mb-0">
+                        <thead><tr><th>Nombre</th><th>Cargo</th><th>Código</th><th>Estado</th></tr></thead>
+                        <tbody>
+                            @forelse ($apoyo as $a)
+                                <tr>
+                                    <td class="fw-bold">{{ trim($a->nombres . ' ' . $a->apellidos) }}</td>
+                                    <td>{{ \Illuminate\Support\Str::after($a->especialidad ?? '', 'Apoyo - ') ?: '—' }}</td>
+                                    <td>{{ $a->codigo ?? '—' }}</td>
+                                    <td><span class="badge bg-{{ $a->estado === 'activo' ? 'success' : 'secondary' }}">{{ ucfirst($a->estado) }}</span></td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="4" class="text-center text-muted py-4">No hay personal de apoyo registrado.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small text-muted mt-3 mb-0">Personal de la institución sin usuario en el sistema (limpieza, cafetín, auxiliares de aula).</p>
+            </div>
+
             <div id="tab-secretarias" class="{{ $tab !== 'secretarias' ? 'd-none' : '' }}">
                 <div class="table-responsive">
                     <table class="table table-hover jp-table align-middle mb-0">
@@ -1041,7 +1069,7 @@
 <script>
     function switchTab(event, name) {
         document.querySelectorAll('.jp-tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelectorAll('#tab-docentes, #tab-secretarias').forEach(t => t.classList.add('d-none'));
+        document.querySelectorAll('#tab-docentes, #tab-secretarias, #tab-apoyo').forEach(t => t.classList.add('d-none'));
         document.getElementById('tab-' + name).classList.remove('d-none');
         if (event?.currentTarget) {
             event.currentTarget.classList.add('active');

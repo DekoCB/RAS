@@ -62,6 +62,7 @@ class HorariosRasSeeder extends Seeder
         $this->asegurarSeccionB($anio);
 
         $docentes = $this->crearDocentes(collect($bloques)->pluck('docente')->filter()->unique());
+        [$tutores, $ingles] = $this->tutoresEIngles();
         $cursos = [];
 
         $porSeccion = collect($bloques)->groupBy(fn ($b) => $b['grado'] . '|' . $b['seccion']);
@@ -83,6 +84,12 @@ class HorariosRasSeeder extends Seeder
                 foreach ($items as $b) {
                     $cursos[$b['curso']] ??= Curso::firstOrCreate(['nombre' => $b['curso']])->id;
                     $docenteId = $b['docente'] ? ($docentes[$b['docente']] ?? null) : null;
+                    // Inicial y Primaria: la tutora del grado dicta lo que no tiene docente nombrado;
+                    // el Ingles de Inicial, 1ro y 2do lo dicta la profesora de Ingles de la lista docente.
+                    if ($docenteId === null && $b['curso'] === 'Ingles') {
+                        $docenteId = $ingles[$b['grado']] ?? null;
+                    }
+                    $docenteId ??= $tutores[$b['grado']] ?? null;
                     // Un bloque de 90 min ocupa dos bloques de 45: una fila por bloque, como la grilla del colegio.
                     foreach ($this->partirEnBloques($b['nivel'], $b['ini'], $b['fin']) as [$ini, $fin]) {
                         Horario::create([
@@ -136,6 +143,38 @@ class HorariosRasSeeder extends Seeder
             $bloques = array_map(fn ($b) => ['tipo' => $b[0], 'inicio' => $b[1], 'fin' => $b[2]], self::BLOQUES[$nivel]);
             HorarioEscolar::updateOrCreate(['nivel' => $nivel], $datos + ['bloques' => $bloques]);
         }
+    }
+
+    /**
+     * Tutor de cada grado y profesora de Ingles, segun la lista docente 2026
+     * (database/data/personal_ras_2026.json). 5to de Primaria lo tutela Richard Quispe Huancco,
+     * que ya viene de los cuadros de horario.
+     *
+     * @return array{0: array<string, int>, 1: array<string, int>}
+     */
+    public function tutoresEIngles(): array
+    {
+        $archivo = database_path('data/personal_ras_2026.json');
+        $lista = is_file($archivo) ? json_decode(file_get_contents($archivo), true) : [];
+        $idDe = fn (string $nombre) => User::where('email', Str::slug($nombre, '.') . '@ras.edu.pe')->value('id');
+
+        $tutores = [];
+        $ingles = [];
+        foreach ($lista as $p) {
+            if (!empty($p['tutor_de']) && ($id = $idDe($p['nombre']))) {
+                $tutores[$p['tutor_de']] = $id;
+            }
+            foreach ($p['ingles_en'] ?? [] as $grado) {
+                if ($id = $idDe($p['nombre'])) {
+                    $ingles[$grado] = $id;
+                }
+            }
+        }
+        if ($id = $idDe('Richard Quispe Huancco')) {
+            $tutores['5to de Primaria'] = $id;
+        }
+
+        return [$tutores, $ingles];
     }
 
     /** Divide un tramo en los bloques de clase del nivel; si no encaja, queda como una sola fila. */

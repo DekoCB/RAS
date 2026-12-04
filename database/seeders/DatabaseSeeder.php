@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             SecretariaSeeder::class,
             TarifasSeeder::class,
             ReglamentoInternoSeeder::class,
+            PersonalListaDocenteSeeder::class,
             HorariosRasSeeder::class,
             DepurarDatosPruebaSeeder::class,
             AlumnosRasSeeder::class,

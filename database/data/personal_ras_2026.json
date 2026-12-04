@@ -1,0 +1,18 @@
+[
+  {"nombre": "Lizbeth Tanya Huaracallo Jove", "tipo": "docente", "cargo": "Tutora Inicial 4 años", "tutor_de": "Inicial 4 años"},
+  {"nombre": "Dehyge Lizet Cari Mamani", "tipo": "docente", "cargo": "Tutora Inicial 5 años", "tutor_de": "Inicial 5 años"},
+  {"nombre": "Vianney Choque Jallo", "tipo": "docente", "cargo": "Tutora 1º de Primaria", "tutor_de": "1ro de Primaria"},
+  {"nombre": "Brigida Vargas Chipana", "tipo": "docente", "cargo": "Tutora 2º de Primaria", "tutor_de": "2do de Primaria"},
+  {"nombre": "Pamela Monica Mamani Condori", "tipo": "docente", "cargo": "Tutora 3º de Primaria", "tutor_de": "3ro de Primaria"},
+  {"nombre": "Julio Cesar Hilasaca Sucasaca", "tipo": "docente", "cargo": "Tutor 4º de Primaria", "tutor_de": "4to de Primaria"},
+  {"nombre": "Ada Mamani Vilca", "tipo": "docente", "cargo": "Docente 4º de Primaria (segunda linea de la lista; nombre incompleto)", "tutor_de": null},
+  {"nombre": "Yanet Miranda Vilca", "tipo": "docente", "cargo": "Tutora 6º de Primaria", "tutor_de": "6to de Primaria"},
+  {"nombre": "Esther Benilda Benavente Apaza", "tipo": "docente", "cargo": "Matematica", "tutor_de": null},
+  {"nombre": "Miguel Angel Callata Yerba", "tipo": "docente", "cargo": "Computacion", "tutor_de": null},
+  {"nombre": "Fanny Fiorella Vilca Zanga", "tipo": "docente", "cargo": "Arte", "tutor_de": null},
+  {"nombre": "Lizeth Cynthia Flores Adco", "tipo": "docente", "cargo": "Ingles Inicial, 1º y 2º de Primaria", "tutor_de": null, "ingles_en": ["Inicial 4 años", "Inicial 5 años", "1ro de Primaria", "2do de Primaria"]},
+  {"nombre": "Carlos Arias Espinoza", "tipo": "auxiliar", "cargo": "Auxiliar de I.E.", "tutor_de": null},
+  {"nombre": "Jazmín", "tipo": "apoyo", "cargo": "Auxiliar 5 años"},
+  {"nombre": "Aida Janeth Puma Mamani", "tipo": "apoyo", "cargo": "Personal de limpieza"},
+  {"nombre": "Alicia Ccapa", "tipo": "apoyo", "cargo": "Servicio de cafetin"}
+]

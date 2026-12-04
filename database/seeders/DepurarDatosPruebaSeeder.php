@@ -24,7 +24,9 @@ class DepurarDatosPruebaSeeder extends Seeder
     {
         $bloques = json_decode(file_get_contents(database_path('data/horarios_ras_2026.json')), true);
         $cursosOficiales = collect($bloques)->pluck('curso')->unique()->all();
+        $personal = json_decode(file_get_contents(database_path('data/personal_ras_2026.json')), true);
         $emailsOficiales = collect($bloques)->pluck('docente')->filter()->unique()
+            ->merge(collect($personal)->where('tipo', '!=', 'apoyo')->pluck('nombre'))
             ->map(fn ($n) => Str::slug($n, '.') . '@ras.edu.pe')->all();
 
         DB::statement('SET FOREIGN_KEY_CHECKS=0');
@@ -73,7 +75,10 @@ class DepurarDatosPruebaSeeder extends Seeder
     {
         $oficiales = User::whereIn('email', $emailsOficiales)->pluck('id');
 
-        $docentes = Docente::whereNotIn('user_id', $oficiales)->orWhereNull('user_id')->get();
+        // El personal de apoyo (sin usuario) forma parte de la lista oficial y se conserva.
+        $docentes = Docente::where(fn ($q) => $q->whereNotIn('user_id', $oficiales)->orWhereNull('user_id'))
+            ->where(fn ($q) => $q->whereNull('especialidad')->orWhere('especialidad', 'not like', 'Apoyo - %'))
+            ->get();
         $usuarios = $docentes->pluck('user_id')->filter()
             ->merge(User::role('Docente')->whereNotIn('id', $oficiales)->pluck('id'))
             ->unique()->values()->all();

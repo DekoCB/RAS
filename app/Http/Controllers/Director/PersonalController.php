@@ -43,6 +43,7 @@ class PersonalController extends Controller
                 ->orderByDesc('created_at')
         )->paginate(10, ['*'], 'pag_sec')->withQueryString();
 
+        $apoyo = Docente::whereNull('user_id')->orderBy('apellidos')->orderBy('nombres')->get();
         $totalDocentes   = User::role('Docente')->count();
         $totalSecretarias = User::role('Secretaria')->count();
         $nextCodigo = 'DOC-' . str_pad((string) ((Docente::max('id') ?? 0) + 1), 5, '0', STR_PAD_LEFT);
@@ -50,6 +51,7 @@ class PersonalController extends Controller
         return view('director.personal.index', compact(
             'docentes',
             'secretarias',
+            'apoyo',
             'busqueda',
             'tab',
             'totalDocentes',
