@@ -49,4 +49,13 @@ class Seccion extends Model
             ->withPivot(['anio_escolar_id', 'periodo_academico_id', 'docente_id'])
             ->withTimestamps();
     }
+
+    /** Secciones de un docente: donde dicta algun curso o donde es cotutor. */
+    public function scopeAsignadasA($query, int $userId)
+    {
+        return $query->where(function ($q) use ($userId) {
+            $q->whereHas('cursos', fn ($c) => $c->where('docente_id', $userId))
+                ->orWhereIn('secciones.id', \Illuminate\Support\Facades\DB::table('seccion_cotutores')->where('user_id', $userId)->select('seccion_id'));
+        });
+    }
 }

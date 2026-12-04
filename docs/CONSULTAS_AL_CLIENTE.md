@@ -18,12 +18,10 @@ Si fueron sustituidos, hay que pasar sus horarios a los docentes nuevos (Directo
 
 ## 2. Datos incompletos
 
-- **4º de Primaria:** la lista trae dos nombres: Julio César Hilasaca Sucasaca y una segunda línea "Ada … Mamani Vilca"
-  (el primer nombre no se lee). Se registró a Julio como tutor del grado y a "Ada Mamani Vilca" como docente sin asignar.
-  Confirmar quién es el tutor, el nombre completo de la segunda docente y qué dicta.
+- **4º de Primaria:** resuelto. Julio César Hilasaca Sucasaca es el tutor y Ada Mamani Vilca la cotutora (apoya a Julio). Falta solo el primer nombre completo de Ada, que no se lee en la lista.
 - **Computación de Inicial y Primaria:** el sistema tiene a "Vanesa" (Miss Vanesa de los horarios). Podría ser
   Vanessa Beatriz Mamani Mamani, de la lista docente. Confirmar para completar su nombre.
-- **Luz Zela Espinoza** (coordinadora general, promotoría) y **Yoel Parrilla Choque** (director general): confirmar si necesitan usuario.
+- **Yoel Parrilla Choque** y **Luz Zela Espinoza**: ya tienen usuario (resuelto). Confirmar los permisos de cada uno: Yoel tiene Director, Promotora y Coordinador Académico (además de Docente); Luz tiene Promotora y Coordinadora General.
 
 ## 3. Supuestos aplicados
 

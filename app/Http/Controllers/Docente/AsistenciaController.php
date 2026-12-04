@@ -32,9 +32,7 @@ class AsistenciaController extends Controller
 
         // Obtener las secciones donde el docente dicta cursos (evitando duplicados)
         $seccionesAsignadas = Seccion::with(['grado', 'aula'])
-            ->whereHas('cursos', function ($query) {
-                $query->where('docente_id', Auth::id());
-            })
+            ->asignadasA(Auth::id())
             ->distinct()
             ->get();
 
@@ -49,9 +47,7 @@ class AsistenciaController extends Controller
         }
 
         $secciones = Seccion::with(['grado', 'aula'])
-            ->whereHas('cursos', function ($query) {
-                $query->where('docente_id', Auth::id());
-            })
+            ->asignadasA(Auth::id())
             ->distinct()
             ->orderBy('nombre')
             ->orderBy('grado_id')
@@ -68,9 +64,7 @@ class AsistenciaController extends Controller
             $seccion = Seccion::with('grado')->find($seccionId);
 
             $tieneAcceso = Seccion::where('id', $seccionId)
-                ->whereHas('cursos', function ($query) {
-                    $query->where('docente_id', Auth::id());
-                })->exists();
+                ->asignadasA(Auth::id())->exists();
 
             if ($tieneAcceso) {
                 if (!$request->has('fecha')) {
@@ -162,9 +156,7 @@ class AsistenciaController extends Controller
             ?? AnioEscolar::orderByDesc('fecha_inicio')->first();
 
         $seccionesAsignadas = Seccion::with(['grado', 'aula'])
-            ->whereHas('cursos', function ($query) {
-                $query->where('docente_id', Auth::id());
-            })
+            ->asignadasA(Auth::id())
             ->distinct()
             ->orderBy('grado_id')
             ->orderBy('nombre')
@@ -316,9 +308,7 @@ class AsistenciaController extends Controller
 
         // ✅ EXTRA IMPORTANTE: validar que el DOCENTE tenga acceso a esa sección
         $tieneAcceso = Seccion::where('id', $seccionId)
-            ->whereHas('cursos', function ($query) {
-                $query->where('docente_id', Auth::id());
-            })->exists();
+            ->asignadasA(Auth::id())->exists();
 
         if (!$tieneAcceso) {
             return response()->json([

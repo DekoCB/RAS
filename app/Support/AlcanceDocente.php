@@ -21,11 +21,13 @@ class AlcanceDocente
     /** IDs de secciones en las que el docente dicta algun curso (todos los anios). */
     public static function seccionIds(User $user, ?int $anioId = null): Collection
     {
-        return DB::table('seccion_curso')
+        $dicta = DB::table('seccion_curso')
             ->where('docente_id', $user->id)
             ->when($anioId, fn ($q) => $q->where('anio_escolar_id', $anioId))
             ->distinct()
             ->pluck('seccion_id');
+
+        return $dicta->merge(DB::table('seccion_cotutores')->where('user_id', $user->id)->pluck('seccion_id'))->unique()->values();
     }
 
     public static function dictaEnSeccion(User $user, ?int $seccionId): bool

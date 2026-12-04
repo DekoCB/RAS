@@ -43,19 +43,37 @@ class PersonalListaDocenteSeeder extends Seeder
 
             $email = Str::slug($p['nombre'], '.') . '@ras.edu.pe';
             $user = User::firstOrCreate(['email' => $email], ['name' => $p['nombre'], 'password' => Hash::make('Prueba2026')]);
-            $rol = $p['tipo'] === 'auxiliar' ? 'Auxiliar' : 'Docente';
-            if (!$user->hasRole($rol)) {
-                $user->assignRole($rol);
+            $roles = $p['tipo'] === 'directivo' ? $p['roles'] : [$p['tipo'] === 'auxiliar' ? 'Auxiliar' : 'Docente'];
+            foreach ($roles as $rol) {
+                if (!$user->hasRole($rol)) {
+                    $user->assignRole($rol);
+                }
             }
+            $rol = $roles[0];
             if (empty($user->dni)) {
                 $user->update(['dni' => Str::lower($partes[0]) . '.' . Str::lower($partes[count($partes) - 2] ?? $partes[0])]);
             }
-            $docente = Docente::firstOrCreate(['user_id' => $user->id], [
-                'nombres' => $nombres, 'apellidos' => $apellidos, 'estado' => 'activo',
-            ]);
-            $docente->update(['especialidad' => $p['cargo']]);
-            if (empty($docente->codigo)) {
-                $docente->update(['codigo' => ($rol === 'Auxiliar' ? 'AUX-' : 'DOC-') . str_pad((string) $docente->id, 5, '0', STR_PAD_LEFT)]);
+            // Los directivos que no dictan clases solo necesitan usuario; Yoel ya tiene ficha docente.
+            if ($p['tipo'] !== 'directivo') {
+                $docente = Docente::firstOrCreate(['user_id' => $user->id], [
+                    'nombres' => $nombres, 'apellidos' => $apellidos, 'estado' => 'activo',
+                ]);
+                $docente->update(['especialidad' => $p['cargo']]);
+                if (empty($docente->codigo)) {
+                    $docente->update(['codigo' => ($rol === 'Auxiliar' ? 'AUX-' : 'DOC-') . str_pad((string) $docente->id, 5, '0', STR_PAD_LEFT)]);
+                }
+            }
+
+            if (!empty($p['cotutora_de'])) {
+                $anio = \App\Models\AnioEscolar::where('activo', true)->first();
+                $seccion = $anio ? \App\Models\Seccion::where('anio_escolar_id', $anio->id)->where('nombre', 'A')
+                    ->whereHas('grado', fn ($g) => $g->where('nombre', $p['cotutora_de']))->first() : null;
+                if ($seccion) {
+                    \Illuminate\Support\Facades\DB::table('seccion_cotutores')->updateOrInsert(
+                        ['seccion_id' => $seccion->id, 'user_id' => $user->id],
+                        ['created_at' => now(), 'updated_at' => now()]
+                    );
+                }
             }
         }
     }
