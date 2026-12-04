@@ -1,0 +1,305 @@
+/* Modo "app movil" (WebView): quita el marco de la web y compacta el asistente. */
+
+.pc-sidebar,
+.pc-header,
+.page-header,
+.pc-footer,
+.pc-menu-overlay,
+.sidebar-overlay,
+.loader-bg {
+  display: none !important;
+}
+
+html,
+body {
+  background: #f4f6fb !important;
+  overflow-x: hidden;
+}
+
+.pc-container {
+  margin-left: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  top: 0 !important;
+  min-height: 100vh !important;
+}
+
+.pc-container .pc-content {
+  padding: 10px 10px 90px !important;
+}
+
+.card {
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(19, 28, 88, 0.08) !important;
+  margin-bottom: 12px !important;
+}
+
+.card-body {
+  padding: 14px !important;
+}
+
+/* ---- Pasos del asistente: una sola fila compacta ---- */
+.wizard-top .card-body {
+  padding: 12px 6px !important;
+}
+
+.wizard-steps {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  row-gap: 0 !important;
+  padding: 4px 0 0 !important;
+}
+
+.wizard-progress {
+  display: block !important;
+  left: 10% !important;
+  right: 10% !important;
+  top: 18px !important;
+}
+
+.wizard-step {
+  gap: 4px !important;
+  font-size: 0.6rem !important;
+  line-height: 1.15 !important;
+  padding: 0 1px;
+}
+
+.wizard-step__circle {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 0.8rem;
+}
+
+.wizard-step span:not(.wizard-step__circle) {
+  display: block;
+  word-break: break-word;
+}
+
+.wizard-step:not(.is-active):not(.is-done) span:not(.wizard-step__circle) {
+  opacity: 0.8;
+}
+
+/* ---- Formularios y botones a ancho completo ---- */
+.form-grid,
+.form-grid.form-grid-3,
+.form-grid.form-grid-4,
+.summary-grid {
+  grid-template-columns: 1fr !important;
+}
+
+.form-grid .span-2,
+.summary-note {
+  grid-column: span 1 !important;
+}
+
+.form-control,
+.form-select,
+select,
+input[type='text'],
+input[type='number'],
+input[type='date'],
+input[type='email'],
+input[type='tel'] {
+  font-size: 16px !important; /* evita el zoom automatico al enfocar */
+  min-height: 44px;
+}
+
+.wizard-actions {
+  display: flex !important;
+  flex-direction: column-reverse;
+  gap: 8px !important;
+}
+
+.wizard-actions .btn,
+.wizard-actions a.btn {
+  width: 100% !important;
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+.table-responsive,
+table {
+  max-width: 100%;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ======================================================================
+   Adaptacion general a pantallas de celular (todos los modulos)
+   ====================================================================== */
+
+/* Nada puede ser mas ancho que la pantalla */
+.pc-content,
+.pc-content .card,
+.pc-content .card-body,
+.pc-content form,
+.pc-content .row {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+.pc-content .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.pc-content .row > [class*='col'] {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.pc-content img,
+.pc-content canvas,
+.pc-content video,
+.pc-content iframe {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* Barras de filtros, buscadores y acciones: se acomodan en varias lineas */
+.pc-content [class*='filter'],
+.pc-content [class*='search'],
+.pc-content [class*='toolbar'],
+.pc-content [class*='-actions'],
+.pc-content [class*='__top'],
+.pc-content [class*='__bottom'],
+.pc-content .btn-group,
+.pc-content .d-flex {
+  flex-wrap: wrap !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+.pc-content [class*='search-form'],
+.pc-content [class*='search-inputs'] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  flex: 1 1 100% !important;
+  gap: 8px !important;
+}
+
+.pc-content [class*='search-form'] > *,
+.pc-content [class*='search-inputs'] > *,
+.pc-content [class*='filter__bottom'] {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.pc-content .input-group {
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+
+.pc-content .form-control,
+.pc-content .form-select,
+.pc-content select,
+.pc-content textarea,
+.pc-content input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']) {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Botones de accion de las barras: ancho completo y facil de tocar */
+.pc-content [class*='search-form'] .btn,
+.pc-content [class*='filter'] .btn,
+.pc-content [class*='toolbar'] .btn {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}
+
+/* Rejillas con varias columnas: una sola columna */
+.pc-content [class*='grid'] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Tablas: se desplazan horizontalmente dentro de su tarjeta */
+.em-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  width: 100%;
+}
+
+.em-scroll > table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.em-scroll th,
+.em-scroll td {
+  white-space: nowrap;
+}
+
+/* Ventanas emergentes (modales) que caben en la pantalla */
+.modal-dialog {
+  margin: 8px !important;
+  max-width: calc(100vw - 16px) !important;
+}
+
+.modal-content {
+  max-width: 100%;
+}
+
+/* Paginacion compacta */
+.pagination {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Titulos y textos largos no empujan el ancho */
+.pc-content h1,
+.pc-content h2,
+.pc-content h3,
+.pc-content h4,
+.pc-content p,
+.pc-content a,
+.pc-content span {
+  overflow-wrap: anywhere;
+}
+
+/* Tablas con scroll nativo de Bootstrap: columnas legibles, sin partir los textos */
+.table-responsive > table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.table-responsive th,
+.table-responsive td {
+  white-space: nowrap;
+}
+
+/* Boton de buscar que solo tiene icono: agrega el texto */
+.pc-content [class*='search-btn']::after {
+  content: 'Buscar';
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+/* Botones de accion dentro de tablas: se quedan en una sola fila */
+.pc-content td [class*='action'],
+.pc-content td .d-flex,
+.pc-content td .btn-group,
+.pc-content th .d-flex {
+  flex-wrap: nowrap !important;
+}
+
+.pc-content td .btn,
+.pc-content td a.btn {
+  width: auto !important;
+  min-height: 0;
+}
+
+.pc-content button[aria-label='Buscar']::after {
+  content: 'Buscar';
+  margin-left: 8px;
+  font-weight: 600;
+}

@@ -93,6 +93,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/mi-perfil/foto', [\App\Http\Controllers\PerfilController::class, 'foto'])->name('perfil.foto');
     Route::delete('/mi-perfil/foto', [\App\Http\Controllers\PerfilController::class, 'quitarFoto'])->name('perfil.foto.quitar');
 });
+Route::get('/mobile-login/{user}', [\App\Http\Controllers\Api\WebLinkController::class, 'login'])
+    ->middleware('signed')
+    ->name('mobile.login');
 
 Route::get('/dashboard', DashboardRedirectController::class)
     ->middleware(['auth'])

@@ -11,9 +11,17 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('logout', [AuthApiController::class, 'logout']);
         Route::get('me', [AuthApiController::class, 'me']);
+        Route::get('web-link', [\App\Http\Controllers\Api\WebLinkController::class, 'link']);
+
+        // Lector QR nativo de la app: reutiliza la misma logica de registro de la web.
+        Route::post('qr/personal/scan', [\App\Http\Controllers\Secretaria\AsistenciaDocenteController::class, 'scan'])
+            ->middleware('role:Secretaria|SuperAdmin|Director');
+        Route::post('qr/alumnos/scan', [\App\Http\Controllers\Docente\AsistenciaController::class, 'scan'])
+            ->middleware('role:Docente');
 
         Route::prefix('admin')->middleware('role:SuperAdmin|Director|Administracion')->group(function () {
             Route::get('resumen', [AdminApiController::class, 'resumen']);
+            Route::get('filtros', [AdminApiController::class, 'filtros']);
             Route::get('usuarios', [AdminApiController::class, 'usuarios']);
             Route::get('anios', [AdminApiController::class, 'anios']);
             Route::get('cursos', [AdminApiController::class, 'cursos']);

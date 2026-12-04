@@ -31,13 +31,32 @@ class AdminApiController extends Controller
         ]);
     }
 
+    public function filtros(): JsonResponse
+    {
+        $anio = AnioEscolar::where('activo', true)->value('id');
+
+        return response()->json([
+            'roles' => \Spatie\Permission\Models\Role::orderBy('name')->pluck('name'),
+            'niveles' => DB::table('grados')->distinct()->orderBy('nivel')->pluck('nivel'),
+            'grados' => DB::table('grados')->orderBy('orden')->get(['id', 'nombre', 'nivel']),
+            'secciones' => DB::table('secciones')
+                ->join('grados', 'grados.id', '=', 'secciones.grado_id')
+                ->when($anio, fn ($q) => $q->where('secciones.anio_escolar_id', $anio))
+                ->orderBy('grados.orden')->orderBy('secciones.nombre')
+                ->get(['secciones.id', 'secciones.nombre', 'secciones.grado_id']),
+            'metodos_pago' => DB::table('pagos')->whereNotNull('metodo')->distinct()->pluck('metodo'),
+        ]);
+    }
+
     public function usuarios(Request $request): JsonResponse
     {
         $q = trim((string) $request->input('q'));
+        $role = $request->input('role');
         $users = User::with('roles')
+            ->when($role, fn ($x) => $x->whereHas('roles', fn ($r) => $r->where('name', $role)))
             ->when($q !== '', fn ($x) => $x->where(fn ($w) => $w
                 ->where('name', 'like', "%$q%")->orWhere('dni', 'like', "%$q%")->orWhere('email', 'like', "%$q%")))
-            ->orderBy('name')->limit(100)->get()
+            ->orderBy('name')->limit(200)->get()
             ->map(fn ($u) => [
                 'id' => $u->id,
                 'name' => $u->name,
@@ -49,9 +68,12 @@ class AdminApiController extends Controller
         return response()->json(['usuarios' => $users]);
     }
 
-    public function anios(): JsonResponse
+    public function anios(Request $request): JsonResponse
     {
-        return response()->json(['anios' => AnioEscolar::orderByDesc('fecha_inicio')->get()
+        return response()->json(['anios' => AnioEscolar::orderByDesc('fecha_inicio')
+            ->when($request->filled('activo'), fn ($q) => $q->where('activo', $request->input('activo') === '1'))
+            ->when($request->filled('q'), fn ($q) => $q->where('nombre', 'like', '%'.trim($request->input('q')).'%'))
+            ->get()
             ->map(fn ($a) => [
                 'id' => $a->id,
                 'nombre' => $a->nombre,
@@ -61,17 +83,24 @@ class AdminApiController extends Controller
             ])]);
     }
 
-    public function cursos(): JsonResponse
+    public function cursos(Request $request): JsonResponse
     {
-        return response()->json(['cursos' => Curso::orderBy('nombre')->get(['id', 'nombre', 'codigo'])]);
+        $q = trim((string) $request->input('q'));
+
+        return response()->json(['cursos' => Curso::orderBy('nombre')
+            ->when($q !== '', fn ($x) => $x->where(fn ($w) => $w->where('nombre', 'like', "%$q%")->orWhere('codigo', 'like', "%$q%")))
+            ->get(['id', 'nombre', 'codigo'])]);
     }
 
-    public function secciones(): JsonResponse
+    public function secciones(Request $request): JsonResponse
     {
         $rows = DB::table('secciones')
             ->join('grados', 'grados.id', '=', 'secciones.grado_id')
             ->join('anios_escolares', 'anios_escolares.id', '=', 'secciones.anio_escolar_id')
             ->where('anios_escolares.activo', true)
+            ->when($request->filled('nivel'), fn ($q) => $q->where('grados.nivel', $request->input('nivel')))
+            ->when($request->filled('grado_id'), fn ($q) => $q->where('grados.id', $request->input('grado_id')))
+            ->when($request->filled('turno'), fn ($q) => $q->where('secciones.turno', $request->input('turno')))
             ->orderBy('grados.orden')->orderBy('secciones.nombre')
             ->get(['secciones.id', 'grados.nombre as grado', 'grados.nivel', 'secciones.nombre as seccion', 'secciones.turno']);
 
@@ -85,11 +114,15 @@ class AdminApiController extends Controller
             ->join('estudiantes', 'estudiantes.id', '=', 'matriculas.estudiante_id')
             ->leftJoin('grados', 'grados.id', '=', 'matriculas.grado_id')
             ->leftJoin('secciones', 'secciones.id', '=', 'matriculas.seccion_id')
+            ->when($request->filled('nivel'), fn ($x) => $x->where('grados.nivel', $request->input('nivel')))
+            ->when($request->filled('grado_id'), fn ($x) => $x->where('matriculas.grado_id', $request->input('grado_id')))
+            ->when($request->filled('seccion_id'), fn ($x) => $x->where('matriculas.seccion_id', $request->input('seccion_id')))
+            ->when($request->filled('estado'), fn ($x) => $x->where('matriculas.estado', $request->input('estado')))
             ->when($q !== '', fn ($x) => $x->where(fn ($w) => $w
                 ->where('estudiantes.nombres', 'like', "%$q%")
                 ->orWhere('estudiantes.apellidos', 'like', "%$q%")
                 ->orWhere('estudiantes.dni', 'like', "%$q%")))
-            ->orderByDesc('matriculas.id')->limit(100)
+            ->orderBy('estudiantes.apellidos')->limit(200)
             ->get([
                 'matriculas.id', 'matriculas.estado', 'matriculas.fecha_matricula',
                 'estudiantes.nombres', 'estudiantes.apellidos', 'estudiantes.dni',
@@ -99,18 +132,27 @@ class AdminApiController extends Controller
         return response()->json(['matriculas' => $rows]);
     }
 
-    public function finanzas(): JsonResponse
+    public function finanzas(Request $request): JsonResponse
     {
-        $pagos = DB::table('pagos')->orderByDesc('fecha_pago')->limit(50)
-            ->get(['id', 'monto', 'fecha_pago', 'metodo', 'estado']);
-        $egresos = DB::table('ingresos_egresos')->where('tipo', 'egreso')->orderByDesc('fecha')->limit(50)
-            ->get(['id', 'concepto', 'monto', 'fecha', 'estado']);
+        $ini = $request->input('fecha_inicio');
+        $fin = $request->input('fecha_fin');
+
+        $pagosQ = DB::table('pagos')
+            ->when($ini, fn ($q) => $q->whereDate('fecha_pago', '>=', $ini))
+            ->when($fin, fn ($q) => $q->whereDate('fecha_pago', '<=', $fin))
+            ->when($request->filled('metodo'), fn ($q) => $q->where('metodo', $request->input('metodo')))
+            ->when($request->filled('estado'), fn ($q) => $q->where('estado', $request->input('estado')));
+
+        $egresosQ = DB::table('ingresos_egresos')->where('tipo', 'egreso')
+            ->when($ini, fn ($q) => $q->whereDate('fecha', '>=', $ini))
+            ->when($fin, fn ($q) => $q->whereDate('fecha', '<=', $fin))
+            ->when($request->filled('q'), fn ($q) => $q->where('concepto', 'like', '%'.trim($request->input('q')).'%'));
 
         return response()->json([
-            'total_pagos' => (float) DB::table('pagos')->where('estado', '!=', 'anulado')->sum('monto'),
-            'total_egresos' => (float) DB::table('ingresos_egresos')->where('tipo', 'egreso')->where('estado', '!=', 'anulado')->sum('monto'),
-            'pagos' => $pagos,
-            'egresos' => $egresos,
+            'total_pagos' => (float) (clone $pagosQ)->where('estado', '!=', 'anulado')->sum('monto'),
+            'total_egresos' => (float) (clone $egresosQ)->where('estado', '!=', 'anulado')->sum('monto'),
+            'pagos' => (clone $pagosQ)->orderByDesc('fecha_pago')->limit(100)->get(['id', 'monto', 'fecha_pago', 'metodo', 'estado']),
+            'egresos' => (clone $egresosQ)->orderByDesc('fecha')->limit(100)->get(['id', 'concepto', 'monto', 'fecha', 'estado']),
         ]);
     }
 }

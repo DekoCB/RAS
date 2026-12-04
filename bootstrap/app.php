@@ -7,6 +7,10 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Session\TokenMismatchException;
 
+// Con Apache (ZTS) varios proyectos Laravel comparten el mismo proceso y se "contagian"
+// las variables de entorno (DB_CONNECTION, CACHE_PREFIX...). Este proyecto solo lee su .env.
+\Illuminate\Support\Env::disablePutenv();
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',

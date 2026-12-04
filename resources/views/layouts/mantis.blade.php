@@ -36,6 +36,9 @@ $dashboardUrl = match(true) {
     <link rel="stylesheet" href="{{ url('css/tema-oscuro.css') }}?v={{ filemtime(public_path('css/tema-oscuro.css')) }}">
     <link rel="stylesheet" href="{{ url('css/usuario-menu.css') }}?v={{ filemtime(public_path('css/usuario-menu.css')) }}">
     <link rel="stylesheet" href="{{ url('css/tema-oscuro-base.css') }}?v={{ filemtime(public_path('css/tema-oscuro-base.css')) }}">
+    @if (session('embedded_app'))
+        <link rel="stylesheet" href="{{ url('css/app-embed.css') }}?v={{ @filemtime(public_path('css/app-embed.css')) }}">
+    @endif
 </head>
 
 <body class="@yield('body-class')" data-pc-layout="vertical" data-pc-theme="light" data-pc-theme_contrast="false"
@@ -320,6 +323,9 @@ $dashboardUrl = match(true) {
             }
         })();
     </script>
+    @if (session('embedded_app'))
+        <script src="{{ url('js/app-embed.js') }}?v={{ @filemtime(public_path('js/app-embed.js')) }}"></script>
+    @endif
 </body>
 
 </html>
