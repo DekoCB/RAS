@@ -140,3 +140,43 @@ body.sw:has(.sw-wizard) main, body.sw:has(.sw-page) main { color: var(--sw-blue)
 .sw-hero__foto .sw-script { left: -6%; top: 58%; }
 .sw-gallery__item--alta { background: #fff; } .sw-gallery__item--alta img { object-fit: contain; }
 .sw-footer__grid { grid-template-columns: 1.5fr 1fr; } .sw-sede2__mapa { background: #eef2ff; }
+
+/* ---------- Requisitos de matricula ---------- */
+.sw-req__grid { display: grid; grid-template-columns: minmax(250px, 340px) 1fr; gap: 28px; align-items: start; margin-top: 8px; }
+.sw-req__tabs { display: grid; gap: 12px; position: sticky; top: 96px; }
+.sw-req__tab { display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; padding: 18px 20px; border-radius: 16px; border: 1.5px solid var(--sw-line); background: #fff; color: var(--sw-blue); font: inherit; box-shadow: 0 6px 18px rgba(11, 22, 68, .06); transition: transform .2s, box-shadow .2s, background .2s, color .2s; }
+.sw-req__tab svg { width: 26px; height: 26px; flex: 0 0 26px; stroke: var(--sw-red); }
+.sw-req__tab b { display: block; font-size: 1.02rem; }
+.sw-req__tab small { display: block; margin-top: 3px; font-size: .78rem; font-weight: 500; color: var(--sw-ink-soft); line-height: 1.35; }
+.sw-req__tab:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(11, 22, 68, .12); }
+.sw-req__tab.is-active { background: var(--sw-blue); color: #fff; border-color: var(--sw-blue); box-shadow: 0 4px 0 #050a22, 0 14px 28px rgba(11, 22, 68, .25); }
+.sw-req__tab.is-active small { color: rgba(255, 255, 255, .78); }
+.sw-req__tab.is-active svg { stroke: #fff; }
+.sw-req__panel { display: none; background: #fff; border: 1px solid var(--sw-line); border-radius: 24px; padding: 32px; box-shadow: var(--sw-shadow); }
+.sw-req__panel.is-active { display: block; animation: swReq .35s ease; }
+@keyframes swReq { from { opacity: 0; transform: translateY(8px); } }
+.sw-req__panel h2 { margin: 0 0 22px; font-size: 1.7rem; }
+.sw-req__pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sw-req__paso { border: 1px solid var(--sw-line); border-radius: 18px; padding: 20px 22px; background: linear-gradient(160deg, #fff 60%, #f4f7ff); }
+.sw-req__paso--ancho { grid-column: 1 / -1; }
+.sw-req__paso header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sw-req__paso header svg { width: 22px; height: 22px; stroke: var(--sw-red); flex: 0 0 22px; }
+.sw-req__paso h3 { margin: 0; font-size: 1.02rem; }
+.sw-req__n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--sw-red); color: #fff; font: 400 1.1rem 'Anton', sans-serif; box-shadow: 0 3px 0 #8f0000; }
+.sw-req__paso ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sw-req__paso > ul > li { position: relative; padding-left: 26px; color: var(--sw-ink-soft); line-height: 1.45; }
+.sw-req__paso > ul > li:not(.sw-req__sub)::before { content: ''; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #e9eefc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fc0000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 10px no-repeat; }
+.sw-req__sub { padding-left: 26px !important; }
+.sw-req__sub ul { gap: 5px; }
+.sw-req__sub li { position: relative; padding-left: 16px; font-size: .9rem; color: var(--sw-ink-soft); }
+.sw-req__sub li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--sw-blue); }
+.sw-req__pendiente { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: 18px; background: #f4f7ff; border: 1.5px dashed #c3cdee; color: var(--sw-blue); }
+.sw-req__pendiente svg { width: 30px; height: 30px; flex: 0 0 30px; stroke: var(--sw-red); }
+.sw-req__pendiente p { margin: 6px 0 0; color: var(--sw-ink-soft); }
+.sw-req__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+@media (max-width: 860px) {
+  .sw-req__grid { grid-template-columns: 1fr; }
+  .sw-req__tabs { position: static; grid-template-columns: 1fr; }
+  .sw-req__pasos { grid-template-columns: 1fr; }
+  .sw-req__panel { padding: 22px 18px; }
+}

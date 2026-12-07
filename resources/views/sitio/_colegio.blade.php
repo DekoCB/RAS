@@ -88,6 +88,7 @@
                 <a class="sw-nav__link" href="#sedes">Sedes</a>
                 <a class="sw-nav__link" href="#horarios">Horarios</a>
                 <a class="sw-nav__link" href="#admision">Admisión</a>
+                <a class="sw-nav__link" href="{{ route('sitio.requisitos') }}">Requisitos</a>
                 <a class="sw-nav__link" href="#contacto">Contacto</a>
                 <a class="sw-btn sw-btn--navy sw-solo-web" href="{{ route('login') }}">Intranet</a>
             </nav>
@@ -678,6 +679,7 @@
                     </p>
                 @endif
                 <div class="sw-cta__actions">
+                    <a class="sw-btn sw-btn--ghost" href="{{ route('sitio.requisitos') }}">Ver requisitos de matrícula</a>
                     @if ($campanaAdmision)
                         <a class="sw-btn sw-btn--gold" href="{{ route('preinscripcion.formulario') }}">
                             Inscribirme en línea

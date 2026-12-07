@@ -74,6 +74,7 @@
                 <a class="sw-nav__link" href="{{ $inicio }}#nosotros">Nosotros</a>
                 <a class="sw-nav__link" href="{{ $inicio }}#niveles">Niveles</a>
                 <a class="sw-nav__link" href="{{ $inicio }}#sedes">Sedes</a>
+                <a class="sw-nav__link" href="{{ route('sitio.requisitos') }}">Requisitos</a>
                 <a class="sw-nav__link" href="{{ route('preinscripcion.consulta') }}">Consultar inscripción</a>
                 <a class="sw-btn sw-btn--navy" href="{{ route('login') }}">Intranet</a>
             </nav>

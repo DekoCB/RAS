@@ -26,6 +26,15 @@ class SitioWebController extends Controller
         return view('sitio.portada', $this->datosSitio());
     }
 
+    /** Pasos y documentos de matricula segun el tipo (alumno nuevo, traslado, regular). */
+    public function requisitos(): View
+    {
+        $institucion = Institucion::first() ?? new Institucion(['nombre' => 'Real American School', 'sigla' => 'R.A.S']);
+        $anio = AnioEscolar::campanaAdmision()?->nombre ?? (string) (now()->year + 1);
+
+        return view('sitio.requisitos', compact('institucion', 'anio'));
+    }
+
     public function inicio(): View
     {
         return view('sitio.inicio', $this->datosSitio());

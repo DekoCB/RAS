@@ -72,6 +72,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SitioWebController::class, 'portada'])->name('sitio.portada');
 Route::get('/colegio', [SitioWebController::class, 'inicio'])->name('sitio.inicio');
+Route::get('/requisitos', [SitioWebController::class, 'requisitos'])->name('sitio.requisitos');
 
 // Pre-inscripcion publica: la familia deja sus datos y el expediente entra a
 // Admision listo para que secretaria lo continue (nadie se matricula por aqui).
