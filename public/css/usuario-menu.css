@@ -57,3 +57,10 @@ html[data-bs-theme="dark"] .ras-um__item--salir:hover { background: #3a1517; col
   .pc-header .header-user-profile > .pc-head-link > span:not(.ras-avatar) { display: none; }
   .ras-um { width: min(300px, calc(100vw - 24px)); }
 }
+
+/* Cuentas abiertas en el mismo equipo */
+.ras-um__titulo { padding: 6px 12px 2px; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8d97c2; }
+.ras-um__cuenta { padding: 7px 12px; }
+.ras-um__cuenta .ras-avatar { flex: 0 0 auto; }
+.ras-um__cuenta-txt { display: block; min-width: 0; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ras-um__cuenta-txt small { display: block; margin: 0; font-size: .7rem; font-weight: 500; opacity: .65; }

@@ -1,298 +1,132 @@
+@php
+    $rp = auth()->check() && auth()->user()->hasRole('SuperAdmin') ? 'admin-sistema.' : 'secretaria.';
+    $afterPrintUrl = session('voucher_after_print_url') ?? route($rp . 'pagos.create');
+    $desdeWizard = session()->has('voucher_after_print_url');
+
+    // Formato de impresion: 80 mm (impresora termica EPSON TM-T20II) o A4/Carta
+    $formato = request('formato') === 'a4' ? 'a4' : '80';
+    $inst = \App\Models\Institucion::first();
+    $razon = $inst?->razon_social ?: 'ASOC. EDUCATIVA REAL AMERICAN SCHOOL';
+    $resoluciones = array_filter(explode('|', (string) ($inst?->resoluciones ?? '')));
+    $direccionRecibo = 'Av. Normal N° 545 - Plaza Las Mercedes';
+
+    $deudasVoucher = $pago->deudas
+        ->sortBy(function ($d) {
+            $fecha = $d->fecha_vencimiento ? (string) $d->fecha_vencimiento : '0000-00-00';
+            return sprintf('%d-%s-%010d', $d->fecha_vencimiento ? 1 : 0, $fecha, (int) $d->id);
+        })->values();
+    $total = (float) $deudasVoucher->sum(fn ($d) => (float) ($d->pivot->monto_aplicado ?? 0));
+    $total = $total > 0 ? $total : (float) $pago->monto;
+
+    $matricula = $deudasVoucher->first()?->matricula;
+    $estudiante = $matricula?->estudiante;
+    $nivel = strtoupper($matricula?->grado?->nivel ?? '');
+    preg_match('/\d+/', (string) ($matricula?->grado?->nombre ?? ''), $g);
+    $gradoNumero = $g[0] ?? '-';
+    $seccion = $matricula?->seccion?->nombre ?? '-';
+
+    $fecha = $pago->fecha_pago ?? now();
+    $hora = $pago->created_at ?? now();
+    $horaTxt = $hora->format('h:i') . ' ' . ($hora->format('a') === 'am' ? 'a. m.' : 'p. m.');
+    $numero = '0001 ' . str_pad((string) $pago->id, 7, '0', STR_PAD_LEFT);
+
+    $metodoLabels = ['Efectivo' => 'Efectivo', 'Yape' => 'Yape', 'Plin' => 'Plin', 'Transferencia' => 'Transferencia', 'Tarjeta' => 'Tarjeta', 'BancoNacion' => 'Banco de la Nación', 'Otro' => 'Otro'];
+    $metodos = $pago->metodos_decoded;
+    $pagoCon = collect($metodos)->map(fn ($m) => $metodoLabels[$m['metodo']] ?? $m['metodo'])->implode(' + ') ?: $pago->metodo_display;
+    $cajero = $pago->registradoPor->name ?? 'Sistema';
+@endphp
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voucher de Pago - {{ $pago->id }}</title>
+    <title>Recibo de ingreso {{ $numero }}</title>
     <style>
-        @page {
-            margin: 0;
-            size: 80mm 297mm;
-            /* Fija un tamaño vertical largo para que no corte, o 'auto' si el navegador lo soporta */
-        }
-
-        body {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 12px;
-            margin: 0 auto;
-            /* Centrar en la hoja */
-            padding: 2px;
-            width: 76mm;
-            /* Ajustar casi al borde (80mm - margenes minimos) */
-            max-width: 76mm;
-            color: #000;
-        }
-
-        @media print {
-            body {
-                width: 76mm;
-                max-width: 76mm;
-                margin: 0 auto;
-            }
-
-            .no-print {
-                display: none;
-            }
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .text-right {
-            text-align: right;
-        }
-
-        .text-left {
-            text-align: left;
-        }
-
-        .bold {
-            font-weight: bold;
-        }
-
-        .uppercase {
-            text-transform: uppercase;
-        }
-
-        .header {
-            margin-bottom: 10px;
-            border-bottom: 1px dashed #000;
-            padding-bottom: 10px;
-        }
-
-        .logo {
-            /* El escudo es un SVG cuadrado sin ancho intrinseco: se fijan las
-               dos medidas para que no dependa del navegador al imprimir. */
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-            display: block;
-            margin: 0 auto 5px;
-            filter: grayscale(100%);
-            /* La impresora de tickets es monocroma */
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-
-        .school-name {
-            font-size: 14px;
-            font-weight: bold;
-            margin: 5px 0;
-        }
-
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 2px;
-        }
-
-        .separator {
-            border-top: 1px dashed #000;
-            margin: 10px 0;
-        }
-
-        .items-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 5px 0;
-        }
-
-        .items-table th {
-            text-align: left;
-            border-bottom: 1px dashed #000;
-            padding-bottom: 2px;
-        }
-
-        .items-table td {
-            padding: 2px 0;
-            vertical-align: top;
-        }
-
-        .total-row {
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .footer {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 10px;
-        }
-
-        @media print {
-            .no-print {
-                display: none;
-            }
-        }
+        @if ($formato === '80')
+            /* Rollo de 80 mm: ancho util 72 mm, alto automatico (EPSON TM-T20II) */
+            @page { size: 80mm auto; margin: 0; }
+            body { width: 72mm; margin: 0 auto; padding: 3mm 0; font-size: 11.5px; }
+        @else
+            @page { size: A4; margin: 12mm; }
+            body { width: 120mm; margin: 0 auto; padding: 8mm 0; font-size: 13px; }
+        @endif
+        * { box-sizing: border-box; }
+        body { font-family: 'Courier New', Courier, monospace; color: #000; line-height: 1.3; }
+        .c { text-align: center; } .r { text-align: right; } .b { font-weight: bold; } .u { text-transform: uppercase; }
+        .logo { width: 17mm; height: 17mm; object-fit: contain; display: block; margin: 0 auto 1mm; filter: grayscale(100%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .sep { border-top: 1px dashed #000; margin: 6px 0; }
+        .fila { display: flex; justify-content: space-between; gap: 6px; }
+        .titulo { font-size: 1.15em; font-weight: bold; letter-spacing: .5px; margin: 6px 0 2px; }
+        .num { font-size: 1.25em; font-weight: bold; margin: 2px 0 4px; letter-spacing: 1px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: .95em; padding-bottom: 2px; }
+        th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+        td { padding: 2px 0; vertical-align: top; }
+        .barra { font-family: Arial, sans-serif; text-align: center; margin: 8px 0 4px; }
+        .barra a, .barra button { display: inline-block; margin: 2px; padding: 6px 12px; background: #1e293b; color: #fff; border: 0; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 12px; cursor: pointer; }
+        .barra a.activo { background: #e83222; }
+        @media print { .no-print { display: none !important; } }
     </style>
 </head>
-
-@php
-    $rp = auth()->check() && auth()->user()->hasRole('SuperAdmin') ? 'admin-sistema.' : 'secretaria.';
-@endphp
-@php
-    $afterPrintUrl = session('voucher_after_print_url') ?? route($rp . 'pagos.create');
-    $desdeWizard   = session()->has('voucher_after_print_url');
-@endphp
 <body onload="window.print()">
-
     <script>
-        window.onafterprint = function () {
-            window.location.href = '{{ $afterPrintUrl }}';
-        };
+        window.onafterprint = function () { window.location.href = '{{ $afterPrintUrl }}'; };
     </script>
 
-    @if($desdeWizard)
-    <div class="no-print" style="text-align:center;margin:8px 0 4px;font-size:11px;font-family:Arial,sans-serif;">
-        <a href="{{ $afterPrintUrl }}"
-           style="display:inline-block;padding:5px 14px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-weight:700;font-size:11px;">
-            ← Ir a Matrículas
-        </a>
+    <div class="no-print barra">
+        <a href="{{ request()->fullUrlWithQuery(['formato' => '80']) }}" class="{{ $formato === '80' ? 'activo' : '' }}">Imprimir 80 mm</a>
+        <a href="{{ request()->fullUrlWithQuery(['formato' => 'a4']) }}" class="{{ $formato === 'a4' ? 'activo' : '' }}">Imprimir A4</a>
+        <a href="{{ $afterPrintUrl }}" style="background:#64748b;">{{ $desdeWizard ? '← Ir a Matrículas' : '← Volver' }}</a>
+        <div style="font-size:10px;color:#555;margin-top:2px;">Impresora: EPSON TM-T20II (papel de 80 mm)</div>
     </div>
-    @endif
 
-    <div class="header text-center">
+    <div class="c">
         <x-brand-logo class="logo" alt="R.A.S" />
-        <div class="school-name">R.A.S</div>
-        <div>RUC: 20123456789</div>
-        <div>Telf: (063) 123-456</div>
+        <div class="b u">{{ $razon }}</div>
+        @foreach ($resoluciones as $rd)<div>{{ $rd }}</div>@endforeach
+        <div>{{ $direccionRecibo }}</div>
     </div>
 
-    <div class="text-center bold uppercase" style="margin: 10px 0;">
-        Comprobante de Pago
-    </div>
+    <div class="sep"></div>
+    <div class="c titulo">RECIBO DE INGRESO</div>
+    <div class="c num">{{ $numero }}</div>
+    <div class="fila" style="margin-top:4px;"><span><b>FECHA:</b> {{ $fecha->format('d/m/Y') }}</span><span><b>HORA:</b> {{ $horaTxt }}</span></div>
+    <div class="sep"></div>
 
-    <div class="info-group">
-        <div class="info-row">
-            <span>Ticket:</span>
-            <span class="bold">#{{ str_pad($pago->id, 8, '0', STR_PAD_LEFT) }}</span>
-        </div>
-        <div class="info-row">
-            <span>Fecha:</span>
-            <span>{{ $pago->fecha_pago ? $pago->fecha_pago->format('d/m/Y H:i') : now()->format('d/m/Y H:i') }}</span>
-        </div>
-        <div class="info-row">
-            <span>Cajero:</span>
-            <span class="uppercase">{{ $pago->registradoPor->name ?? 'Sistema' }}</span>
-        </div>
-    </div>
-
-    <div class="separator"></div>
-
-    @php
-        $deudasVoucher = $pago->deudas
-            ->sortBy(function ($deudaItem) {
-                $fecha = $deudaItem->fecha_vencimiento ? (string) $deudaItem->fecha_vencimiento : '0000-00-00';
-                $flagSinVencimiento = $deudaItem->fecha_vencimiento ? 1 : 0;
-
-                return sprintf('%d-%s-%010d', $flagSinVencimiento, $fecha, (int) $deudaItem->id);
-            })
-            ->values();
-
-        $totalPagadoReal = (float) $deudasVoucher->sum(function ($deudaItem) {
-            return (float) ($deudaItem->pivot->monto_aplicado ?? 0);
-        });
-
-        // Obtener estudiante desde la primera deuda asociada al pago
-        $estudiante = null;
-        $gradoSeccion = '';
-        $deuda = $deudasVoucher->first();
-        if ($deuda && $deuda->matricula) {
-            $estudiante = $deuda->matricula->estudiante;
-            if ($deuda->matricula->grado) {
-                $gradoSeccion = $deuda->matricula->grado->nombre . ' - ' . ($deuda->matricula->seccion->nombre ?? '?');
-            }
-        }
-    @endphp
-
-    @if($estudiante)
-        <div class="info-group">
-            <div class="bold">Alumno:</div>
-            <div class="uppercase">{{ $estudiante->apellidos }}, {{ $estudiante->nombres }}</div>
-            <div class="info-row">
-                <span>DNI: {{ $estudiante->dni }}</span>
-            </div>
-            @if($gradoSeccion)
-                <div class="info-row">
-                    <span>Grado: {{ $gradoSeccion }}</span>
-                </div>
-            @endif
-        </div>
-        <div class="separator"></div>
+    @if ($estudiante)
+        <div class="c b">ESTUDIANTE</div>
+        <div class="c u">{{ $estudiante->apellidos }}, {{ $estudiante->nombres }}</div>
+        <div class="fila" style="margin-top:3px;"><span><b>Nivel:</b> {{ $nivel }}</span><span><b>Grado:</b> {{ $gradoNumero }}</span><span><b>Sección:</b> {{ $seccion }}</span></div>
+        <div class="sep"></div>
     @endif
 
-    <table class="items-table">
-        <thead>
-            <tr>
-                <th style="width: 10%;">Cant</th>
-                <th style="width: 65%;">Descripcion</th>
-                <th class="text-right" style="width: 25%;">Importe</th>
-            </tr>
-        </thead>
+    <table>
+        <thead><tr><th>DETALLE</th><th>IMPORTE</th></tr></thead>
         <tbody>
-            @foreach($deudasVoucher as $deudaItem)
+            @foreach ($deudasVoucher as $d)
                 @php
-                    $descripcion = trim((string) ($deudaItem->periodo ?? ''));
-                    if ($descripcion === '') {
-                        $descripcion = $deudaItem->concepto->nombre ?? 'Pago';
-                    }
-                    $conceptoNombre = $deudaItem->concepto->nombre ?? 'Pago';
+                    $detalle = trim((string) ($d->periodo ?? '')) ?: ($d->concepto->nombre ?? 'Pago');
                 @endphp
                 <tr>
-                    <td>1</td>
-                    <td>
-                        <div class="uppercase">{{ $descripcion }}</div>
-                        @if(strtolower($descripcion) !== strtolower($conceptoNombre))
-                            <div style="font-size: 10px; color: #555;">{{ $conceptoNombre }}</div>
-                        @endif
-                    </td>
-                    <td class="text-right">S/ {{ number_format((float) ($deudaItem->pivot->monto_aplicado ?? 0), 2) }}</td>
+                    <td class="u">{{ $detalle }}</td>
+                    <td>{{ number_format((float) ($d->pivot->monto_aplicado ?? 0), 2) }}</td>
                 </tr>
             @endforeach
         </tbody>
     </table>
-
-    <div class="separator"></div>
-
-    <div class="info-row total-row bold">
-        <span>TOTAL PAGADO:</span>
-        <span>S/ {{ number_format($totalPagadoReal > 0 ? $totalPagadoReal : (float) $pago->monto, 2) }}</span>
-    </div>
-
-    @php
-        $metodoLabels = [
-            'Efectivo'      => 'Efectivo',
-            'Yape'          => 'Yape',
-            'Plin'          => 'Plin',
-            'Transferencia' => 'Tarjeta BBVA',
-            'Tarjeta'       => 'Tarjeta BCP',
-            'BancoNacion'   => 'Banco de la Nación',
-            'Otro'          => 'Otro',
-        ];
-        $metodos = $pago->metodos_decoded;
-        $displayResumen = collect($metodos)->map(fn($m) => $metodoLabels[$m['metodo']] ?? $m['metodo'])->implode(' + ');
-    @endphp
-    <div class="info-row" style="margin-top: 5px;">
-        <span>Metodo Pago:</span>
-        <span class="uppercase">{{ $displayResumen ?: $pago->metodo_display }}</span>
-    </div>
-    @foreach($metodos as $met)
-    <div class="info-row" style="font-size:11px;">
-        <span>{{ $metodoLabels[$met['metodo']] ?? $met['metodo'] }}:</span>
-        <span>S/ {{ number_format($met['monto'], 2) }}{{ !empty($met['op']) ? ' · Op. '.$met['op'] : '' }}</span>
-    </div>
+    <div class="sep"></div>
+    <div class="fila b" style="font-size:1.1em;"><span>Importe Total S/</span><span>{{ number_format($total, 2) }}</span></div>
+    <div class="sep"></div>
+    <div class="u">SON: {{ \App\Support\NumeroALetras::soles($total) }}</div>
+    <div class="sep"></div>
+    <div class="u"><b>PAGÓ:</b> {{ $pagoCon }}</div>
+    @foreach ($metodos as $met)
+        @if (count($metodos) > 1 || !empty($met['op']))
+            <div style="font-size:.9em;">&nbsp;&nbsp;{{ $metodoLabels[$met['metodo']] ?? $met['metodo'] }}: S/ {{ number_format($met['monto'], 2) }}{{ !empty($met['op']) ? ' · Op. ' . $met['op'] : '' }}</div>
+        @endif
     @endforeach
-
-    <div class="footer">
-        <div>¡Gracias por su pago!</div>
-        <div style="margin-top: 5px;">Real American School · Exigencia académica y valores</div>
-        <div class="separator"></div>
-        <div>* NO SE ACEPTAN DEVOLUCIONES *</div>
-        <div>Copia Estudiante</div>
-    </div>
-
+    <div class="u"><b>LO ATENDIÓ:</b> {{ $cajero }}</div>
+    <div class="sep"></div>
+    <div class="c" style="font-size:.85em;">* NO SE ACEPTAN DEVOLUCIONES *</div>
 </body>
-
 </html>

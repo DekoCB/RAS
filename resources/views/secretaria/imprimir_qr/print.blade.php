@@ -255,6 +255,9 @@
         @page {
             margin: 0.8cm;
         }
+        /* Hoja de carnets verticales (CR80) */
+        .qr-grid { display: flex !important; flex-wrap: wrap; gap: 6mm; justify-content: center; }
+        @media print { .qr-grid { gap: 3mm !important; justify-content: flex-start; } }
     </style>
 </head>
 <body>
@@ -294,40 +297,10 @@
         @else
             <div class="qr-grid">
                 @foreach($personas as $persona)
-                    <div class="qr-carnet rol--{{ $persona['rol'] }}">
-
-                        {{-- Cabecera --}}
-                        <div class="qr-carnet__header">
-                            <div>
-                                <div class="qr-carnet__school">R.A.S</div>
-                            </div>
-                            <span class="qr-carnet__rol-badge">{{ strtoupper($persona['rol']) }}</span>
-                        </div>
-
-                        {{-- Cuerpo: QR + Datos --}}
-                        <div class="qr-carnet__body">
-                            <div class="qr-carnet__qr">
-                                @if($persona['qr'])
-                                    <img src="{{ $persona['qr'] }}" alt="QR {{ $persona['codigo'] }}">
-                                @else
-                                    <div class="qr-carnet__qr-placeholder">QR<br>No disp.</div>
-                                @endif
-                            </div>
-                            <div class="qr-carnet__info">
-                                <div class="qr-carnet__name">{{ $persona['nombre'] }}</div>
-                                @if(!empty($persona['subtitulo']))
-                                    <div class="qr-carnet__sub">{{ $persona['subtitulo'] }}</div>
-                                @endif
-                                <span class="qr-carnet__code">{{ $persona['codigo'] }}</span>
-                            </div>
-                        </div>
-
-                        {{-- Pie --}}
-                        <div class="qr-carnet__footer">
-                            Asistencia &bull; {{ now()->format('Y') }} &bull; R.A.S
-                        </div>
-
-                    </div>
+                    <x-carnet :tipo="$persona['rol']" :apellidos="$persona['nombre']" nombres=""
+                              :color="['Estudiante' => '#e83222', 'Docente' => '#059669', 'Secretaria' => '#1f2e8e', 'Auxiliar' => '#d97706'][$persona['rol']] ?? '#e83222'"
+                              :lineas="[['Detalle', $persona['subtitulo'] ?? null]]"
+                              :codigo="$persona['codigo']" :qr="$persona['qr']" />
                 @endforeach
             </div>
         @endif

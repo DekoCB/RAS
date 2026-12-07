@@ -59,6 +59,42 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Si se fija una clave en texto plano (alta de usuario o restablecimiento por un administrador)
+     * se guarda tambien una copia cifrada para que el SuperAdmin pueda consultarla. Si la clave cambia
+     * sin copia (la cambio el propio usuario) la copia se borra: nunca se muestra una clave desactualizada.
+     */
+    public function setAttribute($key, $value)
+    {
+        if ($key === 'password' && is_string($value) && $value !== '' && !\Illuminate\Support\Facades\Hash::isHashed($value)) {
+            $this->attributes['clave_visible'] = \Illuminate\Support\Facades\Crypt::encryptString($value);
+        }
+
+        return parent::setAttribute($key, $value);
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (User $user) {
+            if ($user->isDirty('password') && !$user->isDirty('clave_visible')) {
+                $user->clave_visible = null;
+            }
+        });
+    }
+
+    /** Clave en texto plano si hay copia vigente; null si el usuario la cambio o no se conoce. */
+    public function claveVisible(): ?string
+    {
+        if (!$this->clave_visible) {
+            return null;
+        }
+        try {
+            return \Illuminate\Support\Facades\Crypt::decryptString($this->clave_visible);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
     public function docente(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(Docente::class);

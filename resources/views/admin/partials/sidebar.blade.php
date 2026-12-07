@@ -81,7 +81,7 @@
 
             $mPatrimonio = request()->routeIs('patrimonio.*');
 
-            $mAccesos = request()->routeIs('admin-sistema.usuarios.*');
+            $mAccesos = request()->routeIs('admin-sistema.usuarios.*') || request()->routeIs('admin-sistema.credenciales.*');
         @endphp
 
         <ul class="pc-navbar">
@@ -625,6 +625,12 @@
                         <a href="{{ route('admin-sistema.usuarios.index') }}">
                             <span class="jp-sub-dot"></span>
                             Usuarios
+                        </a>
+                    </li>
+                    <li class="{{ request()->routeIs('admin-sistema.credenciales.*') ? 'jp-sub-active' : '' }}">
+                        <a href="{{ route('admin-sistema.credenciales.index') }}">
+                            <span class="jp-sub-dot"></span>
+                            Credenciales
                         </a>
                     </li>
                 </ul>

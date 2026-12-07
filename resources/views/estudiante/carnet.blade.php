@@ -18,6 +18,7 @@
         }
 
         @media print {
+            @page { size: 54mm 86mm; margin: 0; }
             body {
                 background: #ffffff;
                 padding: 0;

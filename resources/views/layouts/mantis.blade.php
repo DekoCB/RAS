@@ -175,14 +175,44 @@ $dashboardUrl = match(true) {
                                     <span>Cambiar tema</span>
                                     <small>claro / oscuro</small>
                                 </button>
+                                @php $otrasCuentas = \App\Support\CuentasSesion::otras(auth()->user()); @endphp
+                                <div class="ras-um__sep"></div>
+                                @if ($otrasCuentas->isNotEmpty())
+                                    <div class="ras-um__titulo">Cuentas abiertas en este equipo</div>
+                                    @foreach ($otrasCuentas as $otra)
+                                        <form method="POST" action="{{ route('cuentas.cambiar', $otra) }}">
+                                            @csrf
+                                            <button type="submit" class="ras-um__item ras-um__cuenta">
+                                                @include('layouts.partials.avatar', ['usuario' => $otra, 'size' => 30])
+                                                <span class="ras-um__cuenta-txt">{{ $otra->name }}<small>{{ \Illuminate\Support\Str::headline($otra->roles->first()?->name ?? '') }}</small></span>
+                                            </button>
+                                        </form>
+                                    @endforeach
+                                @endif
+                                @if (\App\Support\CuentasSesion::ids() === [] || count(\App\Support\CuentasSesion::ids()) < \App\Support\CuentasSesion::MAXIMO)
+                                    <a href="{{ route('cuentas.agregar') }}" class="ras-um__item">
+                                        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+                                        <span>Agregar otra cuenta</span>
+                                    </a>
+                                @endif
                                 <div class="ras-um__sep"></div>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="ras-um__item ras-um__item--salir">
                                         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-                                        <span>Cerrar sesión</span>
+                                        <span>{{ $otrasCuentas->isNotEmpty() ? 'Cerrar esta sesión' : 'Cerrar sesión' }}</span>
                                     </button>
                                 </form>
+                                @if ($otrasCuentas->isNotEmpty())
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <input type="hidden" name="todas" value="1">
+                                        <button type="submit" class="ras-um__item ras-um__item--salir">
+                                            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                                            <span>Cerrar todas las sesiones</span>
+                                        </button>
+                                    </form>
+                                @endif
                             </div>
                         </div>
                     </li>

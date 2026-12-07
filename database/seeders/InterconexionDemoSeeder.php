@@ -241,10 +241,10 @@ class InterconexionDemoSeeder extends Seeder
             ]);
         }
 
-        foreach ([['pendiente', 3, 'Rendimiento en Matematica', null], ['realizada', -9, 'Conducta en clase', 'El apoderado se comprometio a supervisar tareas.'],
+        foreach ([['pendiente', 3, 'Rendimiento en Ingles', null], ['realizada', -9, 'Conducta en clase', 'El apoderado se comprometio a supervisar tareas.'],
                   ['confirmada', 6, 'Entrega de libretas', null]] as $n => [$est, $dias, $motivo, $res]) {
             DB::table('citaciones')->insert([
-                'anio_escolar_id' => $anio->id, 'estudiante_id' => $e->id, 'docente_id' => $docentes[$n]->id, 'seccion_id' => $mat->seccion_id,
+                'anio_escolar_id' => $anio->id, 'estudiante_id' => $e->id, 'docente_id' => $n === 0 ? (User::where('email', 'luis.miguel.mamani.mamani@ras.edu.pe')->value('id') ?? $docentes[0]->id) : $docentes[$n]->id, 'seccion_id' => $mat->seccion_id,
                 'fecha' => now()->addDays($dias)->toDateString(), 'hora' => '15:30:00', 'motivo' => $motivo,
                 'detalle' => 'Se solicita la presencia del apoderado.', 'estado' => $est,
                 'confirmada_at' => $est === 'confirmada' ? now() : null, 'resultado' => $res,

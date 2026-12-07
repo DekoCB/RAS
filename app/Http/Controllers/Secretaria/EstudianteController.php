@@ -231,6 +231,7 @@ class EstudianteController extends Controller
             ?? $estudiante->apoderados->first();
 
         $data = $request->validate([
+            'foto' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'codigo' => ['nullable', 'string', 'max:50'],
             'nombres' => ['required', 'string', 'max:255'],
             'apellidos' => ['required', 'string', 'max:255'],
@@ -262,6 +263,10 @@ class EstudianteController extends Controller
             'apoderado_direccion' => ['nullable', 'string', 'max:255'],
             'apoderado_relacion' => ['nullable', 'string', 'max:100'],
         ]);
+
+        if ($request->hasFile('foto') && $estudiante->user) {
+            \App\Support\FotoPerfil::guardar($estudiante->user, $request->file('foto'));
+        }
 
         $estudianteData = [
             'codigo' => $data['codigo'] ?? null,

@@ -33,6 +33,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
         $request->session()->put('mostrar_alertas', true);
+        \App\Support\CuentasSesion::agregar(Auth::id());
 
         return redirect()->intended(route('dashboard', absolute: false));
     }
@@ -42,6 +43,18 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        // Con varias cuentas abiertas, "cerrar sesion" cierra solo la actual y pasa a la siguiente.
+        if (!$request->boolean('todas') && Auth::check()) {
+            \App\Support\CuentasSesion::quitar(Auth::id());
+            $siguiente = \App\Support\CuentasSesion::ids();
+            if ($siguiente) {
+                Auth::guard('web')->loginUsingId($siguiente[count($siguiente) - 1]);
+                $request->session()->regenerate();
+
+                return redirect()->route('dashboard');
+            }
+        }
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

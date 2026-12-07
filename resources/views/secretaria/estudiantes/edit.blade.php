@@ -211,7 +211,7 @@
     );
 @endphp
 
-<form method="POST" action="{{ route('secretaria.estudiantes.update', $estudiante) }}">
+<form method="POST" action="{{ route('secretaria.estudiantes.update', $estudiante) }}" enctype="multipart/form-data">
 @csrf
 @method('PUT')
 
@@ -297,6 +297,17 @@
                         </label>
                         <input type="date" name="fecha_nacimiento" class="form-control"
                                value="{{ old('fecha_nacimiento', $estudiante->fecha_nacimiento) }}">
+                    </div>
+
+                    <div class="col-12 jp-edit-field">
+                        <label><i data-feather="camera"></i> Foto del alumno (para el carnet)</label>
+                        <div class="d-flex align-items-center gap-3">
+                            @if ($estudiante->user?->avatar_path)
+                                <img src="{{ url('storage/' . ltrim($estudiante->user->avatar_path, '/')) }}" alt="" width="64" height="64" style="border-radius:12px;object-fit:cover;">
+                            @endif
+                            <input type="file" name="foto" accept="image/png,image/jpeg,image/webp" class="form-control @error('foto') is-invalid @enderror">
+                        </div>
+                        @error('foto')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="col-md-6 jp-edit-field">

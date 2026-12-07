@@ -89,6 +89,9 @@ Route::prefix('preinscripcion')->name('preinscripcion.')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/cuentas/agregar', [\App\Http\Controllers\Auth\CuentasController::class, 'agregar'])->name('cuentas.agregar');
+    Route::post('/cuentas/agregar', [\App\Http\Controllers\Auth\CuentasController::class, 'guardar'])->name('cuentas.guardar');
+    Route::post('/cuentas/cambiar/{user}', [\App\Http\Controllers\Auth\CuentasController::class, 'cambiar'])->name('cuentas.cambiar');
     Route::get('/mi-perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil.mio');
     Route::post('/mi-perfil/foto', [\App\Http\Controllers\PerfilController::class, 'foto'])->name('perfil.foto');
     Route::delete('/mi-perfil/foto', [\App\Http\Controllers\PerfilController::class, 'quitarFoto'])->name('perfil.foto.quitar');
@@ -139,6 +142,8 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         Route::get('reportes/pagos-excel-unica', [AdminReporteGlobalController::class, 'exportarPagosExcelUnica'])
             ->name('reportes.pagos.excel.unica');
         Route::get('perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');
+        Route::get('credenciales', [\App\Http\Controllers\Admin\CredencialController::class, 'index'])->name('credenciales.index');
+        Route::post('credenciales/{user}/restablecer', [\App\Http\Controllers\Admin\CredencialController::class, 'restablecer'])->name('credenciales.restablecer');
         Route::get('usuarios', [AdminUsuarioController::class, 'index'])->name('usuarios.index');
         Route::post('usuarios', [AdminUsuarioController::class, 'store'])->name('usuarios.store');
         Route::put('usuarios/{user}', [AdminUsuarioController::class, 'update'])->name('usuarios.update');
