@@ -23,7 +23,7 @@ class ComunicadosSeeder extends Seeder
         ['2026-07-28', 'Fiestas Patrias', 'feriado', 'Feriado nacional por la Independencia del Perú.'],
         ['2026-07-29', 'Fiestas Patrias', 'feriado', 'Feriado nacional por la Independencia del Perú.'],
         ['2026-08-06', 'Batalla de Junín', 'feriado', 'Feriado nacional. No hay clases.'],
-        ['2026-08-15', 'Aniversario de Arequipa', 'festividad', 'Aniversario de la fundación española de Arequipa.'],
+        ['2026-11-07', 'Aniversario de Juliaca', 'festividad', 'Aniversario de la ciudad de Juliaca.'],
         ['2026-08-30', 'Santa Rosa de Lima', 'feriado', 'Feriado nacional. No hay clases.'],
         ['2026-10-08', 'Combate de Angamos', 'feriado', 'Feriado nacional. No hay clases.'],
         ['2026-11-01', 'Todos los Santos', 'feriado', 'Feriado nacional. No hay clases.'],
