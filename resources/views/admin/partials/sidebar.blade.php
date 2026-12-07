@@ -630,6 +630,12 @@
                 </ul>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('noticias.*') ? 'active' : '' }}">
+                <a href="{{ route('noticias.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="file-text"></i></span>
+                    <span class="pc-mtext">Noticias web</span>
+                </a>
+            </li>
             <li class="pc-item {{ request()->routeIs('comunicados.*') ? 'active' : '' }}">
                 <a href="{{ route('comunicados.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="bell"></i></span>

@@ -12,6 +12,7 @@ class Institucion extends Model
         'nombre','sigla','lema','vision','mision','ciudad',
         'telefono_central','telefono_secundaria','telefono_adicional','email',
         'codigos_modulares','himno_titulo','himno_autor','himno_audio','video_institucional',
+        'whatsapp','direccion','referencia_direccion','horario_atencion','instagram_url','tiktok_url','facebook_url','messenger_url','mapa_imagen',
     ];
 
     protected $casts = [

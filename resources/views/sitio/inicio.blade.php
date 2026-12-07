@@ -17,6 +17,21 @@
     ];
 
     $ordenNiveles = ['Inicial', 'Primaria', 'Secundaria'];
+
+    $wa = preg_replace('/\D+/', '', $institucion->whatsapp ?: ($telefonos[0] ?? ''));
+    $waUrl = $wa ? 'https://wa.me/51' . $wa . '?text=' . rawurlencode('Hola, quisiera información sobre las matrículas 2027 de ' . ($institucion->nombre ?: 'Real American School')) : null;
+    $redes = array_filter([
+        'Instagram' => $institucion->instagram_url,
+        'TikTok' => $institucion->tiktok_url,
+        'Facebook' => $institucion->facebook_url,
+        'Messenger' => $institucion->messenger_url,
+    ]);
+    $iconoRed = [
+        'Instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
+        'TikTok' => '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.7"/>',
+        'Facebook' => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8z"/>',
+        'Messenger' => '<path d="M12 3C6.8 3 3 6.9 3 11.6c0 2.6 1.2 4.9 3.1 6.4V21l3-1.7c.9.3 1.9.4 2.9.4 5.2 0 9-3.9 9-8.6S17.2 3 12 3z"/><path d="m7.5 13.5 3-3.2 2 2 3.5-3"/>',
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="es">
@@ -89,12 +104,16 @@
 
             <nav class="sw-nav" id="swNav">
                 <a class="sw-nav__link" href="#nosotros">Nosotros</a>
+                @if (($noticias ?? collect())->isNotEmpty())
+                    <a class="sw-nav__link" href="#noticias">Noticias</a>
+                @endif
                 <a class="sw-nav__link" href="#niveles">Niveles</a>
                 <a class="sw-nav__link" href="#valores">Valores</a>
                 <a class="sw-nav__link" href="#conocenos">Conócenos</a>
                 <a class="sw-nav__link" href="#sedes">Sedes</a>
                 <a class="sw-nav__link" href="#horarios">Horarios</a>
                 <a class="sw-nav__link" href="#admision">Admisión</a>
+                <a class="sw-nav__link" href="#contacto">Contacto</a>
                 <a class="sw-btn sw-btn--navy" href="{{ route('login') }}">Intranet</a>
             </nav>
 
@@ -182,6 +201,84 @@
             </div>
         </div>
     </div>
+
+    {{-- ══════════ Noticias y avisos ══════════ --}}
+    @if (($noticias ?? collect())->isNotEmpty())
+        <section class="sw-section" id="noticias">
+            <div class="sw-shell">
+                <div class="sw-section__head sw-reveal">
+                    <span class="sw-eyebrow">Noticias y avisos</span>
+                    <h2>Lo último en {{ $sigla }}</h2>
+                    <p>Admisión 2027, logros de nuestros estudiantes y actividades del colegio.</p>
+                </div>
+
+                <div class="sw-news">
+                    @foreach ($noticias as $i => $n)
+                        <article class="sw-news__card {{ $i === 0 ? 'sw-news__card--hero' : '' }} sw-reveal">
+                            <button type="button" class="sw-news__img" data-noticia="{{ $n->id }}" aria-label="Ver {{ $n->titulo }}">
+                                @if ($n->imagen_url)
+                                    <img src="{{ $n->imagen_url }}" alt="{{ $n->titulo }}" loading="lazy">
+                                @endif
+                                <span class="sw-news__cat">{{ $n->categoria }}</span>
+                            </button>
+                            <div class="sw-news__body">
+                                @if ($n->fecha)
+                                    <time datetime="{{ $n->fecha->toDateString() }}">{{ $n->fecha->locale('es')->isoFormat('D [de] MMMM, YYYY') }}</time>
+                                @endif
+                                <h3>{{ $n->titulo }}</h3>
+                                @if ($n->resumen)
+                                    <p>{{ $n->resumen }}</p>
+                                @endif
+                                <button type="button" class="sw-news__more" data-noticia="{{ $n->id }}">Ver más</button>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        <div class="sw-lightbox" id="swNoticia" role="dialog" aria-modal="true" hidden>
+            <div class="sw-lightbox__panel">
+                <button type="button" class="sw-lightbox__cerrar" id="swNoticiaCerrar" aria-label="Cerrar">&times;</button>
+                <div class="sw-lightbox__img"><img id="swNoticiaImg" src="" alt=""></div>
+                <div class="sw-lightbox__txt">
+                    <span class="sw-news__cat sw-news__cat--inline" id="swNoticiaCat"></span>
+                    <time id="swNoticiaFecha"></time>
+                    <h3 id="swNoticiaTitulo"></h3>
+                    <div id="swNoticiaTexto"></div>
+                    @if ($waUrl)
+                        <a class="sw-btn sw-btn--gold" href="{{ $waUrl }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                    @endif
+                </div>
+            </div>
+        </div>
+        <script>
+            (function () {
+                var datos = {!! json_encode($noticias->mapWithKeys(fn ($n) => [$n->id => [
+                    'titulo' => $n->titulo, 'categoria' => $n->categoria, 'imagen' => $n->imagen_url,
+                    'texto' => $n->contenido ?: $n->resumen,
+                    'fecha' => $n->fecha?->locale('es')->isoFormat('D [de] MMMM, YYYY'),
+                ]]), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) !!};
+                var caja = document.getElementById('swNoticia');
+                function abrir(id) {
+                    var d = datos[id]; if (!d) return;
+                    document.getElementById('swNoticiaImg').src = d.imagen || '';
+                    document.getElementById('swNoticiaImg').alt = d.titulo;
+                    document.getElementById('swNoticiaCat').textContent = d.categoria;
+                    document.getElementById('swNoticiaFecha').textContent = d.fecha || '';
+                    document.getElementById('swNoticiaTitulo').textContent = d.titulo;
+                    var t = document.getElementById('swNoticiaTexto'); t.innerHTML = '';
+                    (d.texto || '').split('\n').forEach(function (l) { if (l.trim()) { var p = document.createElement('p'); p.textContent = l; t.appendChild(p); } });
+                    caja.hidden = false; document.body.style.overflow = 'hidden';
+                }
+                function cerrar() { caja.hidden = true; document.body.style.overflow = ''; }
+                document.querySelectorAll('[data-noticia]').forEach(function (b) { b.addEventListener('click', function () { abrir(b.dataset.noticia); }); });
+                document.getElementById('swNoticiaCerrar').addEventListener('click', cerrar);
+                caja.addEventListener('click', function (e) { if (e.target === caja) cerrar(); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !caja.hidden) cerrar(); });
+            })();
+        </script>
+    @endif
 
     {{-- ══════════ Mision y vision ══════════ --}}
     <section class="sw-section" id="nosotros">
@@ -586,6 +683,69 @@
     </section>
 
     {{-- ══════════ Pie ══════════ --}}
+    {{-- ══════════ Contacto ══════════ --}}
+    <section class="sw-section" id="contacto" style="background:#fff;border-block:1px solid var(--sw-line);">
+        <div class="sw-shell">
+            <div class="sw-section__head sw-reveal">
+                <span class="sw-eyebrow">Contacto</span>
+                <h2>Visítanos o escríbenos</h2>
+                <p>Atención para informes y matrículas 2027.</p>
+            </div>
+            <div class="sw-contacto">
+                <div class="sw-contacto__datos sw-reveal">
+                    @if ($institucion->direccion)
+                        <div class="sw-contacto__item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                            <div><strong>Dirección</strong><span>{{ $institucion->direccion }}</span>@if ($institucion->referencia_direccion)<small>{{ $institucion->referencia_direccion }}</small>@endif</div>
+                        </div>
+                    @endif
+                    @if ($wa)
+                        <div class="sw-contacto__item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 3.5 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+                            <div><strong>WhatsApp</strong><a href="{{ $waUrl }}" target="_blank" rel="noopener">{{ $institucion->whatsapp ?: $telefonos[0] }}</a></div>
+                        </div>
+                    @endif
+                    @foreach ($telefonos as $telefono)
+                        @continue(preg_replace('/\D+/', '', $telefono) === $wa)
+                        <div class="sw-contacto__item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                            <div><strong>Teléfono</strong><a href="tel:{{ preg_replace('/\s+/', '', $telefono) }}">{{ $telefono }}</a></div>
+                        </div>
+                    @endforeach
+                    @if ($institucion->email)
+                        <div class="sw-contacto__item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            <div><strong>Correo</strong><a href="mailto:{{ $institucion->email }}">{{ $institucion->email }}</a></div>
+                        </div>
+                    @endif
+                    @if ($institucion->horario_atencion)
+                        <div class="sw-contacto__item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                            <div><strong>Horario de atención</strong><span>{{ $institucion->horario_atencion }}</span></div>
+                        </div>
+                    @endif
+                    @if ($redes)
+                        <div class="sw-contacto__redes">
+                            @foreach ($redes as $nombreRed => $urlRed)
+                                <a href="{{ $urlRed }}" target="_blank" rel="noopener" aria-label="{{ $nombreRed }}" title="{{ $nombreRed }}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $iconoRed[$nombreRed] !!}</svg>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
+                    @if ($waUrl)
+                        <a class="sw-btn sw-btn--navy" href="{{ $waUrl }}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+                    @endif
+                </div>
+                @if ($institucion->mapa_imagen)
+                    <figure class="sw-contacto__mapa sw-reveal">
+                        <img src="{{ url($institucion->mapa_imagen) }}" alt="Mapa de ubicación de {{ $nombre }}" loading="lazy">
+                    </figure>
+                @endif
+            </div>
+        </div>
+    </section>
+
     <footer class="sw-footer">
         <div class="sw-shell">
             <div class="sw-footer__grid">
@@ -616,8 +776,20 @@
                         @if ($institucion->email)
                             <li><a href="mailto:{{ $institucion->email }}">{{ $institucion->email }}</a></li>
                         @endif
+                        @if ($institucion->direccion)
+                            <li>{{ $institucion->direccion }}</li>
+                        @endif
                         <li><a href="{{ route('login') }}">Intranet</a></li>
                     </ul>
+                    @if ($redes)
+                        <div class="sw-footer__redes">
+                            @foreach ($redes as $nombreRed => $urlRed)
+                                <a href="{{ $urlRed }}" target="_blank" rel="noopener" aria-label="{{ $nombreRed }}" title="{{ $nombreRed }}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $iconoRed[$nombreRed] !!}</svg>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
 

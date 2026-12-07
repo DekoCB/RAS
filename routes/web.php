@@ -628,6 +628,17 @@ Route::fallback(function () {
 | mas de un perfil (direccion, secretaria, docentes, bibliotecario...).
 */
 
+// Noticias de la pagina web
+Route::middleware(['auth', 'role:SuperAdmin|Director'])
+    ->prefix('noticias')
+    ->name('noticias.')
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\NoticiaController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\Admin\NoticiaController::class, 'store'])->name('store');
+        Route::put('{noticia}', [\App\Http\Controllers\Admin\NoticiaController::class, 'update'])->name('update');
+        Route::delete('{noticia}', [\App\Http\Controllers\Admin\NoticiaController::class, 'destroy'])->name('destroy');
+    });
+
 // Datos institucionales y horarios (RF-03, RF-10, RF-29, RF-30)
 Route::middleware(['auth', 'permission:institucion.gestionar'])
     ->prefix('institucion')

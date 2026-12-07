@@ -115,7 +115,7 @@ class InterconexionDemoSeeder extends Seeder
                 'user_id' => $user->id, 'codigo' => strtoupper($login), 'dni' => strtoupper($login),
                 'nombres' => $no, 'apellidos' => $ap, 'estado' => 'activo', 'sexo' => $k === 'inicial' ? 'F' : 'M',
                 'fecha_nacimiento' => now()->subYears($k === 'inicial' ? 5 : ($k === 'hermano' ? 9 : 14))->toDateString(),
-                'ciudad' => 'Oxapampa', 'direccion' => 'Jr. Los Pinos 123',
+                'ciudad' => 'Juliaca', 'direccion' => 'Jr. Los Pinos 123',
             ]);
             $s = $seccion($gradoNombre, $sec);
             Matricula::create([
@@ -130,11 +130,11 @@ class InterconexionDemoSeeder extends Seeder
         $padreUser->assignRole('PadreFamilia');
         $a1 = Apoderado::create([
             'user_id' => $padreUser->id, 'nombres' => 'PADRE', 'apellidos' => 'PRUEBA GARCIA', 'dni' => '90000101', 'sexo' => 'M',
-            'estado_civil' => 'Casado(a)', 'ciudad' => 'Oxapampa', 'telefono' => '999111222', 'email' => 'padre@ras.test', 'direccion' => 'Jr. Los Pinos 123',
+            'estado_civil' => 'Casado(a)', 'ciudad' => 'Juliaca', 'telefono' => '999111222', 'email' => 'padre@ras.test', 'direccion' => 'Jr. Los Pinos 123',
         ]);
         $a2 = Apoderado::create([
             'nombres' => 'MADRE', 'apellidos' => 'PRUEBA LOPEZ', 'dni' => '90000102', 'sexo' => 'F',
-            'estado_civil' => 'Soltero(a)', 'ciudad' => 'Oxapampa', 'telefono' => '999333444', 'direccion' => 'Av. Bolognesi 45',
+            'estado_civil' => 'Soltero(a)', 'ciudad' => 'Juliaca', 'telefono' => '999333444', 'direccion' => 'Av. Bolognesi 45',
         ]);
         $a1->estudiantes()->attach([
             $estudiantes['estudiante']->id => ['relacion' => 'Padre', 'principal' => true],

@@ -7,6 +7,7 @@ use App\Models\HorarioInstitucional;
 use App\Models\Institucion;
 use App\Models\InstitucionFrase;
 use App\Models\InstitucionValor;
+use App\Models\Noticia;
 use App\Models\Sede;
 use App\Support\BannerAdmision;
 use Illuminate\Contracts\View\View;
@@ -35,6 +36,8 @@ class SitioWebController extends Controller
         // invita a postular o solo muestra los datos de contacto.
         $campanaAdmision = AnioEscolar::campanaAdmision();
         $bannerAdmision  = $campanaAdmision ? BannerAdmision::ruta() : null;
+
+        $noticias = Noticia::publicadas()->limit(9)->get();
 
         $valores = InstitucionValor::where('activo', true)
             ->orderBy('orden')
@@ -88,7 +91,7 @@ class SitioWebController extends Controller
             'horariosNivel',
             'salidas',
             'fotos',
-            'videosTiktok'
+            'videosTiktok', 'noticias'
         ));
     }
 }

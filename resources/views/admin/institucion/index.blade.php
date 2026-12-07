@@ -86,6 +86,46 @@
                     <input id="email" type="email" name="email" class="form-control"
                            value="{{ old('email', $institucion->email) }}">
                 </div>
+                <div class="col-md-3">
+                    <label for="whatsapp">WhatsApp</label>
+                    <input id="whatsapp" type="text" name="whatsapp" class="form-control"
+                           value="{{ old('whatsapp', $institucion->whatsapp) }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="direccion">Direccion</label>
+                    <input id="direccion" type="text" name="direccion" class="form-control"
+                           value="{{ old('direccion', $institucion->direccion) }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="referencia_direccion">Referencia</label>
+                    <input id="referencia_direccion" type="text" name="referencia_direccion" class="form-control"
+                           value="{{ old('referencia_direccion', $institucion->referencia_direccion) }}">
+                </div>
+                <div class="col-md-12">
+                    <label for="horario_atencion">Horario de atencion</label>
+                    <input id="horario_atencion" type="text" name="horario_atencion" class="form-control"
+                           value="{{ old('horario_atencion', $institucion->horario_atencion) }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="instagram_url">Instagram (enlace)</label>
+                    <input id="instagram_url" type="url" name="instagram_url" class="form-control"
+                           value="{{ old('instagram_url', $institucion->instagram_url) }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="tiktok_url">TikTok (enlace)</label>
+                    <input id="tiktok_url" type="url" name="tiktok_url" class="form-control"
+                           value="{{ old('tiktok_url', $institucion->tiktok_url) }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="facebook_url">Facebook (enlace)</label>
+                    <input id="facebook_url" type="url" name="facebook_url" class="form-control"
+                           value="{{ old('facebook_url', $institucion->facebook_url) }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="messenger_url">Messenger (enlace)</label>
+                    <input id="messenger_url" type="url" name="messenger_url" class="form-control"
+                           value="{{ old('messenger_url', $institucion->messenger_url) }}">
+                </div>
 
                 @php $codigos = $institucion->codigos_modulares ?? []; @endphp
                 <div class="col-md-4">
