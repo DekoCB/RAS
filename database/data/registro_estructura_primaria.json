@@ -1,0 +1,134 @@
+{
+ "Matematica": [
+  {
+   "nombre": "RESUELVE PROBLEMAS DE CANTIDAD (Aritmética)",
+   "capacidades": [
+    "Traduce cantidades a expresiones numéricas",
+    "Comunica su comprensión sobre los números y las operaciones",
+    "Usa estrategias y procedimientos de estimación y cálculo",
+    "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones"
+   ]
+  },
+  {
+   "nombre": "RESUELVE PROBLEMAS DE FORMA, MOVIMIENTO Y LOCALIZACIÓN (Geometría)",
+   "capacidades": [
+    "Modela objetos con formas geométricas y sus transformaciones",
+    "Comunica su comprensión sobre las formas y relaciones geométricas",
+    "Usa estrategias y procedimientos para orientarse en el espacio",
+    "Argumenta afirmaciones sobre relaciones geométricas"
+   ]
+  },
+  {
+   "nombre": "RESUELVE PROBLEMAS DE REGULARIDAD, EQUIVALENCIA Y CAMBIO (Álgebra)",
+   "capacidades": [
+    "Traduce datos y condiciones a expresiones algebraicas",
+    "Comunica su comprensión sobre las relaciones algebraicas",
+    "Usa estrategias y procedimientos para encontrar reglas generales",
+    "Argumenta afirmaciones sobre relaciones de cambio y equivalencia"
+   ]
+  },
+  {
+   "nombre": "RAZ. MATEMÁTICO",
+   "capacidades": [
+    "Raz. Matemático"
+   ]
+  }
+ ],
+ "Comunicacion": [
+  {
+   "nombre": "LEE DIVERSOS TIPOS DE TEXTOS ESCRITOS EN LENGUA MATERNA (Literatura)",
+   "capacidades": [
+    "Obtiene información del texto escrito.",
+    "Infiere e interpreta información del texto escrito.",
+    "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito."
+   ]
+  },
+  {
+   "nombre": "ESCRIBE DIVERSOS TIPOS DE TEXTOS EN LENGUA MATERNA (Lenguaje)",
+   "capacidades": [
+    "Adecúa el texto a la situación comunicativa",
+    "Organiza y desarrolla las ideas de forma coherente y cohesionada",
+    "Utiliza convenciones del lenguaje escrito de forma pertinente",
+    "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito"
+   ]
+  },
+  {
+   "nombre": "SE COMUNICA ORALMENTE EN SU LENGUA MATERNAS (Lenguaje)",
+   "capacidades": [
+    "Obtiene información del texto oral",
+    "Infiere e interpreta información del texto oral",
+    "Adecúa, organiza y desarrolla el texto de forma coherente y cohesionada",
+    "Utiliza recursos no verbales y paraverbales de forma estratégica",
+    "Interactúa estratégicamente con distintos interlocutores",
+    "Reflexiona y evalúa la forma, el contenido y contexto del texto oral"
+   ]
+  },
+  {
+   "nombre": "RAZ. VERBAL",
+   "capacidades": [
+    "Raz. Verbal"
+   ]
+  }
+ ],
+ "Personal Social": [
+  {
+   "nombre": "CONSTRUYE INTERPRETACIONES HISTÓRICAS (Historia del Perú)",
+   "capacidades": [
+    "Interpreta críticamente fuentes diversas",
+    "Comprende el tiempo histórico",
+    "Elabora explicaciones sobre procesos históricos"
+   ]
+  },
+  {
+   "nombre": "GESTIONA RESPONSABLEMENTE EL ESPACIO Y EL AMBIENTE (Geografía)",
+   "capacidades": [
+    "Comprende las relaciones entre los elementos naturales y sociales",
+    "Maneja fuentes de información para comprender el espacio geográfico y el ambiente.",
+    "Genera acciones para preservar el ambiente local y global."
+   ]
+  }
+ ],
+ "Religion": [
+  {
+   "nombre": "Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas",
+   "capacidades": [
+    "Conoce a Dios y asume su identidad religiosa como persona digna, libre y trascendente",
+    "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa"
+   ]
+  },
+  {
+   "nombre": "Asume la experiencia el encuentro personal y comunitario con Dios en su proyecto de vida en coherencia con su creencia religiosa",
+   "capacidades": [
+    "Transforma su entorno desde el encuentro personal y comunitario con Dios y desde la fe que profesa"
+   ]
+  }
+ ],
+ "Ciencia y Tecnologia": [
+  {
+   "nombre": "INDAGA MEDIANTE MÉTODOS CIENTÍFICOS PARA CONSTRUIR CONOCIMIENTOS (Química)",
+   "capacidades": [
+    "Problematiza situaciones",
+    "Diseña estrategias para hacer indagación",
+    "Genera y registra datos e información",
+    "Analiza datos e información",
+    "Evalúa y comunica el proceso y los resultados de su indagación"
+   ]
+  },
+  {
+   "nombre": "EXPLICA EL MUNDO FÍSICO BASÁNDOSE EN CONOCIMIENTOS SOBRE LOS SERES VIVOS; MATERIA Y ENERGÍA; BIODIVERSIDAD, TIERRA Y UNIVERSO (Biología)",
+   "capacidades": [
+    "Comprende y usa conocimientos sobre los seres vivos; materia y energía; biodiversidad, Tierra y universo",
+    "Evalúa las implicancias del saber y del quehacer científico y tecnológico"
+   ]
+  },
+  {
+   "nombre": "DISEÑA Y CONSTRUYE SOLUCIONES TECNOLÓGICAS PARA RESOLVER PROBLEMAS DE SU ENTORNO (Física)",
+   "capacidades": [
+    "Determina una alternativa de solución tecnológica",
+    "Diseña la alternativa de solución tecnológica",
+    "Implementa y valida alternativas de solución tecnológica",
+    "Evalúa y comunica el funcionamiento y los impactos de su alternativa de solución tecnológica"
+   ]
+  }
+ ]
+}

@@ -89,6 +89,13 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('registros.*') ? 'active' : '' }}">
+                <a href="{{ route('registros.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="clipboard"></i></span>
+                    <span class="pc-mtext">Registro auxiliar</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('docente.incidencias.*') ? 'active' : '' }}">
                 <a href="{{ route('docente.incidencias.create') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="alert-triangle"></i></span>

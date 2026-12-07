@@ -51,6 +51,7 @@
             $mDocentes = request()->routeIs('admin-sistema.asignacion-docente.*')
                 || request()->routeIs('admin-sistema.asistencias-docentes.*')
                 || request()->routeIs('admin-sistema.qr-docentes.*')
+                || request()->routeIs('registros.*')
                 || request()->routeIs('academico.modalidades');
 
             $mAlumnado = request()->routeIs('secretaria.estudiantes.*')
@@ -243,6 +244,12 @@
                         <a href="{{ route('admin-sistema.asistencias-docentes.index') }}">
                             <span class="jp-sub-dot"></span>
                             Asistencias docentes
+                        </a>
+                    </li>
+                    <li class="{{ request()->routeIs('registros.*') ? 'jp-sub-active' : '' }}">
+                        <a href="{{ route('registros.index') }}">
+                            <span class="jp-sub-dot"></span>
+                            Registros auxiliares
                         </a>
                     </li>
                     <li class="{{ request()->routeIs('admin-sistema.qr-docentes.*') ? 'jp-sub-active' : '' }}">

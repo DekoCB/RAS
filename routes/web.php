@@ -962,3 +962,15 @@ Route::middleware(['auth', 'permission:academico.ver'])
                 ->name('proyectos.eliminar');
         });
     });
+
+// Registro auxiliar por bimestre, grado, seccion y curso (SuperAdmin y Director consultan; el docente llena el suyo).
+Route::middleware(['auth', 'role:SuperAdmin|Director|Docente'])
+    ->prefix('registros-auxiliares')
+    ->name('registros.')
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\RegistroAuxiliarController::class, 'index'])->name('index');
+        Route::post('guardar', [\App\Http\Controllers\RegistroAuxiliarController::class, 'guardar'])->name('guardar');
+        Route::post('estructura', [\App\Http\Controllers\RegistroAuxiliarController::class, 'estructura'])->name('estructura');
+        Route::get('exportar', [\App\Http\Controllers\RegistroAuxiliarController::class, 'exportar'])->name('exportar');
+        Route::post('importar', [\App\Http\Controllers\RegistroAuxiliarController::class, 'importar'])->name('importar');
+    });
