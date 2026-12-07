@@ -320,6 +320,13 @@
         .ph-flash { position: absolute; left: 100px; top: 112px; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff6d0, #d9c37a 60%, #6d5f2c); box-shadow: 0 0 0 3px #17181d; }
         .ph-edge { position: absolute; inset: 0; border-radius: 40px; background: #2a2c33; box-shadow: inset 0 0 0 2px #4a4d57; }
         .ph-edge.e1 { transform: translateZ(-8px); } .ph-edge.e2 { transform: translateZ(-5px); } .ph-edge.e3 { transform: translateZ(-2px); } .ph-edge.e4 { transform: translateZ(1px); } .ph-edge.e5 { transform: translateZ(4px); } .ph-edge.e6 { transform: translateZ(7px); }
+        /* salida del celular: gira, se aleja y se desvanece mientras vuelve la portada */
+        body.app-out .appstage { visibility: visible; opacity: 1; transition: opacity .4s; }
+        body.app-out:not(.is-app) .appstage { opacity: 0; transition: opacity .6s .1s; }
+        body.app-out .phone { animation: phoneOut 1.3s cubic-bezier(.55,0,.3,1) forwards; }
+        @keyframes phoneOut { 0% { transform: rotateY(0deg) scale(1) translateY(0); } 100% { transform: rotateY(210deg) scale(.5) translateY(120px); } }
+        body.app-out .appback { display: none; }
+        body.app-out .apptxt { opacity: 0; transform: translateY(-10px); transition: opacity .3s, transform .3s; transition-delay: 0s; }
         .appbtn, .appback { display: none; align-items: center; gap: 10px; cursor: pointer; border: 0; font: 800 calc(14 * var(--n)) 'Inter Tight', sans-serif; border-radius: 999px; padding: calc(12 * var(--n)) calc(22 * var(--n)); z-index: 6; }
         .appbtn { right: calc(30 * var(--n)); bottom: calc(26 * var(--n)); background: #0b1644; color: #fff; box-shadow: 0 calc(5 * var(--n)) 0 #050a22, 0 calc(14 * var(--n)) calc(28 * var(--n)) rgba(11,22,68,.35); animation: appPop .6s cubic-bezier(.3,1.5,.5,1); }
         @keyframes appPop { from { opacity: 0; transform: translateY(20px) scale(.9); } }
@@ -717,10 +724,12 @@
 
     /* ---------- app movil: el celular entra girando, como la laptop ---------- */
     function openApp() { if (busy || mode !== 'hero') return; body.classList.add('is-app'); frame.classList.add('leaving'); setJelly('inicio'); }
+    var cerrandoApp = false;
     function closeApp(after) {
-        if (!body.classList.contains('is-app')) { after && after(); return; }
-        body.classList.remove('is-app'); frame.classList.remove('leaving');
-        if (after) setTimeout(after, 500);
+        if (!body.classList.contains('is-app') || cerrandoApp) { if (!cerrandoApp) after && after(); return; }
+        cerrandoApp = true; body.classList.add('app-out');
+        setTimeout(function () { body.classList.remove('is-app'); frame.classList.remove('leaving'); }, RM ? 0 : 650);
+        setTimeout(function () { body.classList.remove('app-out'); cerrandoApp = false; after && after(); }, RM ? 0 : 1350);
     }
     $('#appBtn').addEventListener('click', openApp);
     $('#appBack').addEventListener('click', function () { closeApp(); });
