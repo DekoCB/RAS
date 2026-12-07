@@ -40,7 +40,7 @@
                             </p>
                         </div>
                         <a class="sw-btn sw-btn--dark" style="width:100%;justify-content:center;"
-                            href="{{ route('sitio.inicio') }}#admision">Contactar al colegio</a>
+                            href="{{ route('sitio.portada') }}#admision">Contactar al colegio</a>
                     </div>
                 </div>
             @else

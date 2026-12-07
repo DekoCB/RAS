@@ -691,7 +691,6 @@
 
     /* ---------- inicio ---------- */
     var hash = (location.hash || '').replace('#', ''), start = {!! $abrir ? "'intranet'" : "(location.hash === '#intranet' ? 'intranet' : null)" !!};
-    if (PAGINAS[hash]) { location.replace(PAGINAS[hash]); }
     place('hero'); setJelly('inicio', true);
     function openNow(key) {
         body.classList.add('no-anim', 'is-case'); root.classList.add('in'); frame.classList.add('leaving');

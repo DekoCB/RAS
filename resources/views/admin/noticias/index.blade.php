@@ -29,7 +29,7 @@
             <small class="text-muted">Lo que publiques aquí aparece en la sección “Noticias” del sitio público.</small>
         </div>
         <div class="d-flex gap-2">
-            <a href="{{ route('sitio.inicio') }}#noticias" target="_blank" class="btn btn-light">Ver en la web</a>
+            <a href="{{ route('sitio.portada') }}#noticias" target="_blank" class="btn btn-light">Ver en la web</a>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNoticia" data-nuevo="1">+ Nueva noticia</button>
         </div>
     </div>

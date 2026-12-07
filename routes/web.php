@@ -71,7 +71,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SitioWebController::class, 'portada'])->name('sitio.portada');
-Route::get('/colegio', [SitioWebController::class, 'inicio'])->name('sitio.inicio');
+// El sitio del colegio vive debajo de la portada; la direccion anterior lleva a la pagina principal.
+Route::redirect('/colegio', '/', 301)->name('sitio.inicio');
 Route::get('/requisitos', [SitioWebController::class, 'requisitos'])->name('sitio.requisitos');
 
 // Pre-inscripcion publica: la familia deja sus datos y el expediente entra a

@@ -8,7 +8,7 @@
         $institucion->telefono_adicional,
     ]));
 
-    $inicio = route('sitio.inicio');
+    $inicio = route('sitio.portada');
 @endphp
 <!DOCTYPE html>
 <html lang="es">
