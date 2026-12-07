@@ -153,3 +153,13 @@ body[data-pc-sidebar-collapse="true"] .pc-sidebar .m-header .b-title {
     display: none;
   }
 }
+
+/* ===== Barra de desplazamiento con los colores del sistema ===== */
+html { scrollbar-width: thin; scrollbar-color: #e83222 #e8ebf7; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #e8ebf7; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff6a57 0%, #e83222 55%, #2a3a8c 100%); border-radius: 999px; border: 3px solid #e8ebf7; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ff8a7a, #ff4a36 55%, #3a4cb0); }
+html[data-bs-theme="dark"] { scrollbar-color: #e83222 #11172c; }
+html[data-bs-theme="dark"] ::-webkit-scrollbar-track, html[data-bs-theme="dark"] ::-webkit-scrollbar-corner { background: #11172c; }
+html[data-bs-theme="dark"] ::-webkit-scrollbar-thumb { border-color: #11172c; }

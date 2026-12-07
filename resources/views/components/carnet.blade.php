@@ -104,8 +104,8 @@
         .ras-carnet__qr code { font-size: 1.9mm; font-weight: 700; color: var(--ras-azul); letter-spacing: .1mm; }
         .ras-carnet__qr span { font-size: 2mm; color: #9ca3af; }
         .ras-carnet__pie { width: 100%; padding: .9mm 0; font-size: 1.8mm; font-weight: 700; color: #fff; background: linear-gradient(90deg, #0f1742, var(--ras-acento)); letter-spacing: .2mm; }
-        @media print {
-            .ras-carnet { box-shadow: none; }
-        }
+        /* En pantalla el carnet individual se ve grande; al imprimir vuelve a su tamano real */
+        @media screen { .carnet-zoom { zoom: 1.9; } }
+        @media print { .ras-carnet { box-shadow: none; } .carnet-zoom { zoom: 1; } }
     </style>
 @endonce

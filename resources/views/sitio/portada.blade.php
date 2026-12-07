@@ -214,6 +214,12 @@
         .hint i::after { content: ''; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: #fff; animation: drip 1.6s cubic-bezier(.6,0,.4,1) infinite; }
         @keyframes drip { to { top: 100%; } }
         body.is-case .hint, body.busy .hint { visibility: hidden; }
+        .enter { left: 50%; bottom: calc(26 * var(--n)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: 0;
+            padding: calc(13 * var(--n)) calc(26 * var(--n)); border-radius: 999px; font: 800 calc(14 * var(--n)) 'Inter Tight', sans-serif; color: #fff; letter-spacing: .02em;
+            background: linear-gradient(135deg, #ff5a46, #c42415); box-shadow: 0 calc(5 * var(--n)) 0 #8f1a0f, 0 calc(14 * var(--n)) calc(28 * var(--n)) rgba(232, 50, 34, .45); transition: transform .25s, box-shadow .25s; z-index: 6; }
+        .enter:hover { transform: translateX(-50%) translateY(-2px); }
+        .enter:active { transform: translateX(-50%) translateY(3px); box-shadow: 0 2px 0 #8f1a0f; }
+        body.is-case .enter, body.busy .enter { visibility: hidden; }
 
         .ticket { right: calc(22 * var(--n)); top: calc(86 * var(--n)); width: calc(262 * var(--n)); height: calc(172 * var(--n)); background: #fff; color: var(--ink); border-radius: calc(3 * var(--n));
             box-shadow: 0 calc(18 * var(--n)) calc(40 * var(--n)) rgba(0,0,0,.35); padding: calc(24 * var(--n)) calc(30 * var(--n)) 0 calc(34 * var(--n)); transform-origin: 50% 0;
@@ -398,7 +404,7 @@
     <a class="brandpill pre" href="{{ route('sitio.portada') }}" aria-label="{{ $nombre }}"><img src="{{ url('images/logo-ras-horizontal.png') }}" alt="{{ $nombre }}"></a>
     <div class="jelly-wrap pre" id="jelly"></div>
 
-    <div class="hint pre"><i></i>desliza para abrir la laptop</div>
+    <button type="button" class="enter pre" id="heroEnter">Entrar a la intranet <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
     <div class="ticket" id="ticket" aria-hidden="true">
         <span class="hole" style="left:calc(12*var(--n));top:calc(12*var(--n))"></span><span class="hole" style="right:calc(12*var(--n));top:calc(12*var(--n))"></span>
@@ -597,26 +603,16 @@
 
     /* ---------- controles ---------- */
     $('#hitHero').addEventListener('click', function () { go('intranet'); });
+    $('#heroEnter').addEventListener('click', function () { go('intranet'); });
     $('#bPrev').addEventListener('click', function () { step(-1); });
     $('#bNext').addEventListener('click', function () { step(1); });
     function inForm(t) { return t && t.closest && (t.closest('.m-screen') || t.closest('input, textarea, iframe')); }
-    var lock = 0;
-    addEventListener('wheel', function (e) {
-        if (inForm(e.target)) return; e.preventDefault();
-        var now = Date.now(); if (now < lock || Math.abs(e.deltaY) < 18) return; lock = now + 900;
-        if (mode === 'hero') { if (e.deltaY > 0) go('intranet'); } else step(e.deltaY > 0 ? 1 : -1);
-    }, { passive: false });
-    var ty = null;
-    addEventListener('touchstart', function (e) { ty = inForm(e.target) ? null : e.touches[0].clientY; }, { passive: true });
-    addEventListener('touchend', function (e) {
-        if (ty === null) return; var d = ty - e.changedTouches[0].clientY; ty = null;
-        if (mode === 'hero') { if (d > 40) go('intranet'); }
-    }, { passive: true });
+    /* La portada ya no cambia de pantalla con la rueda, el deslizado ni las flechas:
+       solo con la laptop, el boton "Entrar a la intranet" y los botones de arriba. */
+    addEventListener('wheel', function (e) { if (!inForm(e.target)) e.preventDefault(); }, { passive: false });
     addEventListener('keydown', function (e) {
         var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'BUTTON' || t === 'A' || t === 'IFRAME') { if (e.key !== 'Escape') return; }
-        if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); mode === 'hero' ? go('intranet') : step(1); }
-        else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); mode === 'hero' ? 0 : step(-1); }
-        else if (e.key === 'Escape') { e.preventDefault(); go('inicio'); }
+        if (e.key === 'Escape') { e.preventDefault(); go('inicio'); }
     });
 
     document.addEventListener('click', function (e) {

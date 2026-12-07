@@ -335,44 +335,67 @@
                 <p>Acompañamos al estudiante durante toda su etapa escolar con una propuesta continua y coherente.</p>
             </div>
 
+            @php
+                $infoNivel = [
+                    'Inicial' => ['rango' => '3 a 5 años', 'color' => '#e83222', 'grados' => ['3 años', '4 años', '5 años'],
+                        'areas' => ['Personal social', 'Comunicación', 'Razonamiento', 'Inglés', 'Computación', 'Educación física', 'Grafomotricidad'],
+                        'icono' => '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M9 3.5 12 1l3 2.5"/>'],
+                    'Primaria' => ['rango' => '1.º a 6.º grado', 'color' => '#d99a1b', 'grados' => ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
+                        'areas' => ['Comunicación', 'Matemática', 'Ciencia y Tecnología', 'Inglés', 'Computación', 'Arte', 'Educación física', 'Religión'],
+                        'icono' => '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'],
+                    'Secundaria' => ['rango' => '1.º a 5.º año', 'color' => '#2a3a8c', 'grados' => ['1.º', '2.º', '3.º', '4.º', '5.º'],
+                        'areas' => ['Álgebra', 'Geometría', 'Trigonometría', 'Física', 'Química', 'Inglés', 'Computación', 'Psicología'],
+                        'icono' => '<path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'],
+                ];
+            @endphp
             <div class="sw-niveles">
                 @foreach ($ordenNiveles as $i => $nivel)
                     @php
                         $horario = $horariosNivel[$nivel] ?? null;
                         $codigo = $codigos[$nivel] ?? null;
+                        $info = $infoNivel[$nivel];
+                        $consulta = $wa ? 'https://wa.me/51' . $wa . '?text=' . rawurlencode('Hola, quisiera información sobre ' . $nivel . ' 2027 en ' . $nombre) : null;
                     @endphp
-                    <article class="sw-nivel sw-reveal">
-                        <div class="sw-nivel__badge">{{ sprintf('%02d', $i + 1) }}</div>
-                        <h3>{{ $nivel }}</h3>
-                        <p>{{ $descripcionNivel[$nivel] ?? '' }}</p>
-
-                        <dl class="sw-nivel__meta">
-                            @if ($codigo)
-                                <div class="sw-nivel__row">
-                                    <dt>Código modular</dt>
-                                    <dd>{{ $codigo }}</dd>
-                                </div>
-                            @endif
-                            @if ($horario?->hora_ingreso)
-                                <div class="sw-nivel__row">
-                                    <dt>Ingreso</dt>
-                                    <dd>{{ substr($horario->hora_ingreso, 0, 5) }}</dd>
-                                </div>
-                            @endif
-                            @if ($horario?->almuerzo_inicio)
-                                <div class="sw-nivel__row">
-                                    <dt>Almuerzo</dt>
-                                    <dd>{{ substr($horario->almuerzo_inicio, 0, 5) }} -
-                                        {{ substr($horario->almuerzo_fin ?? '', 0, 5) }}</dd>
-                                </div>
-                            @endif
-                            <div class="sw-nivel__row">
-                                <dt>Sede</dt>
-                                <dd>
-                                    {{ $sedes->first(fn ($s) => $s->atiendeNivel($nivel))?->nombre ?? 'Por confirmar' }}
-                                </dd>
+                    <article class="sw-niv sw-reveal" style="--niv: {{ $info['color'] }}" data-n="{{ sprintf('%02d', $i + 1) }}">
+                        <header class="sw-niv__head">
+                            <span class="sw-niv__icono">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $info['icono'] !!}</svg>
+                            </span>
+                            <div>
+                                <h3>{{ $nivel }}</h3>
+                                <span>{{ $info['rango'] }}</span>
                             </div>
-                        </dl>
+                        </header>
+                        <div class="sw-niv__body">
+                            <p>{{ $descripcionNivel[$nivel] ?? '' }}</p>
+
+                            <div class="sw-niv__sub">Grados</div>
+                            <div class="sw-niv__grados">
+                                @foreach ($info['grados'] as $g)<span>{{ $g }}</span>@endforeach
+                            </div>
+
+                            <div class="sw-niv__sub">Áreas que trabajamos</div>
+                            <div class="sw-niv__areas">
+                                @foreach ($info['areas'] as $area)<span>{{ $area }}</span>@endforeach
+                            </div>
+
+                            <dl class="sw-niv__datos">
+                                @if ($horario?->hora_ingreso)
+                                    <div><dt>Ingreso</dt><dd>{{ substr($horario->hora_ingreso, 0, 5) }}</dd></div>
+                                @endif
+                                @if ($horario?->hora_salida)
+                                    <div><dt>Salida</dt><dd>{{ substr($horario->hora_salida, 0, 5) }}</dd></div>
+                                @endif
+                                @if ($codigo)
+                                    <div><dt>Cód. modular</dt><dd>{{ $codigo }}</dd></div>
+                                @endif
+                            </dl>
+                        </div>
+                        @if ($consulta)
+                            <footer class="sw-niv__pie">
+                                <a href="{{ $consulta }}" target="_blank" rel="noopener">Quiero información de {{ $nivel }} <span aria-hidden="true">→</span></a>
+                            </footer>
+                        @endif
                     </article>
                 @endforeach
             </div>
@@ -389,10 +412,22 @@
                     <p>Principios que se viven a diario en el aula, en casa y en la comunidad.</p>
                 </div>
 
+                @php
+                    $iconosValor = [
+                        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+                        '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+                        '<path d="M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.3l6.9-1z"/>',
+                        '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+                        '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+                        '<circle cx="12" cy="8" r="6"/><path d="M15.5 13.9 17 22l-5-3-5 3 1.5-8.1"/>',
+                    ];
+                @endphp
                 <div class="sw-valores">
                     @foreach ($valores as $i => $valor)
-                        <article class="sw-valor sw-reveal">
-                            <span class="sw-valor__n">{{ sprintf('%02d', $i + 1) }}</span>
+                        <article class="sw-valor sw-reveal" data-n="{{ sprintf('%02d', $i + 1) }}">
+                            <span class="sw-valor__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $iconosValor[$i % count($iconosValor)] !!}</svg>
+                            </span>
                             <h3>{{ $valor->nombre }}</h3>
                             @if ($valor->descripcion)
                                 <p>{{ $valor->descripcion }}</p>
@@ -502,46 +537,57 @@
     <section class="sw-section" id="sedes">
         <div class="sw-shell">
             <div class="sw-section__head sw-reveal">
-                <span class="sw-eyebrow">Nuestros locales</span>
+                <span class="sw-eyebrow">{{ $sedes->count() === 1 ? 'Nuestra sede' : 'Nuestros locales' }}</span>
                 <h2>Dónde encontrarnos</h2>
-                <p>Contamos con locales diferenciados para acompañar mejor a cada etapa escolar.</p>
+                <p>{{ $sedes->count() === 1 ? 'Visítanos en Juliaca: te recibimos para resolver tus dudas y conocer nuestra propuesta educativa.' : 'Contamos con locales diferenciados para acompañar mejor a cada etapa escolar.' }}</p>
             </div>
 
-            <div class="sw-sedes">
+            <div class="sw-sedes {{ $sedes->count() === 1 ? 'sw-sedes--una' : '' }}">
                 @foreach ($sedes as $sede)
-                    <article class="sw-sede sw-reveal">
-                        <div class="sw-sede__top">
+                    @php
+                        $mapaLink = $sede->mapa_url ?: 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim($sede->direccion . ' ' . $institucion->ciudad));
+                        $telSede = preg_replace('/\D+/', '', (string) $sede->telefono);
+                    @endphp
+                    <article class="sw-sede2 sw-reveal">
+                        <div class="sw-sede2__info">
+                            <div class="sw-sede2__kicker">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                {{ $sede->referencia ?: 'Sede' }}
+                            </div>
                             <h3>{{ $sede->nombre }}</h3>
-                            @if ($sede->referencia)
-                                <span class="sw-sede__ref">{{ $sede->referencia }}</span>
+
+                            @if ($sede->direccion)
+                                <p class="sw-sede2__dir">{{ $sede->direccion }}@if ($institucion->ciudad), {{ $institucion->ciudad }}@endif</p>
                             @endif
+                            @if ($institucion->referencia_direccion && $sedes->count() === 1)
+                                <p class="sw-sede2__ref">{{ $institucion->referencia_direccion }}</p>
+                            @endif
+
+                            @if (!empty($sede->niveles))
+                                <div class="sw-sede2__niveles">
+                                    @foreach ($sede->niveles as $nivel)<span>{{ $nivel }}</span>@endforeach
+                                </div>
+                            @endif
+
+                            @if ($institucion->horario_atencion)
+                                <p class="sw-sede2__hora">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                    {{ $institucion->horario_atencion }}
+                                </p>
+                            @endif
+
+                            <div class="sw-sede2__acciones">
+                                <a class="sw-btn sw-btn--navy" href="{{ $mapaLink }}" target="_blank" rel="noopener">Cómo llegar</a>
+                                @if ($telSede)
+                                    <a class="sw-btn sw-btn--ghost-dark" href="https://wa.me/51{{ $telSede }}" target="_blank" rel="noopener">WhatsApp {{ $sede->telefono }}</a>
+                                @endif
+                            </div>
                         </div>
-
-                        @if ($sede->direccion)
-                            <div class="sw-sede__line">
-                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
-                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
-                                    <circle cx="12" cy="10" r="3"/>
-                                </svg>
-                                <span>{{ $sede->direccion }}@if ($institucion->ciudad), {{ $institucion->ciudad }}@endif</span>
-                            </div>
-                        @endif
-
-                        @if ($sede->telefono)
-                            <div class="sw-sede__line">
-                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
-                                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
-                                </svg>
-                                <a href="tel:{{ preg_replace('/\s+/', '', $sede->telefono) }}">{{ $sede->telefono }}</a>
-                            </div>
-                        @endif
-
-                        @if (!empty($sede->niveles))
-                            <div class="sw-chips">
-                                @foreach ($sede->niveles as $nivel)
-                                    <span class="sw-chip">{{ $nivel }}</span>
-                                @endforeach
-                            </div>
+                        @if ($institucion->mapa_imagen && $sedes->count() === 1)
+                            <a class="sw-sede2__mapa" href="{{ $mapaLink }}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps">
+                                <img src="{{ url($institucion->mapa_imagen) }}" alt="Mapa de ubicación de {{ $sede->nombre }}" loading="lazy">
+                                <span>Abrir en Google Maps</span>
+                            </a>
                         @endif
                     </article>
                 @endforeach

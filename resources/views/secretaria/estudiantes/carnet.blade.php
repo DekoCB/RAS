@@ -9,7 +9,7 @@
     $gradoTxt = trim(($matricula?->grado?->nombre ?? '') . ' ' . ($matricula?->seccion?->nombre ?? ''));
 @endphp
 
-<div style="display:flex; justify-content:center; padding:1rem;">
+<div class="carnet-zoom" style="display:flex; justify-content:center; padding:1rem;">
     <x-carnet tipo="Estudiante" color="#e83222" :apellidos="$estudiante->apellidos" :nombres="$estudiante->nombres" :foto="$fotoUrl"
               :lineas="[['DNI', $estudiante->dni], ['Grado', $gradoTxt ?: null], ['Código', $codigoEstudiante]]"
               :codigo="$estudiante->carnet_codigo ?? $codigoEstudiante" :qr="$qr ?? null"

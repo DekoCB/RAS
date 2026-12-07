@@ -26,7 +26,7 @@
     <div class="d-flex justify-content-end mb-3 no-print">
         <button class="btn btn-outline-secondary" onclick="window.print()">Imprimir carnet</button>
     </div>
-    <div class="carnet-pagina">
+    <div class="carnet-pagina carnet-zoom">
         @php $fotoUrl = $user->avatar_path ? url('storage/' . ltrim($user->avatar_path, '/')) : null; @endphp
         <x-carnet tipo="Auxiliar" color="#d97706" :apellidos="$user->name" nombres="" :foto="$fotoUrl"
                   :lineas="[['Usuario', $user->dni], ['Cargo', 'Auxiliar de I.E.']]"

@@ -32,6 +32,27 @@ class SitioWebRasSeeder extends Seeder
             'mapa_imagen' => 'images/noticias/ubicacion-mapa.webp',
         ])->save();
 
+        // El colegio funciona en una sola sede (Juliaca). Los locales que venian cargados eran del
+        // repositorio original: se reemplazan por la sede real y los demas quedan inactivos.
+        $primera = \Illuminate\Support\Facades\DB::table('sedes')->orderBy('id')->first();
+        $sede = [
+            'nombre' => 'Sede Juliaca', 'direccion' => 'Av. Normal N.º 545, Urb. Las Mercedes', 'referencia' => 'Sede principal',
+            'telefono' => '956 763 778', 'niveles' => json_encode(['Inicial', 'Primaria', 'Secundaria']), 'activo' => 1, 'orden' => 1, 'updated_at' => now(),
+        ];
+        if ($primera) {
+            \Illuminate\Support\Facades\DB::table('sedes')->where('id', $primera->id)->update($sede);
+            \Illuminate\Support\Facades\DB::table('sedes')->where('id', '!=', $primera->id)->update(['activo' => 0]);
+        } else {
+            \Illuminate\Support\Facades\DB::table('sedes')->insert($sede + ['created_at' => now()]);
+        }
+
+        // Horarios de ingreso y salida segun los cuadros de horario oficiales
+        foreach (['Inicial' => ['08:30', '13:00'], 'Primaria' => ['07:45', '13:30'], 'Secundaria' => ['07:30', '14:00']] as $nivel => [$ingreso, $salida]) {
+            \Illuminate\Support\Facades\DB::table('horarios_institucionales')->where('nivel', $nivel)->whereNull('grado_id')->update([
+                'hora_ingreso' => $ingreso . ':00', 'hora_salida' => $salida . ':00', 'almuerzo_inicio' => null, 'almuerzo_fin' => null, 'updated_at' => now(),
+            ]);
+        }
+
         $noticias = [
             ['Matrículas abiertas 2027', 'Admisión', 'Inicial, Primaria y Secundaria. Vacantes limitadas: asegura hoy su lugar para el 2027.',
                 "Matrículas abiertas 2027 en Inicial (3, 4 y 5 años), Primaria (1.º a 6.º) y Secundaria (1.º a 5.º).\nFormación integral, docentes calificados y acompañamiento permanente en cada etapa. Vacantes limitadas.\nInformes e inscripciones por WhatsApp o en nuestra sede de Juliaca.",

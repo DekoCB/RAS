@@ -7,28 +7,44 @@ use App\Models\User;
 use App\Services\AuditoriaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Spatie\Permission\Models\Role;
 
-/** Credenciales de todos los usuarios, solo para el SuperAdmin. */
+/** Credenciales de todos los usuarios, solo para el SuperAdmin. Mismas pestanas por rol que Usuarios. */
 class CredencialController extends Controller
 {
+    /** pestana => [etiqueta, icono, roles]; "otros" agrupa los roles de modulo. */
+    public const TABS = [
+        'estudiantes' => ['Estudiantes', 'book-open', ['Estudiante']],
+        'docentes' => ['Docentes', 'book', ['Docente']],
+        'auxiliares' => ['Auxiliares', 'user-check', ['Auxiliar']],
+        'secretarias' => ['Secretarias', 'users', ['Secretaria']],
+        'directores' => ['Directores', 'briefcase', ['Director']],
+        'administradores' => ['Administradores', 'shield', ['SuperAdmin']],
+        'otros' => ['Otros roles', 'grid', null],
+    ];
+
     public function index(Request $request)
     {
+        $tab = array_key_exists($request->input('tab'), self::TABS) ? $request->input('tab') : 'estudiantes';
         $q = trim((string) $request->input('q', ''));
-        $rol = $request->input('rol');
 
-        $usuarios = User::with('roles')
+        $conteos = [];
+        foreach (self::TABS as $clave => [, , $roles]) {
+            $conteos[$clave] = $this->consulta($roles)->count();
+        }
+
+        $usuarios = $this->consulta(self::TABS[$tab][2])
+            ->with('roles')
             ->when($q !== '', fn ($query) => $query->where(fn ($s) => $s->where('name', 'like', "%{$q}%")->orWhere('dni', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%")))
-            ->when($rol, fn ($query) => $query->role($rol))
             ->orderBy('name')
-            ->paginate(30)
+            ->paginate(12)
             ->withQueryString();
 
         return view('admin.credenciales.index', [
+            'tab' => $tab,
+            'tabs' => self::TABS,
+            'conteos' => $conteos,
             'usuarios' => $usuarios,
-            'roles' => Role::orderBy('name')->pluck('name'),
             'q' => $q,
-            'rol' => $rol,
         ]);
     }
 
@@ -42,5 +58,14 @@ class CredencialController extends Controller
         AuditoriaService::log($request->user()?->id, 'restablecer_clave', 'users', $user->id, ['usuario' => $user->dni], $request);
 
         return back()->with('status', 'Clave de ' . $user->name . ' restablecida.')->with('clave_nueva', $clave);
+    }
+
+    private function consulta(?array $roles)
+    {
+        $principales = collect(self::TABS)->pluck(2)->filter()->flatten()->all();
+
+        return $roles
+            ? User::role($roles)
+            : User::query()->whereDoesntHave('roles', fn ($r) => $r->whereIn('name', $principales));
     }
 }
