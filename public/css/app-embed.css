@@ -1,4 +1,4 @@
-/* Modo "app movil" (WebView): quita el marco de la web y compacta el asistente. */
+﻿/* Modo "app movil" (WebView): quita el marco de la web y compacta el asistente. */
 
 .pc-sidebar,
 .pc-header,
@@ -277,9 +277,8 @@ table {
   white-space: nowrap;
 }
 
-/* Boton de buscar que solo tiene icono: agrega el texto */
-.pc-content [class*='search-btn']::after {
-  content: 'Buscar';
+/* Boton de buscar que solo tiene icono: app-embed.js le agrega el texto "Buscar" */
+.em-btn-txt {
   margin-left: 8px;
   font-weight: 600;
 }
@@ -298,8 +297,74 @@ table {
   min-height: 0;
 }
 
-.pc-content button[aria-label='Buscar']::after {
-  content: 'Buscar';
-  margin-left: 8px;
-  font-weight: 600;
+
+/* Caja de busqueda (icono + campo): siempre en una sola fila */
+.pc-content [class*='search-wrap'],
+.pc-content [class*='search-box'],
+.pc-content [class*='search-field'],
+.pc-content [class*='search-input-wrap'] {
+  flex-wrap: nowrap !important;
 }
+
+.pc-content [class*='search-icon'] {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+/* Tablas convertidas en tarjetas (app-embed.js marca .em-cards) */
+table.em-cards,
+table.em-cards tbody,
+table.em-cards tr,
+table.em-cards td {
+  display: block;
+  width: 100% !important;
+}
+
+table.em-cards thead {
+  display: none;
+}
+
+table.em-cards tbody tr {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin: 0 0 12px;
+  padding: 6px 0;
+}
+
+table.em-cards tbody td {
+  white-space: normal !important;
+  padding: 8px 14px !important;
+  border: 0 !important;
+}
+
+table.em-cards tbody td[data-label]::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+table.em-cards td form,
+table.em-cards td .d-flex {
+  flex-wrap: wrap !important;
+  gap: 8px;
+}
+
+table.em-cards td input {
+  flex: 1 1 140px;
+}
+
+table.em-cards tbody td[data-label]::before {
+  font-family: var(--bs-body-font-family, system-ui, sans-serif);
+}
+
+
+/* 'Volver al panel' del estudiante: en la app el menu lateral cumple esa funcion */
+.est-back-link {
+  display: none !important;
+}
+

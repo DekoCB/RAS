@@ -42,7 +42,11 @@ class WebLinkController extends Controller
         ],
         'SuperAdmin' => [
             'admin-sistema.matriculas.paso1', 'admin-sistema.matriculas.index',
-            'admin-sistema.matriculas.pre-matriculas',
+            'admin-sistema.matriculas.pre-matriculas', 'admin-sistema.credenciales.index',
+            'noticias.index',
+        ],
+        'Director' => [
+            'noticias.index',
         ],
     ];
 
