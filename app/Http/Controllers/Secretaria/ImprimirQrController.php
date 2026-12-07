@@ -7,6 +7,7 @@ use App\Models\Docente;
 use App\Models\Estudiante;
 use App\Models\User;
 use App\Support\CarnetCode;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class ImprimirQrController extends Controller
@@ -16,16 +17,29 @@ class ImprimirQrController extends Controller
         return view('secretaria.imprimir_qr.index');
     }
 
-    public function estudiantes()
+    /** Carnets de estudiantes; acepta los mismos filtros del listado de Alumnos (nivel, grado, seccion y busqueda). */
+    public function estudiantes(Request $request)
     {
-        $estudiantes = Estudiante::with(['matriculas' => function ($q) {
-            $q->whereIn('estado', ['registrada', 'activa'])
-                ->with(['grado', 'seccion'])
-                ->latest();
+        $nivel = in_array($request->input('nivel'), ['Inicial', 'Primaria', 'Secundaria'], true) ? $request->input('nivel') : null;
+        $gradoId = (int) $request->input('grado_id') ?: null;
+        $seccionId = (int) $request->input('seccion_id') ?: null;
+        $q = trim((string) $request->input('q', ''));
+
+        $vigente = fn ($m) => $m->whereIn('estado', ['registrada', 'activa'])
+            ->when($nivel, fn ($x) => $x->whereHas('grado', fn ($g) => $g->where('nivel', $nivel)))
+            ->when($gradoId, fn ($x) => $x->where('grado_id', $gradoId))
+            ->when($seccionId, fn ($x) => $x->where('seccion_id', $seccionId));
+
+        $estudiantes = Estudiante::with(['matriculas' => function ($m) use ($vigente) {
+            $vigente($m)->with(['grado', 'seccion'])->latest();
         }])
+            ->whereHas('matriculas', $vigente)
+            ->when($q !== '', fn ($x) => $x->where(fn ($w) => $w->where('nombres', 'like', "%{$q}%")->orWhere('apellidos', 'like', "%{$q}%")->orWhere('dni', 'like', "%{$q}%")))
             ->orderBy('apellidos')
             ->orderBy('nombres')
             ->get();
+
+        $alcance = collect([$nivel, $gradoId ? \App\Models\Grado::find($gradoId)?->nombre : null, $seccionId ? 'Sección ' . \App\Models\Seccion::find($seccionId)?->nombre : null])->filter()->implode(' · ');
 
         // Auto-generar carnet_codigo para los que no tienen
         foreach ($estudiantes as $est) {
@@ -53,7 +67,7 @@ class ImprimirQrController extends Controller
         });
 
         return view('secretaria.imprimir_qr.print', [
-            'tipo'    => 'Estudiantes',
+            'tipo'    => 'Estudiantes' . ($alcance ? ' — ' . $alcance : ''),
             'personas' => $personas,
         ]);
     }

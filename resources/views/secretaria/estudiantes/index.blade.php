@@ -88,11 +88,21 @@
                         </select>
                     </div>
                     {{-- Botones --}}
-                    <div class="col-md-4 d-flex gap-2 justify-content-end">
+                    <div class="col-md-4 d-flex flex-wrap gap-2 justify-content-end align-items-center">
                         <button type="submit" class="btn jp-btn-search">
                             <i data-feather="search" style="width:15px;height:15px;"></i>
                             Buscar
                         </button>
+                        @php
+                            $uCarn = auth()->user()->hasRole('Secretaria') ? 'secretaria.imprimir-qr.estudiantes' : (auth()->user()->hasRole('Director') ? 'director.imprimir-qr.estudiantes' : 'admin-sistema.imprimir-qr.estudiantes');
+                            $alcCarn = collect([$nivel ?: null, ($gradoId ?? null) ? 'grado' : null, ($seccionId ?? null) ? 'sección' : null, request('q') ? 'búsqueda' : null])->filter()->implode(' · ');
+                        @endphp
+                        <a href="{{ route($uCarn, array_filter(['nivel' => $nivel ?: null, 'grado_id' => $gradoId ?? null, 'seccion_id' => $seccionId ?? null, 'q' => request('q') ?: null])) }}"
+                           target="_blank" rel="noopener" class="btn btn-light rounded-pill px-3 d-flex align-items-center gap-1 small fw-bold text-nowrap flex-shrink-0"
+                           style="min-height:44px;" title="Imprime los carnets de los estudiantes que ves con los filtros actuales{{ $alcCarn ? ' (' . $alcCarn . ')' : '' }}">
+                            <i data-feather="printer" style="width:14px;height:14px;"></i>
+                            Imprimir carnets
+                        </a>
                         @if(request()->hasAny(['q', 'grado_id', 'seccion_id']))
                             <a href="{{ route('secretaria.estudiantes.index', array_filter(['nivel' => $nivel ?: null])) }}"
                                class="btn btn-light rounded-pill px-3 d-flex align-items-center gap-1 small fw-bold">
