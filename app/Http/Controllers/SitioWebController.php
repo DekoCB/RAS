@@ -23,12 +23,16 @@ class SitioWebController extends Controller
     /** Portada: escena del estudiante; al entrar a la laptop aparece el login. */
     public function portada(): View
     {
-        $institucion = Institucion::first() ?? new Institucion(['nombre' => 'Real American School', 'sigla' => 'R.A.S']);
-
-        return view('sitio.portada', compact('institucion'));
+        return view('sitio.portada', $this->datosSitio());
     }
 
     public function inicio(): View
+    {
+        return view('sitio.inicio', $this->datosSitio());
+    }
+
+    /** Datos del sitio del colegio; los usan /colegio y la portada, que lo muestra al desplazar hacia abajo. */
+    private function datosSitio(): array
     {
         $institucion = Institucion::first() ?? new Institucion(['nombre' => 'R.A.S']);
 
@@ -81,7 +85,7 @@ class SitioWebController extends Controller
             '7610207669688864018',
         ];
 
-        return view('sitio.inicio', compact(
+        return compact(
             'institucion',
             'campanaAdmision',
             'bannerAdmision',
@@ -92,6 +96,6 @@ class SitioWebController extends Controller
             'salidas',
             'fotos',
             'videosTiktok', 'noticias'
-        ));
+        );
     }
 }

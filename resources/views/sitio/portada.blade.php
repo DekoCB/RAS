@@ -24,6 +24,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="{{ url('images/estudiante.webp') }}?v={{ filemtime(public_path('images/estudiante.webp')) }}" type="image/webp">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap">
+    <link rel="stylesheet" href="{{ url('css/sitio.css') }}?v={{ filemtime(public_path('css/sitio.css')) }}">
+    <link rel="stylesheet" href="{{ url('css/sitio-v2.css') }}?v={{ filemtime(public_path('css/sitio-v2.css')) }}">
+    <link rel="stylesheet" href="{{ url('css/sitio-claro.css') }}?v={{ filemtime(public_path('css/sitio-claro.css')) }}">
     <style>
         :root {
             --navy-950: #070b24; --navy-900: #0b1236; --navy-800: #111a52; --navy-700: #1d2a7a;
@@ -31,7 +34,7 @@
             --glide: 1.6s;
         }
         * { box-sizing: border-box; }
-        html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+        html, body { margin: 0; overflow-x: hidden; overscroll-behavior-y: none; }
         body { font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; background: var(--navy-900); color: #fff; }
         .stage { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: linear-gradient(180deg, #080d2b 0%, #101a55 45%, #3a2250 78%, #60282b 100%); }
         .stage::before { content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none; z-index: -1;
@@ -285,6 +288,16 @@
             .m-screen .lg-form input[type=text], .m-screen .lg-form input[type=password] { height: 48px; font-size: 16px; }
         }
 
+
+        /* ===== El sitio del colegio, debajo de la portada: se llega desplazando ===== */
+        .hero-space { height: 100vh; height: 100svh; pointer-events: none; }
+        .sitio-wrap { position: relative; z-index: 60; background: #fff; color: #0b1644; font-family: 'Inter Tight', 'Segoe UI', system-ui, sans-serif; letter-spacing: -.005em; box-shadow: 0 -24px 50px rgba(11,22,68,.18); }
+        .sitio-wrap .sw-hero .sw-shell { grid-template-columns: 1fr; padding: 64px 0 96px; }
+        .scrolldown { left: calc(30 * var(--n)); bottom: calc(26 * var(--n)); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: 1px solid #dfe5f5; background: #fff; color: #0b1644;
+            padding: calc(11 * var(--n)) calc(20 * var(--n)); border-radius: 999px; font: 700 calc(14 * var(--n)) 'Inter Tight', sans-serif; box-shadow: 0 calc(4 * var(--n)) 0 rgba(11,22,68,.12), 0 calc(10 * var(--n)) calc(22 * var(--n)) rgba(11,22,68,.14); z-index: 6; }
+        .scrolldown svg { width: calc(18 * var(--n)); height: calc(18 * var(--n)); animation: bob 1.4s ease-in-out infinite; }
+        @keyframes bob { 50% { transform: translateY(4px); } }
+        body.is-case .scrolldown, body.busy .scrolldown { visibility: hidden; }
         /* ===== Tema claro: blanco, azul y rojo del escudo ===== */
         body { background: #fff; color: var(--navy-900); }
         .stage { background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 62%, #e6ecfb 100%); }
@@ -423,6 +436,8 @@
 
     <button type="button" class="enter pre" id="heroEnter">Entrar a la intranet <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
+    <button type="button" class="scrolldown pre" id="scrollDown">Conoce el colegio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+
     <div class="ticket" id="ticket" aria-hidden="true">
         <span class="hole" style="left:calc(12*var(--n));top:calc(12*var(--n))"></span><span class="hole" style="right:calc(12*var(--n));top:calc(12*var(--n))"></span>
         <span class="hole" style="left:calc(12*var(--n));bottom:calc(12*var(--n))"></span><span class="hole" style="right:calc(12*var(--n));bottom:calc(12*var(--n))"></span>
@@ -436,12 +451,18 @@
     </div>
 </div>
 
+<div class="hero-space" aria-hidden="true"></div>
+<div class="sw sitio-wrap" id="colegio">
+    @include('sitio._colegio', ['enPortada' => true])
+</div>
+
+<script>window.RAS_PORTADA = true;</script>
 <script>
 (function () {
     var $ = function (s) { return document.querySelector(s); };
     var TABS = @json($tabs);
     var ORDER = ['inicio', 'colegio', 'admision', 'intranet'];
-    var PAGINAS = { colegio: {!! json_encode(route('sitio.inicio')) !!}, admision: {!! json_encode(route('preinscripcion.formulario')) !!} };
+    var PAGINAS = { admision: {!! json_encode(route('preinscripcion.formulario')) !!} };
     var LABELS = { inicio: 'Inicio', colegio: 'El colegio', admision: 'Admisión', intranet: 'Intranet' };
     var frame = $('#frame'), stage = $('#stage'), root = document.documentElement, body = document.body;
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -591,6 +612,7 @@
     }
     function go(key) {
         /* "El colegio" y "Admision" son paginas normales; la laptop solo muestra el acceso a la intranet */
+        if (key === 'colegio') { var c = document.getElementById('colegio'); if (c) c.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
         if (PAGINAS[key]) { location.href = PAGINAS[key]; return; }
         if (key === 'inicio') { mode === 'case' ? toHero() : setJelly('inicio'); return; }
         if (mode === 'hero') toCase(key); else switchTab(key);
@@ -623,10 +645,21 @@
     /* ---------- controles ---------- */
     $('#hitHero').addEventListener('click', function () { go('intranet'); });
     $('#heroEnter').addEventListener('click', function () { go('intranet'); });
+    $('#scrollDown').addEventListener('click', function () { go('colegio'); });
+    /* en el sitio: la marca vuelve arriba y "Intranet" abre la laptop */
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('#colegio a');
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        var intra = a.classList.contains('sw-solo-web') || (a.parentNode && a.parentNode.classList && a.parentNode.classList.contains('sw-solo-web'));
+        if (intra || h === '#inicio' || h === '{{ route('sitio.portada') }}') {
+            e.preventDefault(); scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+            if (intra) setTimeout(function () { go('intranet'); }, RM ? 0 : 450); else if (mode === 'case') go('inicio');
+        }
+    });
     function inForm(t) { return t && t.closest && (t.closest('.m-screen') || t.closest('input, textarea, iframe')); }
     /* La portada ya no cambia de pantalla con la rueda, el deslizado ni las flechas:
        solo con la laptop, el boton "Entrar a la intranet" y los botones de arriba. */
-    addEventListener('wheel', function (e) { if (!inForm(e.target)) e.preventDefault(); }, { passive: false });
     addEventListener('keydown', function (e) {
         var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'BUTTON' || t === 'A' || t === 'IFRAME') { if (e.key !== 'Escape') return; }
         if (e.key === 'Escape') { e.preventDefault(); go('inicio'); }
