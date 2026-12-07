@@ -1,7 +1,6 @@
 @php
     $nombre = $institucion->nombre ?: 'R.A.S';
     $sigla = $institucion->sigla ?: 'R.A.S';
-    $codigos = $institucion->codigos_modulares ?? [];
 
     $telefonos = array_values(array_filter([
         $institucion->telefono_central,
@@ -56,6 +55,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap">
     <link rel="stylesheet" href="{{ url('css/sitio-v2.css') }}?v={{ filemtime(public_path('css/sitio-v2.css')) }}">
+    <link rel="stylesheet" href="{{ url('css/sitio-claro.css') }}?v={{ filemtime(public_path('css/sitio-claro.css')) }}">
 </head>
 
 <body class="sw">
@@ -338,7 +338,7 @@
 
             @php
                 $infoNivel = [
-                    'Inicial' => ['rango' => '3 a 5 años', 'color' => '#e83222', 'grados' => ['3 años', '4 años', '5 años'],
+                    'Inicial' => ['rango' => '3 a 5 años', 'color' => '#fc0000', 'grados' => ['3 años', '4 años', '5 años'],
                         'areas' => ['Personal social', 'Comunicación', 'Razonamiento', 'Inglés', 'Computación', 'Educación física', 'Grafomotricidad'],
                         'icono' => '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M9 3.5 12 1l3 2.5"/>'],
                     'Primaria' => ['rango' => '1.º a 6.º grado', 'color' => '#d99a1b', 'grados' => ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
@@ -353,7 +353,6 @@
                 @foreach ($ordenNiveles as $i => $nivel)
                     @php
                         $horario = $horariosNivel[$nivel] ?? null;
-                        $codigo = $codigos[$nivel] ?? null;
                         $info = $infoNivel[$nivel];
                         $consulta = $wa ? 'https://wa.me/51' . $wa . '?text=' . rawurlencode('Hola, quisiera información sobre ' . $nivel . ' 2027 en ' . $nombre) : null;
                     @endphp
@@ -386,9 +385,6 @@
                                 @endif
                                 @if ($horario?->hora_salida)
                                     <div><dt>Salida</dt><dd>{{ substr($horario->hora_salida, 0, 5) }}</dd></div>
-                                @endif
-                                @if ($codigo)
-                                    <div><dt>Cód. modular</dt><dd>{{ $codigo }}</dd></div>
                                 @endif
                             </dl>
                         </div>
@@ -471,7 +467,8 @@
             <div class="sw-tabpanel is-active" id="tab-fotos" role="tabpanel">
                 <div class="sw-gallery">
                     @forelse (($fotos ?? []) as $foto)
-                        <figure class="sw-gallery__item">
+                        @php $dim = @getimagesize(public_path($foto)); $alta = $dim && $dim[1] > $dim[0]; @endphp
+                        <figure class="sw-gallery__item {{ $alta ? 'sw-gallery__item--alta' : '' }}">
                             <img src="{{ asset($foto) }}" alt="Foto de {{ $nombre }}" loading="lazy">
                         </figure>
                     @empty
@@ -803,16 +800,6 @@
                     <p>{{ $nombre }}@if ($institucion->ciudad) - {{ $institucion->ciudad }}, Perú @endif</p>
                 </div>
 
-                <div>
-                    <h4>Códigos modulares</h4>
-                    <ul>
-                        @forelse ($codigos as $nivel => $codigo)
-                            <li>{{ $nivel }}: <strong>{{ $codigo }}</strong></li>
-                        @empty
-                            <li>Por publicar</li>
-                        @endforelse
-                    </ul>
-                </div>
 
                 <div>
                     <h4>Contacto</h4>

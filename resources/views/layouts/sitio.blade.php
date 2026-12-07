@@ -32,6 +32,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap">
     <link rel="stylesheet" href="{{ url('css/sitio-v2.css') }}?v={{ filemtime(public_path('css/sitio-v2.css')) }}">
+    <link rel="stylesheet" href="{{ url('css/sitio-claro.css') }}?v={{ filemtime(public_path('css/sitio-claro.css')) }}">
 </head>
 
 <body class="sw">

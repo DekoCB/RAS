@@ -1,0 +1,142 @@
+/* ============================================================
+   Sitio publico R.A.S - tema claro: blanco, azul y el rojo del escudo.
+   Se carga DESPUES de sitio-v2.css y solo sobrescribe.
+   Azul del escudo #0b1644, rojo del escudo #fc0000.
+   ============================================================ */
+
+:root {
+  --sw-blue: #0b1644;
+  --sw-blue-2: #1d2a7a;
+  --sw-red: #fc0000;
+  --sw-red-d: #d40000;
+  --sw-cream: #ffffff;
+  --sw-paper: #ffffff;
+  --sw-ink: #0b1644;
+  --sw-ink-soft: #3d4a85;
+  --sw-line: #dfe5f5;
+  --sw-gold-100: #ffe3e3;
+  --sw-gold-300: #ff8a8a;
+  --sw-gold-400: #ff3b3b;
+  --sw-gold-500: #fc0000;
+  --sw-gold-600: #d40000;
+  --sw-hero-bg: #ffffff;
+  --sw-shadow: 0 4px 0 rgba(11, 22, 68, .05), 0 22px 48px rgba(11, 22, 68, .10);
+}
+
+body.sw { background: #fff; color: var(--sw-blue); }
+.sw h1, .sw h2, .sw h3, .sw h4 { color: var(--sw-blue); }
+
+/* ---------- Barra superior y cabecera ---------- */
+.sw-topbar { background: #f3f6ff; color: var(--sw-blue); border-bottom: 1px solid var(--sw-line); }
+.sw-topbar a { color: var(--sw-blue); }
+.sw-topbar a:hover { color: var(--sw-red); }
+.sw-topbar__item svg { stroke: var(--sw-red); }
+.sw-topbar__lema { color: var(--sw-red); }
+.sw-header { background: rgba(255, 255, 255, .94); border-bottom: 1px solid var(--sw-line); }
+.sw-header.is-stuck { box-shadow: 0 14px 34px rgba(11, 22, 68, .12); }
+.sw-brand img.sw-brand__full { box-shadow: none; background: transparent; padding: 0; }
+.sw .sw-nav__link { color: var(--sw-blue); }
+.sw .sw-nav__link:hover { background: #eef2ff; color: var(--sw-red); }
+.sw .sw-nav__link.is-active, .sw .sw-nav__link[aria-current] { background: var(--sw-blue); color: #fff; }
+.sw-burger { color: var(--sw-blue); border-color: var(--sw-line); background: #fff; }
+.sw-burger span, .sw-burger::before, .sw-burger::after { background: var(--sw-blue); }
+@media (max-width: 900px) {
+  .sw-nav { background: #fff; border: 1px solid var(--sw-line); box-shadow: 0 30px 60px rgba(11, 22, 68, .2); }
+}
+
+/* ---------- Botones ---------- */
+.sw-btn { background: #fff; color: var(--sw-blue); box-shadow: 0 4px 0 rgba(11, 22, 68, .15), 0 10px 22px rgba(11, 22, 68, .10); }
+.sw .sw-btn--gold, .sw-btn--gold { background: linear-gradient(135deg, #ff2b2b, #d40000); color: #fff; box-shadow: 0 4px 0 #8f0000, 0 12px 26px rgba(252, 0, 0, .28); }
+.sw .sw-btn--gold:hover { box-shadow: 0 7px 0 #8f0000, 0 18px 32px rgba(252, 0, 0, .35); }
+.sw .sw-btn--ghost { background: #fff; color: var(--sw-blue); border: 2px solid var(--sw-blue); box-shadow: none; }
+.sw .sw-btn--ghost:hover { background: var(--sw-blue); color: #fff; }
+.sw .sw-btn--navy, .sw .sw-btn--dark, .sw a.sw-btn--dark { background: var(--sw-blue); color: #fff; box-shadow: 0 4px 0 #050a22, 0 12px 24px rgba(11, 22, 68, .25); }
+.sw .sw-btn--dark:hover { background: var(--sw-blue-2); }
+
+/* ---------- Portada /colegio ---------- */
+.sw-hero { color: var(--sw-blue); background:
+  radial-gradient(ellipse at 88% 10%, rgba(11, 22, 68, .08) 0%, transparent 52%),
+  radial-gradient(ellipse at 6% 96%, rgba(252, 0, 0, .07) 0%, transparent 46%),
+  #fff; }
+.sw-hero::before { opacity: 1; background-image: linear-gradient(rgba(11, 22, 68, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 22, 68, .05) 1px, transparent 1px); }
+.sw-hero__title { color: var(--sw-blue); }
+.sw-hero__title span { color: var(--sw-red); }
+.sw-hero__lema { color: var(--sw-ink-soft); border-left-color: var(--sw-red); }
+.sw-eyebrow { color: var(--sw-red); }
+.sw-tag { background: #f3f6ff; border: 1px solid var(--sw-line); color: var(--sw-blue); }
+.sw-hero__foto .sw-wm { background: linear-gradient(180deg, rgba(11, 22, 68, .16) 0%, rgba(11, 22, 68, .07) 60%, rgba(11, 22, 68, .02) 100%); -webkit-background-clip: text; background-clip: text; }
+.sw-hero__foto img { filter: drop-shadow(0 22px 30px rgba(11, 22, 68, .28)); }
+.sw-hero__foto .sw-script { color: var(--sw-blue); text-shadow: none; }
+.sw-hero__foto .sw-script em { color: var(--sw-red); }
+.sw-stats__grid { border: 1px solid var(--sw-line); }
+.sw-stat__num { color: var(--sw-blue); }
+
+/* ---------- Secciones ---------- */
+.sw-section__head h2 { color: var(--sw-blue); }
+.sw-mv__card h3, .sw-nivel h3 { color: var(--sw-blue); }
+#conocenos { background: #f6f8ff !important; }
+
+/* valores: tarjetas blancas sobre fondo claro */
+.sw-valores-wrap { background: #f6f8ff; }
+.sw-valores-wrap .sw-section__head h2 { color: var(--sw-blue); }
+.sw-valores-wrap .sw-section__head p { color: var(--sw-ink-soft); }
+.sw-valor { background: #fff; border: 1px solid var(--sw-line); box-shadow: 0 16px 38px rgba(11, 22, 68, .10); backdrop-filter: none; }
+.sw-valor::before { color: rgba(11, 22, 68, .06); }
+.sw-valor h3 { color: var(--sw-blue); }
+.sw-valor p { color: var(--sw-ink-soft); }
+.sw-valor:hover { background: #fff; border-color: var(--sw-red); }
+.sw-valor__icon { background: linear-gradient(135deg, #ff2b2b, #d40000); box-shadow: 0 10px 22px rgba(252, 0, 0, .28); }
+
+/* franja de frases: rojo del escudo */
+.sw-frases { background: linear-gradient(90deg, #d40000, #fc0000, #d40000); }
+
+/* llamada a la accion: azul del escudo */
+.sw-cta { background: linear-gradient(160deg, #0b1644 0%, #1d2a7a 100%); }
+.sw-cta h2, .sw-cta h3 { color: #fff; }
+.sw-cta p { color: rgba(255, 255, 255, .82); }
+
+/* ---------- Pie ---------- */
+.sw-footer { background: #fff; color: var(--sw-ink-soft); border-top: 4px solid var(--sw-red); }
+.sw-footer h4 { color: var(--sw-red); }
+.sw-footer a { color: var(--sw-blue); }
+.sw-footer a:hover { color: var(--sw-red); }
+.sw-footer p, .sw-footer li { color: var(--sw-ink-soft); }
+.sw-footer .sw-brand__full, .sw-footer .sw-brand img.sw-brand__full { background: transparent; padding: 0; }
+.sw-footer__bottom { border-top: 1px solid var(--sw-line); color: var(--sw-ink-soft); }
+
+/* ---------- Barra de desplazamiento ---------- */
+html { scrollbar-color: #fc0000 #eef2ff; }
+::-webkit-scrollbar-track { background: #eef2ff; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff2b2b 0%, #fc0000 55%, #1d2a7a 100%); border: 3px solid #eef2ff; }
+::-webkit-scrollbar-corner { background: #eef2ff; }
+
+/* ---------- Pre-inscripcion: fondo blanco, tarjetas con borde azul ---------- */
+body.sw:has(.sw-wizard), body.sw:has(.sw-page) { background: #fff; }
+body.sw:has(.sw-wizard)::before, body.sw:has(.sw-page)::before { opacity: 1; background-image: linear-gradient(rgba(11, 22, 68, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 22, 68, .045) 1px, transparent 1px); }
+body.sw:has(.sw-wizard) main, body.sw:has(.sw-page) main { color: var(--sw-blue); }
+.sw .sw-wizard__title, .sw-page__head h1 { color: var(--sw-blue); }
+.sw-wizard__kicker, .sw-page__head .sw-eyebrow { color: var(--sw-red); }
+.sw-page__head p { color: var(--sw-ink-soft); }
+.sw-progress__track { background: #e3e8f7; }
+.sw-progress__fill { background: linear-gradient(90deg, #d40000, #fc0000); }
+.sw-progress__meta { color: var(--sw-ink-soft); }
+.sw-wizard__card, .sw-card { border: 1px solid var(--sw-line); box-shadow: 0 4px 0 rgba(11, 22, 68, .06), 0 28px 60px rgba(11, 22, 68, .14); }
+.sw-wizard__banner, .sw-modal__banner { background: linear-gradient(160deg, #0b1644 0%, #1d2a7a 100%); }
+.sw .sw-wizard__banner-text strong { color: #ff6b6b; }
+.sw-wizard__pie, .sw-actions__note { color: var(--sw-ink-soft); }
+.sw-wizard__card + .sw-wizard__pie a, .sw-wizard__pie a { color: var(--sw-red); }
+.sw-field input:focus, .sw-field select:focus, .sw-field textarea:focus { border-color: var(--sw-red); box-shadow: 0 0 0 4px rgba(252, 0, 0, .12); }
+.sw-fieldset__num { box-shadow: 0 3px 0 var(--sw-red); }
+
+/* ---------- Bloques que conservan fondo azul: su texto va en blanco ---------- */
+.sw-panel__head, .sw-panel__head h3, .sw-panel__head h4, .sw-panel__head span,
+.sw-state, .sw-state h3, .sw-state h4, .sw-state p,
+.sw-niv__head h3, .sw-niv__head span,
+.sw-mv__icon, .sw-cta h2, .sw-cta h3,
+.sw-wizard__banner, .sw-wizard__banner h2, .sw-wizard__banner h3, .sw-wizard__banner p,
+.sw-modal__banner, .sw-modal__banner h2, .sw-modal__banner h3, .sw-modal__banner p { color: #fff; }
+.sw-panel__head svg { stroke: #ff6b6b; }
+.sw-cta .sw-eyebrow, .sw-wizard__banner .sw-eyebrow, .sw-modal__banner .sw-eyebrow { color: #ff8a8a; }
+.sw-hero__foto .sw-script { left: -6%; top: 58%; }
+.sw-gallery__item--alta { background: #fff; } .sw-gallery__item--alta img { object-fit: contain; }
+.sw-footer__grid { grid-template-columns: 1.5fr 1fr; } .sw-sede2__mapa { background: #eef2ff; }

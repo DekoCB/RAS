@@ -5,14 +5,6 @@
     $usuario = auth()->user();
     $anio = now()->year;
     $tabs = [
-        'colegio' => [
-            'title' => 'EL COLEGIO', 'rows' => [$nombre, 'INICIAL / PRIMARIA / SECUNDARIA', strtoupper($institucion->ciudad ?: 'Juliaca')],
-            'key' => '// el colegio', 'text' => '— conoce nuestros niveles, valores, sedes y horarios.',
-        ],
-        'admision' => [
-            'title' => 'ADMISIÓN ' . $anio, 'rows' => ['PRE-INSCRIPCIÓN EN LÍNEA', 'DESDE TU CASA', 'SIN PAPELES'],
-            'key' => '// admisión', 'text' => '— deja los datos de tu familia y sigue el proceso paso a paso.',
-        ],
         'intranet' => [
             'title' => 'INTRANET R.A.S', 'rows' => [$nombre, 'ESTUDIANTES / DOCENTES / FAMILIAS', (string) $anio],
             'key' => '// intranet r.a.s', 'text' => '— un solo acceso para consultar notas, asistencias, pagos y comunicados.',
@@ -30,12 +22,12 @@
     <link rel="apple-touch-icon" href="{{ url('images/logo-ras.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" href="{{ url('images/estudiante.webp') }}" type="image/webp">
+    <link rel="preload" as="image" href="{{ url('images/estudiante.webp') }}?v={{ filemtime(public_path('images/estudiante.webp')) }}" type="image/webp">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap">
     <style>
         :root {
             --navy-950: #070b24; --navy-900: #0b1236; --navy-800: #111a52; --navy-700: #1d2a7a;
-            --red: #e83222; --red-d: #b5271a; --maroon: #60282b; --ink: #0d0f1a;
+            --red: #fc0000; --red-d: #d40000; --maroon: #60282b; --ink: #0d0f1a;
             --glide: 1.6s;
         }
         * { box-sizing: border-box; }
@@ -146,7 +138,7 @@
         .lg-list li { display: flex; align-items: center; gap: 12px; font: 650 15px 'Inter Tight'; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 11px 14px; }
         .lg-list svg { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: #ff9a8d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .lg-form { position: relative; flex: 1; padding: 44px 54px 34px; display: flex; flex-direction: column; justify-content: center; background: rgba(8,13,43,.34); }
-        .lg-kick { align-self: flex-start; font: 800 11px 'Inter Tight'; letter-spacing: .22em; text-transform: uppercase; color: #ff9a8d; background: rgba(232,50,34,.16); border: 1px solid rgba(255,123,107,.4); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+        .lg-kick { align-self: flex-start; font: 800 11px 'Inter Tight'; letter-spacing: .22em; text-transform: uppercase; color: #ff9a8d; background: rgba(252,0,0,.16); border: 1px solid rgba(255,123,107,.4); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
         .lg-form h3 { margin: 0; font: 400 46px/1 'Anton', sans-serif; letter-spacing: 0; text-transform: uppercase; }
         .lg-form h3 em { font: 400 54px/1 'Caveat Brush', cursive; text-transform: none; color: #ff7b6b; font-style: normal; display: block; margin-top: 2px; }
         .lg-form .sub { margin: 10px 0 20px; color: #aab3e6; font-size: 16px; }
@@ -155,17 +147,17 @@
         .lg-in > svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: none; stroke: #8e98d6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
         .lg-in input { width: 100%; height: 54px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.18); background: rgba(8,13,43,.55); color: #fff; font: 500 17px 'Inter Tight', sans-serif; padding: 0 48px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
         .lg-in input::placeholder { color: rgba(255,255,255,.38); }
-        .lg-in input:focus { border-color: #ff7b6b; background: rgba(8,13,43,.8); box-shadow: 0 0 0 4px rgba(232,50,34,.2); }
+        .lg-in input:focus { border-color: #ff7b6b; background: rgba(8,13,43,.8); box-shadow: 0 0 0 4px rgba(252,0,0,.2); }
         .lg-in:focus-within > svg { stroke: #ff9a8d; }
         .lg-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; display: grid; place-items: center; }
         .lg-eye:hover { background: rgba(255,255,255,.1); }
         .lg-eye svg { width: 20px; height: 20px; fill: none; stroke: #aab3e6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .lg-btn { height: 56px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #ff5a46, #c42415); color: #fff; font: 800 18px 'Inter Tight'; cursor: pointer; gap: 10px;
-            box-shadow: 0 5px 0 #8f1a0f, 0 16px 30px rgba(232,50,34,.4); text-decoration: none; display: flex; align-items: center; justify-content: center; margin-top: 8px; width: 100%; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+        .lg-btn { height: 56px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #ff2b2b, #d40000); color: #fff; font: 800 18px 'Inter Tight'; cursor: pointer; gap: 10px;
+            box-shadow: 0 5px 0 #9a0000, 0 16px 30px rgba(252,0,0,.4); text-decoration: none; display: flex; align-items: center; justify-content: center; margin-top: 8px; width: 100%; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
         .lg-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-        .lg-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #8f1a0f, 0 20px 34px rgba(232,50,34,.45); }
-        .lg-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #8f1a0f; }
-        .lg-err { background: rgba(232,50,34,.2); border: 1px solid rgba(255,123,107,.6); color: #ffd1cb; border-radius: 14px; padding: 11px 15px; font: 600 15px 'Inter Tight'; margin-bottom: 16px; }
+        .lg-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #9a0000, 0 20px 34px rgba(252,0,0,.45); }
+        .lg-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a0000; }
+        .lg-err { background: rgba(252,0,0,.2); border: 1px solid rgba(255,123,107,.6); color: #ffd1cb; border-radius: 14px; padding: 11px 15px; font: 600 15px 'Inter Tight'; margin-bottom: 16px; }
         .lg-foot { margin-top: 18px; font-size: 14px; color: #8e98d6; display: grid; gap: 4px; }
         .lg-foot a { color: #ff9a8d; font-weight: 750; text-decoration: none; } .lg-foot a:hover { text-decoration: underline; }
 
@@ -181,7 +173,7 @@
         .card .top .blogo { width: 50px; height: auto; }
         .card .top .ph { width: 74px; height: 86px; object-fit: cover; object-position: 50% 12%; border-radius: 8px; background: #dfe4e1; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
         .card h4 { margin: 0; text-align: center; font: 800 14px/1 'Inter Tight'; letter-spacing: .04em; color: #0f1742; }
-        .card .band { height: 3px; margin: 7px 0; background: linear-gradient(90deg, #0f1742, #e83222); border-radius: 2px; }
+        .card .band { height: 3px; margin: 7px 0; background: linear-gradient(90deg, #0f1742, #fc0000); border-radius: 2px; }
         .card .row { display: flex; justify-content: space-between; align-items: flex-end; font: 700 9px 'Inter Tight'; padding: 5px 0 2px; border-bottom: 1.5px dotted #333; }
         .card .row b { font-weight: 600; }
 
@@ -216,9 +208,9 @@
         body.is-case .hint, body.busy .hint { visibility: hidden; }
         .enter { left: 50%; bottom: calc(26 * var(--n)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: 0;
             padding: calc(13 * var(--n)) calc(26 * var(--n)); border-radius: 999px; font: 800 calc(14 * var(--n)) 'Inter Tight', sans-serif; color: #fff; letter-spacing: .02em;
-            background: linear-gradient(135deg, #ff5a46, #c42415); box-shadow: 0 calc(5 * var(--n)) 0 #8f1a0f, 0 calc(14 * var(--n)) calc(28 * var(--n)) rgba(232, 50, 34, .45); transition: transform .25s, box-shadow .25s; z-index: 6; }
+            background: linear-gradient(135deg, #ff2b2b, #d40000); box-shadow: 0 calc(5 * var(--n)) 0 #9a0000, 0 calc(14 * var(--n)) calc(28 * var(--n)) rgba(252, 0, 0, .45); transition: transform .25s, box-shadow .25s; z-index: 6; }
         .enter:hover { transform: translateX(-50%) translateY(-2px); }
-        .enter:active { transform: translateX(-50%) translateY(3px); box-shadow: 0 2px 0 #8f1a0f; }
+        .enter:active { transform: translateX(-50%) translateY(3px); box-shadow: 0 2px 0 #9a0000; }
         body.is-case .enter, body.busy .enter { visibility: hidden; }
 
         .ticket { right: calc(22 * var(--n)); top: calc(86 * var(--n)); width: calc(262 * var(--n)); height: calc(172 * var(--n)); background: #fff; color: var(--ink); border-radius: calc(3 * var(--n));
@@ -288,6 +280,28 @@
             .m-screen .lg-form { padding: 14px 22px 22px; } .m-screen .lg-form h3 { font-size: 24px; } .m-screen .lg-form .sub { font-size: 14px; margin-bottom: 16px; }
             .m-screen .lg-form input[type=text], .m-screen .lg-form input[type=password] { height: 48px; font-size: 16px; }
         }
+
+        /* ===== Tema claro: blanco, azul y rojo del escudo ===== */
+        body { background: #fff; color: var(--navy-900); }
+        .stage { background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 62%, #e6ecfb 100%); }
+        .stage::before { opacity: 1; background-image: linear-gradient(rgba(11,22,68,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,68,.05) 1px, transparent 1px); }
+        .stage::after { background: radial-gradient(120% 90% at 50% 40%, #ffffff 0%, #e9eefc 75%); }
+        .script { color: var(--navy-900); text-shadow: none; }
+        .script em { color: #fc0000; }
+        .student img { filter: drop-shadow(0 24px 36px rgba(11,22,68,.30)); }
+        .brandpill { box-shadow: 0 calc(3 * var(--n)) 0 rgba(11,22,68,.12), 0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(11,22,68,.14); border: 1px solid #dfe5f5; }
+        .jelly-radio { --jr-chip: #ffffff; --jr-text: #0b1644; --jr-active: #0b1644; --jr-active-text: #ffffff; }
+        .jelly-radio__skin { box-shadow: 0 6px 14px rgba(11,22,68,.16); border: 1px solid #dfe5f5; }
+        .jelly-radio__chip:focus-visible .jelly-radio__skin { box-shadow: 0 0 0 3px #fc0000; }
+        .ticket { box-shadow: 0 calc(18 * var(--n)) calc(40 * var(--n)) rgba(11,22,68,.25); border: 1px solid #dfe5f5; }
+        .ticket .hole { background: #e9eefc; box-shadow: inset 0 calc(2 * var(--n)) calc(3 * var(--n)) rgba(11,22,68,.25); }
+        .desc .k { color: #fc0000; }
+        .desc p { color: #1d2a7a; }
+        .desc .num { color: #3d4a85; }
+        @media (max-width: 820px) {
+            .m-script { color: #0b1644; text-shadow: none; }
+            .m-screen { background: #fff; }
+        }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
 </head>
@@ -295,11 +309,11 @@
 <main class="stage {{ $abrir ? 'm-case' : '' }}" id="stage">
     <div class="frame {{ $abrir ? 'm-case' : '' }}" id="frame">
         <svg class="wm pre" viewBox="0 0 1440 330" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="wmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f1f5f3" stop-opacity=".92"/><stop offset="1" stop-color="#d7e0ff" stop-opacity=".22"/></linearGradient></defs>
+            <defs><linearGradient id="wmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a7a"/><stop offset=".55" stop-color="#4a5bb5" stop-opacity=".85"/><stop offset="1" stop-color="#c9d3f5" stop-opacity=".5"/></linearGradient></defs>
             <text x="14" y="285" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">R.A.S</text>
         </svg>
 
-        <div class="student pre"><img src="{{ url('images/estudiante.webp') }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async"></div>
+        <div class="student pre"><img src="{{ url('images/estudiante.webp') }}?v={{ filemtime(public_path('images/estudiante.webp')) }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async"></div>
         <div class="script pre">Real <em>American</em> School</div>
 
         <div class="badge pre" aria-hidden="true">
@@ -331,8 +345,6 @@
                             <span class="cam"></span>
                             <div class="screen" id="screen">
                                 <div class="panes" id="panes">
-                                    <section class="pane" data-tab="colegio"><iframe title="El colegio" data-src="{{ route('sitio.inicio') }}"></iframe></section>
-                                    <section class="pane" data-tab="admision"><iframe title="Admisión" data-src="{{ route('preinscripcion.formulario') }}"></iframe></section>
                                     <section class="pane" data-tab="intranet">
                                         <div class="lg" id="lgDesk">
                                             <aside class="lg-brand">
@@ -394,7 +406,7 @@
 </main>
 
 <svg class="m-only m-wm" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="wmg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f5f3" stop-opacity=".9"/><stop offset="1" stop-color="#d7e0ff" stop-opacity=".25"/></linearGradient></defs>
+    <defs><linearGradient id="wmg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a7a"/><stop offset=".55" stop-color="#4a5bb5" stop-opacity=".85"/><stop offset="1" stop-color="#c9d3f5" stop-opacity=".5"/></linearGradient></defs>
     <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#wmg2)" style="font:900 220px 'Inter Tight';letter-spacing:-4px">R.A.S</text>
 </svg>
 <div class="m-only m-script" aria-hidden="true">Real American School</div>
@@ -417,8 +429,6 @@
         <p id="dsText"></p>
         <div class="num" id="dsNum"></div>
     </div>
-    <button class="nav-case prev" id="bPrev" type="button"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>anterior</button>
-    <button class="nav-case next" id="bNext" type="button"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>siguiente</button>
 </div>
 
 <script>
@@ -426,6 +436,7 @@
     var $ = function (s) { return document.querySelector(s); };
     var TABS = @json($tabs);
     var ORDER = ['inicio', 'colegio', 'admision', 'intranet'];
+    var PAGINAS = { colegio: {!! json_encode(route('sitio.inicio')) !!}, admision: {!! json_encode(route('preinscripcion.formulario')) !!} };
     var LABELS = { inicio: 'Inicio', colegio: 'El colegio', admision: 'Admisión', intranet: 'Intranet' };
     var frame = $('#frame'), stage = $('#stage'), root = document.documentElement, body = document.body;
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -544,7 +555,7 @@
             $('#tkTitle').textContent = t.title;
             $('#tkRows').innerHTML = t.rows.map(function (r) { return '<div>' + r.replace(/</g, '&lt;') + '</div>'; }).join('');
             $('#dsKey').textContent = t.key; $('#dsText').textContent = t.text;
-            $('#dsNum').textContent = '0' + (ORDER.indexOf(key)) + ' / 03';
+            $('#dsNum').textContent = '';
         };
         if (!animate || RM) { run(); return; }
         var a = [$('#ticket'), $('#desc')]; a.forEach(function (e) { e.classList.add('swap'); });
@@ -560,7 +571,7 @@
             place('case'); mode = 'case'; return delay(RM ? 0 : 1700);
         }).then(function () {
             body.classList.add('is-case'); body.classList.remove('busy'); showPane(key); flash(.5); return delay(500);
-        }).then(function () { busy = false; frame.classList.remove('glide'); if (!mobile) setTimeout(function () { loadPane('colegio'); loadPane('admision'); }, 800); });
+        }).then(function () { busy = false; frame.classList.remove('glide'); });
     }
     function toHero() {
         if (busy) return; busy = true; tab = 'inicio'; setJelly('inicio'); setHash('inicio');
@@ -574,6 +585,8 @@
         flash(.4); fillInfo(key, true); showPane(key); setTimeout(function () { busy = false; }, 520);
     }
     function go(key) {
+        /* "El colegio" y "Admision" son paginas normales; la laptop solo muestra el acceso a la intranet */
+        if (PAGINAS[key]) { location.href = PAGINAS[key]; return; }
         if (key === 'inicio') { mode === 'case' ? toHero() : setJelly('inicio'); return; }
         if (mode === 'hero') toCase(key); else switchTab(key);
     }
@@ -585,7 +598,8 @@
     }
 
     /* ---------- inicio ---------- */
-    var hash = (location.hash || '').replace('#', ''), start = {!! $abrir ? "'intranet'" : "(['colegio','admision','intranet'].indexOf(location.hash.replace('#','')) >= 0 ? location.hash.replace('#','') : null)" !!};
+    var hash = (location.hash || '').replace('#', ''), start = {!! $abrir ? "'intranet'" : "(location.hash === '#intranet' ? 'intranet' : null)" !!};
+    if (PAGINAS[hash]) { location.replace(PAGINAS[hash]); }
     place('hero'); setJelly('inicio', true);
     function openNow(key) {
         body.classList.add('no-anim', 'is-case'); root.classList.add('in'); frame.classList.add('leaving');
@@ -604,8 +618,6 @@
     /* ---------- controles ---------- */
     $('#hitHero').addEventListener('click', function () { go('intranet'); });
     $('#heroEnter').addEventListener('click', function () { go('intranet'); });
-    $('#bPrev').addEventListener('click', function () { step(-1); });
-    $('#bNext').addEventListener('click', function () { step(1); });
     function inForm(t) { return t && t.closest && (t.closest('.m-screen') || t.closest('input, textarea, iframe')); }
     /* La portada ya no cambia de pantalla con la rueda, el deslizado ni las flechas:
        solo con la laptop, el boton "Entrar a la intranet" y los botones de arriba. */
