@@ -34,7 +34,8 @@
             --glide: 1.6s;
         }
         * { box-sizing: border-box; }
-        html, body { margin: 0; overflow-x: hidden; overscroll-behavior-y: none; }
+        html { margin: 0; overflow-x: hidden; overscroll-behavior-y: none; }
+        body { margin: 0; overflow-x: clip; }
         body { font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; background: var(--navy-900); color: #fff; }
         .stage { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: linear-gradient(180deg, #080d2b 0%, #101a55 45%, #3a2250 78%, #60282b 100%); }
         .stage::before { content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none; z-index: -1;
@@ -298,6 +299,27 @@
         .scrolldown svg { width: calc(18 * var(--n)); height: calc(18 * var(--n)); animation: bob 1.4s ease-in-out infinite; }
         @keyframes bob { 50% { transform: translateY(4px); } }
         body.is-case .scrolldown, body.busy .scrolldown { visibility: hidden; }
+
+        /* ===== Rotador de la portada: ella, el, y el celular de la app ===== */
+        .student .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s, transform 1s cubic-bezier(.2,.8,.2,1); transform: translateY(26px); }
+        .student .slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+        .phone3d { position: absolute; left: 720px; top: 110px; width: 0; height: 0; perspective: 2600px; perspective-origin: 0 290px; }
+        .phone { position: absolute; left: -135px; top: 0; width: 270px; height: 580px; transform-style: preserve-3d; animation: phoneSpin 9s linear infinite; filter: drop-shadow(0 30px 34px rgba(11,22,68,.32)); }
+        @keyframes phoneSpin { from { transform: rotateY(-22deg) rotateZ(-3deg); } 50% { transform: rotateY(158deg) rotateZ(-3deg); } to { transform: rotateY(338deg) rotateZ(-3deg); } }
+        .ph-face { position: absolute; inset: 0; border-radius: 46px; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: linear-gradient(145deg, #1d2a7a, #0b1644); box-shadow: inset 0 0 0 3px #2c3b8f, inset 0 0 0 7px #0b1644; }
+        .ph-front { transform: translateZ(9px); padding: 14px; }
+        .ph-screen { position: absolute; inset: 14px; border-radius: 34px; background: linear-gradient(180deg, #ffffff, #eef2ff); }
+        .ph-notch { position: absolute; left: 50%; top: 22px; width: 92px; height: 26px; margin-left: -46px; border-radius: 99px; background: #0b1644; z-index: 2; }
+        .ph-back { transform: rotateY(180deg) translateZ(9px); background: linear-gradient(145deg, #e8ecfb, #c3cdf0); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px #d3dbf5; display: grid; place-items: center; }
+        .ph-back img { width: 96px; opacity: .9; }
+        .ph-cam { position: absolute; left: 22px; top: 22px; width: 62px; height: 62px; border-radius: 18px; background: #0b1644; box-shadow: inset 0 0 0 6px #1d2a7a; }
+        .ph-edge { position: absolute; inset: 0; border-radius: 46px; background: #0b1644; box-shadow: inset 0 0 0 3px #2c3b8f; }
+        .ph-edge.e1 { transform: translateZ(-8px); } .ph-edge.e2 { transform: translateZ(-5px); } .ph-edge.e3 { transform: translateZ(-2px); } .ph-edge.e4 { transform: translateZ(1px); } .ph-edge.e5 { transform: translateZ(4px); } .ph-edge.e6 { transform: translateZ(7px); }
+        .rot-dots { left: 50%; bottom: calc(86 * var(--n)); transform: translateX(-50%); display: flex; gap: 10px; z-index: 6; }
+        .rot-dots button { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 0; background: #b9c4ea; cursor: pointer; transition: width .3s, background .3s; }
+        .rot-dots button.on { width: 28px; background: #fc0000; }
+        body.is-case .rot-dots, body.busy .rot-dots { visibility: hidden; }
+        @media (max-width: 820px) { .phone3d { left: 50%; top: 14vh; transform: scale(.55); transform-origin: 0 0; } }
         /* ===== Tema claro: blanco, azul y rojo del escudo ===== */
         body { background: #fff; color: var(--navy-900); }
         .stage { background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 62%, #e6ecfb 100%); }
@@ -330,7 +352,17 @@
             <text x="14" y="285" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">R.A.S</text>
         </svg>
 
-        <div class="student pre"><img src="{{ url('images/estudiante.webp') }}?v={{ filemtime(public_path('images/estudiante.webp')) }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async"></div>
+        <div class="student pre" id="rotator">
+            <div class="slide on" data-i="0"><img src="{{ url('images/estudiante.webp') }}?v={{ filemtime(public_path('images/estudiante.webp')) }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async"></div>
+            <div class="slide" data-i="1"><img src="{{ url('images/estudiante-2.webp') }}?v={{ filemtime(public_path('images/estudiante-2.webp')) }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async" loading="lazy"></div>
+            <div class="slide slide-app" data-i="2" aria-label="Aplicación móvil R.A.S (próximamente)">
+                <div class="phone3d"><div class="phone">
+                    <i class="ph-edge e1"></i><i class="ph-edge e2"></i><i class="ph-edge e3"></i><i class="ph-edge e4"></i><i class="ph-edge e5"></i><i class="ph-edge e6"></i>
+                    <div class="ph-face ph-front"><span class="ph-notch"></span><div class="ph-screen"></div></div>
+                    <div class="ph-face ph-back"><span class="ph-cam"></span><img src="{{ url('images/logo-ras.png') }}" alt=""></div>
+                </div></div>
+            </div>
+        </div>
         <div class="script pre">Real <em>American</em> School</div>
 
         <div class="badge pre" aria-hidden="true">
@@ -436,6 +468,7 @@
 
     <button type="button" class="enter pre" id="heroEnter">Entrar a la intranet <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
+    <div class="rot-dots pre" id="rotDots" role="tablist" aria-label="Cambiar imagen"><button type="button" data-i="0" class="on" aria-label="Estudiante"></button><button type="button" data-i="1" aria-label="Estudiante"></button><button type="button" data-i="2" aria-label="Aplicación móvil"></button></div>
     <button type="button" class="scrolldown pre" id="scrollDown">Conoce el colegio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 
     <div class="ticket" id="ticket" aria-hidden="true">
@@ -641,6 +674,20 @@
         setTimeout(go1, 4000);
     }
     addEventListener('resize', function () { var g = frame.classList.contains('glide'); frame.classList.remove('glide'); place(mode); if (g) frame.classList.add('glide'); });
+
+
+    /* ---------- rotador de la portada ---------- */
+    (function () {
+        var slides = document.querySelectorAll('#rotator .slide'), dots = document.querySelectorAll('#rotDots button'), cur = 0, timer = null;
+        function show(i) {
+            cur = i;
+            slides.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+            dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+        }
+        function play() { clearInterval(timer); if (RM) return; timer = setInterval(function () { if (mode === 'hero' && !document.hidden) show((cur + 1) % slides.length); }, 6500); }
+        dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.i); play(); }); });
+        play();
+    })();
 
     /* ---------- controles ---------- */
     $('#hitHero').addEventListener('click', function () { go('intranet'); });
