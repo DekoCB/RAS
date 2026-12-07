@@ -6,7 +6,7 @@
     $anio = now()->year;
     $tabs = [
         'colegio' => [
-            'title' => 'EL COLEGIO', 'rows' => [$nombre, 'INICIAL / PRIMARIA / SECUNDARIA', 'AREQUIPA'],
+            'title' => 'EL COLEGIO', 'rows' => [$nombre, 'INICIAL / PRIMARIA / SECUNDARIA', strtoupper($institucion->ciudad ?: 'Juliaca')],
             'key' => '// el colegio', 'text' => '— conoce nuestros niveles, valores, sedes y horarios.',
         ],
         'admision' => [

@@ -39,6 +39,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { if (window.top !== window.self) document.documentElement.classList.add('sw-embebido'); } catch (e) { document.documentElement.classList.add('sw-embebido'); }</script>
 
     <title>{{ $nombre }}{{ $institucion->ciudad ? ' | ' . $institucion->ciudad : '' }}</title>
     <meta name="description"
@@ -114,7 +115,7 @@
                 <a class="sw-nav__link" href="#horarios">Horarios</a>
                 <a class="sw-nav__link" href="#admision">Admisión</a>
                 <a class="sw-nav__link" href="#contacto">Contacto</a>
-                <a class="sw-btn sw-btn--navy" href="{{ route('login') }}">Intranet</a>
+                <a class="sw-btn sw-btn--navy sw-solo-web" href="{{ route('login') }}">Intranet</a>
             </nav>
 
             <button class="sw-burger" id="swBurger" type="button" aria-label="Abrir menú" aria-expanded="false"
@@ -825,7 +826,7 @@
                         @if ($institucion->direccion)
                             <li>{{ $institucion->direccion }}</li>
                         @endif
-                        <li><a href="{{ route('login') }}">Intranet</a></li>
+                        <li class="sw-solo-web"><a href="{{ route('login') }}">Intranet</a></li>
                     </ul>
                     @if ($redes)
                         <div class="sw-footer__redes">

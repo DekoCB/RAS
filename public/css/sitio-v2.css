@@ -259,3 +259,9 @@ html { scrollbar-width: thin; scrollbar-color: #e83222 #0b1236; }
 .sw-sede2__mapa:hover img { transform: scale(1.05); }
 .sw-sede2__mapa span { position: absolute; left: 16px; bottom: 16px; padding: 9px 16px; border-radius: 999px; background: rgba(15, 23, 66, .92); color: #fff; font-weight: 700; font-size: .85rem; }
 @media (max-width: 860px) { .sw-sede2 { grid-template-columns: 1fr; } .sw-sede2__mapa { min-height: 240px; } .sw-sede2__info { padding: 28px 22px; } .sw-sede2 h3 { font-size: 1.6rem; } }
+
+/* Dentro de la laptop de la portada el acceso a la intranet es la propia laptop: se oculta el boton para que el menu no desborde ni pida desplazamiento */
+.sw-embebido .sw-solo-web { display: none !important; }
+.sw-embebido .sw-nav { flex-wrap: wrap; row-gap: 6px; }
+.sw-embebido body, .sw-embebido { overflow-x: hidden; }
+.sw-embebido .sw-nav__link { padding-inline: 8px; font-size: .88rem; }
