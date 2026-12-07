@@ -303,18 +303,35 @@
         /* ===== Rotador de la portada: ella, el, y el celular de la app ===== */
         .student .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s, transform 1s cubic-bezier(.2,.8,.2,1); transform: translateY(26px); }
         .student .slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
-        .phone3d { position: absolute; left: 720px; top: 110px; width: 0; height: 0; perspective: 2600px; perspective-origin: 0 290px; }
-        .phone { position: absolute; left: -135px; top: 0; width: 270px; height: 580px; transform-style: preserve-3d; animation: phoneSpin 9s linear infinite; filter: drop-shadow(0 30px 34px rgba(11,22,68,.32)); }
-        @keyframes phoneSpin { from { transform: rotateY(-22deg) rotateZ(-3deg); } 50% { transform: rotateY(158deg) rotateZ(-3deg); } to { transform: rotateY(338deg) rotateZ(-3deg); } }
+        .appstage { left: 0; top: 0; width: 1440px; height: 810px; z-index: 5; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+        .phone3d { position: absolute; left: 720px; top: 120px; width: 0; height: 0; perspective: 2600px; perspective-origin: 0 290px; }
+        .phone { position: absolute; left: -135px; top: 0; width: 270px; height: 580px; transform-style: preserve-3d; transform: rotateY(-340deg) scale(.35) translateY(260px); filter: drop-shadow(0 30px 34px rgba(11,22,68,.32)); }
+        body.is-app .appstage { opacity: 1; visibility: visible; transition: opacity .4s .25s; }
+        body.is-app .phone { animation: phoneIn 2s cubic-bezier(.25,1,.35,1) .25s forwards; }
+        @keyframes phoneIn { 0% { transform: rotateY(-340deg) scale(.35) translateY(260px); } 70% { transform: rotateY(8deg) scale(1.04) translateY(0); } 100% { transform: rotateY(0deg) scale(1) translateY(0); } }
         .ph-face { position: absolute; inset: 0; border-radius: 46px; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: linear-gradient(145deg, #1d2a7a, #0b1644); box-shadow: inset 0 0 0 3px #2c3b8f, inset 0 0 0 7px #0b1644; }
         .ph-front { transform: translateZ(9px); padding: 14px; }
-        .ph-screen { position: absolute; inset: 14px; border-radius: 34px; background: linear-gradient(180deg, #ffffff, #eef2ff); }
+        .ph-screen { position: absolute; inset: 14px; border-radius: 34px; background: #fff; }
         .ph-notch { position: absolute; left: 50%; top: 22px; width: 92px; height: 26px; margin-left: -46px; border-radius: 99px; background: #0b1644; z-index: 2; }
         .ph-back { transform: rotateY(180deg) translateZ(9px); background: linear-gradient(145deg, #e8ecfb, #c3cdf0); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px #d3dbf5; display: grid; place-items: center; }
         .ph-back img { width: 96px; opacity: .9; }
         .ph-cam { position: absolute; left: 22px; top: 22px; width: 62px; height: 62px; border-radius: 18px; background: #0b1644; box-shadow: inset 0 0 0 6px #1d2a7a; }
         .ph-edge { position: absolute; inset: 0; border-radius: 46px; background: #0b1644; box-shadow: inset 0 0 0 3px #2c3b8f; }
         .ph-edge.e1 { transform: translateZ(-8px); } .ph-edge.e2 { transform: translateZ(-5px); } .ph-edge.e3 { transform: translateZ(-2px); } .ph-edge.e4 { transform: translateZ(1px); } .ph-edge.e5 { transform: translateZ(4px); } .ph-edge.e6 { transform: translateZ(7px); }
+        .appbtn, .appback { display: none; align-items: center; gap: 10px; cursor: pointer; border: 0; font: 800 calc(14 * var(--n)) 'Inter Tight', sans-serif; border-radius: 999px; padding: calc(12 * var(--n)) calc(22 * var(--n)); z-index: 6; }
+        .appbtn { right: calc(30 * var(--n)); bottom: calc(26 * var(--n)); background: #0b1644; color: #fff; box-shadow: 0 calc(5 * var(--n)) 0 #050a22, 0 calc(14 * var(--n)) calc(28 * var(--n)) rgba(11,22,68,.35); animation: appPop .6s cubic-bezier(.3,1.5,.5,1); }
+        @keyframes appPop { from { opacity: 0; transform: translateY(20px) scale(.9); } }
+        .appbtn svg, .appback svg { width: calc(20 * var(--n)); height: calc(20 * var(--n)); }
+        body[data-slide="1"]:not(.is-case):not(.is-app):not(.busy) .appbtn { display: inline-flex; }
+        .appback { left: calc(30 * var(--n)); bottom: calc(26 * var(--n)); background: #fff; color: #0b1644; border: 1px solid #dfe5f5; box-shadow: 0 calc(4 * var(--n)) 0 rgba(11,22,68,.12), 0 calc(10 * var(--n)) calc(22 * var(--n)) rgba(11,22,68,.14); }
+        body.is-app .appback { display: inline-flex; }
+        .apptxt { left: calc(28 * var(--n)); top: calc(326 * var(--n)); width: calc(210 * var(--n)); opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; pointer-events: none; }
+        body.is-app .apptxt { opacity: 1; transform: none; transition-delay: .6s; }
+        .apptxt .k { font: 700 calc(17 * var(--n)) 'Inter Tight'; letter-spacing: -.02em; color: #fc0000; }
+        .apptxt p { margin: calc(14 * var(--n)) 0 0; font: 500 calc(15 * var(--n))/1.36 'Inter Tight'; color: #1d2a7a; }
+        body.is-app .student, body.is-app .wm, body.is-app .script, body.is-app .badge { opacity: 0; pointer-events: none; }
+        body.is-app .student { transform: translateY(60px) scale(.97); }
+        body.is-app .scrolldown, body.is-app .rot-dots, body.is-app .enter { visibility: hidden; }
         .rot-dots { left: 50%; bottom: calc(86 * var(--n)); transform: translateX(-50%); display: flex; gap: 10px; z-index: 6; }
         .rot-dots button { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 0; background: #b9c4ea; cursor: pointer; transition: width .3s, background .3s; }
         .rot-dots button.on { width: 28px; background: #fc0000; }
@@ -355,13 +372,6 @@
         <div class="student pre" id="rotator">
             <div class="slide on" data-i="0"><img src="{{ url('images/estudiante.webp') }}?v={{ filemtime(public_path('images/estudiante.webp')) }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async"></div>
             <div class="slide" data-i="1"><img src="{{ url('images/estudiante-2.webp') }}?v={{ filemtime(public_path('images/estudiante-2.webp')) }}" alt="Estudiante del colegio {{ $sigla }}" width="780" height="780" decoding="async" loading="lazy"></div>
-            <div class="slide slide-app" data-i="2" aria-label="Aplicación móvil R.A.S (próximamente)">
-                <div class="phone3d"><div class="phone">
-                    <i class="ph-edge e1"></i><i class="ph-edge e2"></i><i class="ph-edge e3"></i><i class="ph-edge e4"></i><i class="ph-edge e5"></i><i class="ph-edge e6"></i>
-                    <div class="ph-face ph-front"><span class="ph-notch"></span><div class="ph-screen"></div></div>
-                    <div class="ph-face ph-back"><span class="ph-cam"></span><img src="{{ url('images/logo-ras.png') }}" alt=""></div>
-                </div></div>
-            </div>
         </div>
         <div class="script pre">Real <em>American</em> School</div>
 
@@ -381,6 +391,15 @@
         </div>
 
         {{-- Laptop 3D --}}
+        {{-- Celular de la app movil (se abre desde "Mira nuestra App Movil") --}}
+        <div class="appstage" id="appStage" aria-hidden="true">
+                <div class="phone3d"><div class="phone">
+                    <i class="ph-edge e1"></i><i class="ph-edge e2"></i><i class="ph-edge e3"></i><i class="ph-edge e4"></i><i class="ph-edge e5"></i><i class="ph-edge e6"></i>
+                    <div class="ph-face ph-front"><span class="ph-notch"></span><div class="ph-screen"></div></div>
+                    <div class="ph-face ph-back"><span class="ph-cam"></span><img src="{{ url('images/logo-ras.png') }}" alt=""></div>
+                </div></div>
+        </div>
+
         <div class="lap3d" id="lap3d">
             <div class="lap-root" id="lapRoot">
                 <div class="lap-drag" id="lapDrag">
@@ -468,7 +487,10 @@
 
     <button type="button" class="enter pre" id="heroEnter">Entrar a la intranet <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
-    <div class="rot-dots pre" id="rotDots" role="tablist" aria-label="Cambiar imagen"><button type="button" data-i="0" class="on" aria-label="Estudiante"></button><button type="button" data-i="1" aria-label="Estudiante"></button><button type="button" data-i="2" aria-label="Aplicación móvil"></button></div>
+    <div class="rot-dots pre" id="rotDots" role="tablist" aria-label="Cambiar imagen"><button type="button" data-i="0" class="on" aria-label="Estudiante"></button><button type="button" data-i="1" aria-label="Estudiante"></button></div>
+    <button type="button" class="appbtn" id="appBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mira nuestra App Móvil</button>
+    <button type="button" class="appback" id="appBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
+    <div class="apptxt" id="appTxt"><div class="k">// app móvil</div><p>Cómo instalar la app R.A.S en tu celular.</p></div>
     <button type="button" class="scrolldown pre" id="scrollDown">Conoce el colegio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 
     <div class="ticket" id="ticket" aria-hidden="true">
@@ -644,6 +666,7 @@
         flash(.4); fillInfo(key, true); showPane(key); setTimeout(function () { busy = false; }, 520);
     }
     function go(key) {
+        if (body.classList.contains('is-app')) { closeApp(function () { go(key); }); return; }
         /* "El colegio" y "Admision" son paginas normales; la laptop solo muestra el acceso a la intranet */
         if (key === 'colegio') { var c = document.getElementById('colegio'); if (c) c.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
         if (PAGINAS[key]) { location.href = PAGINAS[key]; return; }
@@ -677,17 +700,28 @@
 
 
     /* ---------- rotador de la portada ---------- */
+    var showSlide;
     (function () {
         var slides = document.querySelectorAll('#rotator .slide'), dots = document.querySelectorAll('#rotDots button'), cur = 0, timer = null;
         function show(i) {
-            cur = i;
+            cur = i; body.dataset.slide = i;
             slides.forEach(function (s, j) { s.classList.toggle('on', j === i); });
             dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
         }
-        function play() { clearInterval(timer); if (RM) return; timer = setInterval(function () { if (mode === 'hero' && !document.hidden) show((cur + 1) % slides.length); }, 6500); }
+        function play() { clearInterval(timer); if (RM) return; timer = setInterval(function () { if (mode === 'hero' && !body.classList.contains('is-app') && !document.hidden) show((cur + 1) % slides.length); }, 6500); }
         dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.i); play(); }); });
-        play();
+        showSlide = show; show(0); play();
     })();
+
+    /* ---------- app movil: el celular entra girando, como la laptop ---------- */
+    function openApp() { if (busy || mode !== 'hero') return; body.classList.add('is-app'); frame.classList.add('leaving'); setJelly('inicio'); }
+    function closeApp(after) {
+        if (!body.classList.contains('is-app')) { after && after(); return; }
+        body.classList.remove('is-app'); frame.classList.remove('leaving');
+        if (after) setTimeout(after, 500);
+    }
+    $('#appBtn').addEventListener('click', openApp);
+    $('#appBack').addEventListener('click', function () { closeApp(); });
 
     /* ---------- controles ---------- */
     $('#hitHero').addEventListener('click', function () { go('intranet'); });
@@ -709,7 +743,7 @@
        solo con la laptop, el boton "Entrar a la intranet" y los botones de arriba. */
     addEventListener('keydown', function (e) {
         var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'BUTTON' || t === 'A' || t === 'IFRAME') { if (e.key !== 'Escape') return; }
-        if (e.key === 'Escape') { e.preventDefault(); go('inicio'); }
+        if (e.key === 'Escape') { e.preventDefault(); if (body.classList.contains('is-app')) closeApp(); else go('inicio'); }
     });
 
     document.addEventListener('click', function (e) {
