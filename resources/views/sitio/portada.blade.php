@@ -304,19 +304,21 @@
         .student .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s, transform 1s cubic-bezier(.2,.8,.2,1); transform: translateY(26px); }
         .student .slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
         .appstage { left: 0; top: 0; width: 1440px; height: 810px; z-index: 5; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
-        .phone3d { position: absolute; left: 720px; top: 120px; width: 0; height: 0; perspective: 2600px; perspective-origin: 0 290px; }
-        .phone { position: absolute; left: -135px; top: 0; width: 270px; height: 580px; transform-style: preserve-3d; transform: rotateY(-340deg) scale(.35) translateY(260px); filter: drop-shadow(0 30px 34px rgba(11,22,68,.32)); }
+        .phone3d { position: absolute; left: 720px; top: 120px; width: 0; height: 0; perspective: 2600px; perspective-origin: 0 290px; filter: drop-shadow(0 30px 34px rgba(11,22,68,.32)); }
+        .phone { position: absolute; left: -135px; top: 0; width: 266px; height: 566px; transform-style: preserve-3d; transform: rotateY(-450deg) scale(.5) translateY(120px); }
         body.is-app .appstage { opacity: 1; visibility: visible; transition: opacity .4s .25s; }
-        body.is-app .phone { animation: phoneIn 2s cubic-bezier(.25,1,.35,1) .25s forwards; }
-        @keyframes phoneIn { 0% { transform: rotateY(-340deg) scale(.35) translateY(260px); } 70% { transform: rotateY(8deg) scale(1.04) translateY(0); } 100% { transform: rotateY(0deg) scale(1) translateY(0); } }
-        .ph-face { position: absolute; inset: 0; border-radius: 46px; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: linear-gradient(145deg, #1d2a7a, #0b1644); box-shadow: inset 0 0 0 3px #2c3b8f, inset 0 0 0 7px #0b1644; }
-        .ph-front { transform: translateZ(9px); padding: 14px; }
-        .ph-screen { position: absolute; inset: 14px; border-radius: 34px; background: #fff; }
-        .ph-notch { position: absolute; left: 50%; top: 22px; width: 92px; height: 26px; margin-left: -46px; border-radius: 99px; background: #0b1644; z-index: 2; }
-        .ph-back { transform: rotateY(180deg) translateZ(9px); background: linear-gradient(145deg, #e8ecfb, #c3cdf0); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px #d3dbf5; display: grid; place-items: center; }
-        .ph-back img { width: 96px; opacity: .9; }
-        .ph-cam { position: absolute; left: 22px; top: 22px; width: 62px; height: 62px; border-radius: 18px; background: #0b1644; box-shadow: inset 0 0 0 6px #1d2a7a; }
-        .ph-edge { position: absolute; inset: 0; border-radius: 46px; background: #0b1644; box-shadow: inset 0 0 0 3px #2c3b8f; }
+        body.is-app .phone { animation: phoneIn 2.8s cubic-bezier(.45,.05,.25,1) .25s forwards; }
+        @keyframes phoneIn { 0% { transform: rotateY(-450deg) scale(.5) translateY(120px); } 70% { transform: rotateY(8deg) scale(1.04) translateY(0); } 100% { transform: rotateY(0deg) scale(1) translateY(0); } }
+        .ph-face { position: absolute; inset: 0; border-radius: 40px; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #0c0d10; box-shadow: inset 0 0 0 2px #3a3d46; }
+        .ph-front { transform: translateZ(8px); }
+        .ph-screen { position: absolute; inset: 9px; border-radius: 32px; background: #fff; }
+        .ph-notch { position: absolute; left: 50%; top: 20px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #0c0d10; box-shadow: 0 0 0 2px #1a1c22; z-index: 2; }
+        .ph-back { transform: rotateY(180deg) translateZ(8px); background: linear-gradient(155deg, #3a3c44 0%, #24262c 45%, #17181d 100%); box-shadow: inset 0 0 0 2px #50535d, inset 0 0 0 5px #1b1c21; }
+        .ph-back::after { content: ''; position: absolute; inset: 0; border-radius: 40px; background: linear-gradient(115deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 40%); }
+        .ph-lens { position: absolute; left: 26px; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #3b3f8a 0%, #0a0b18 38%, #000 70%); box-shadow: 0 0 0 6px #14151a, 0 0 0 8px #3f424b, 0 3px 8px rgba(0,0,0,.6); }
+        .ph-lens.l1 { top: 26px; } .ph-lens.l2 { top: 98px; } .ph-lens.l3 { top: 170px; }
+        .ph-flash { position: absolute; left: 100px; top: 112px; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff6d0, #d9c37a 60%, #6d5f2c); box-shadow: 0 0 0 3px #17181d; }
+        .ph-edge { position: absolute; inset: 0; border-radius: 40px; background: #2a2c33; box-shadow: inset 0 0 0 2px #4a4d57; }
         .ph-edge.e1 { transform: translateZ(-8px); } .ph-edge.e2 { transform: translateZ(-5px); } .ph-edge.e3 { transform: translateZ(-2px); } .ph-edge.e4 { transform: translateZ(1px); } .ph-edge.e5 { transform: translateZ(4px); } .ph-edge.e6 { transform: translateZ(7px); }
         .appbtn, .appback { display: none; align-items: center; gap: 10px; cursor: pointer; border: 0; font: 800 calc(14 * var(--n)) 'Inter Tight', sans-serif; border-radius: 999px; padding: calc(12 * var(--n)) calc(22 * var(--n)); z-index: 6; }
         .appbtn { right: calc(30 * var(--n)); bottom: calc(26 * var(--n)); background: #0b1644; color: #fff; box-shadow: 0 calc(5 * var(--n)) 0 #050a22, 0 calc(14 * var(--n)) calc(28 * var(--n)) rgba(11,22,68,.35); animation: appPop .6s cubic-bezier(.3,1.5,.5,1); }
@@ -396,7 +398,7 @@
                 <div class="phone3d"><div class="phone">
                     <i class="ph-edge e1"></i><i class="ph-edge e2"></i><i class="ph-edge e3"></i><i class="ph-edge e4"></i><i class="ph-edge e5"></i><i class="ph-edge e6"></i>
                     <div class="ph-face ph-front"><span class="ph-notch"></span><div class="ph-screen"></div></div>
-                    <div class="ph-face ph-back"><span class="ph-cam"></span><img src="{{ url('images/logo-ras.png') }}" alt=""></div>
+                    <div class="ph-face ph-back"><span class="ph-lens l1"></span><span class="ph-lens l2"></span><span class="ph-lens l3"></span><span class="ph-flash"></span></div>
                 </div></div>
         </div>
 
