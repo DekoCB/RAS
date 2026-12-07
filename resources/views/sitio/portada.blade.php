@@ -167,15 +167,19 @@
         .strap { position: absolute; left: 148px; top: 0; width: 34px; height: 250px; background: linear-gradient(90deg, #f1f3fa, #ffffff 50%, #dfe3f0); box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
         .strap::after { content: 'R.A.S · R.A.S · R.A.S · R.A.S'; position: absolute; inset: 0; writing-mode: vertical-rl; font: 800 11px 'Inter Tight'; letter-spacing: .2em; color: #0f1742; display: grid; place-items: center; opacity: .55; }
         .clip { position: absolute; left: 140px; top: 246px; width: 50px; height: 40px; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, #f3f4f8, #8f96a6); box-shadow: 0 4px 8px rgba(0,0,0,.3); }
-        .sleeve { position: absolute; left: 41px; top: 282px; width: 248px; height: 268px; border-radius: 18px; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.55); box-shadow: 0 18px 30px rgba(0,0,0,.35); }
-        .card { position: absolute; left: 12px; top: 12px; right: 12px; bottom: 12px; border-radius: 10px; background: #fff; color: #141615; padding: 12px 14px 0; overflow: hidden; }
-        .card .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; height: 90px; }
-        .card .top .blogo { width: 50px; height: auto; }
-        .card .top .ph { width: 74px; height: 86px; object-fit: cover; object-position: 50% 12%; border-radius: 8px; background: #dfe4e1; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
-        .card h4 { margin: 0; text-align: center; font: 800 14px/1 'Inter Tight'; letter-spacing: .04em; color: #0f1742; }
-        .card .band { height: 3px; margin: 7px 0; background: linear-gradient(90deg, #0f1742, #fc0000); border-radius: 2px; }
-        .card .row { display: flex; justify-content: space-between; align-items: flex-end; font: 700 9px 'Inter Tight'; padding: 5px 0 2px; border-bottom: 1.5px dotted #333; }
-        .card .row b { font-weight: 600; }
+        .sleeve { position: absolute; left: 41px; top: 282px; width: 248px; height: 392px; border-radius: 18px; background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 18px 30px rgba(11,22,68,.30); }
+        .card { position: absolute; left: 12px; top: 12px; right: 12px; bottom: 12px; border-radius: 10px; background: #fff; color: #161a33; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 0 0 1px #cfd4ea; }
+        .card .ctop { width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 7px; padding: 9px 10px 26px; color: #fff; text-align: left; background: linear-gradient(160deg, #0b1644, #1d2a7a); }
+        .card .ctop img { width: 30px; height: 30px; background: #fff; border-radius: 50%; padding: 2px; object-fit: contain; flex: none; }
+        .card .ctop strong { display: block; font: 800 9px/1.1 'Inter Tight'; letter-spacing: .02em; } .card .ctop small { display: block; font: 600 6.5px 'Inter Tight'; color: #cfd5f5; margin-top: 2px; }
+        .card .cfoto { width: 86px; height: 104px; margin-top: -18px; border-radius: 7px; border: 3px solid #fff; background: #eef0fa; box-shadow: 0 0 0 1px #fc0000, 0 6px 12px rgba(11,22,68,.25); overflow: hidden; position: relative; }
+        .card .cfoto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+        .card .ctipo { margin-top: 7px; background: #fc0000; color: #fff; font: 800 8px 'Inter Tight'; letter-spacing: .14em; padding: 2px 10px; border-radius: 99px; }
+        .card .cnom { margin-top: 5px; line-height: 1.15; } .card .cnom b { display: block; font: 800 11px 'Inter Tight'; color: #0b1644; } .card .cnom span { font: 500 10px 'Inter Tight'; }
+        .card .cdat { margin: 6px 0 0; width: 100%; box-sizing: border-box; padding: 0 14px; display: grid; gap: 2px; }
+        .card .cdat div { display: flex; justify-content: space-between; gap: 6px; font: 700 7.5px 'Inter Tight'; border-bottom: 1px dotted #cfd4ea; padding-bottom: 2px; } .card .cdat dt { color: #5b6182; margin: 0; } .card .cdat dd { margin: 0; color: #0b1644; }
+        .card .cqr { margin: auto 0 5px; } .card .cqr img { width: 62px; height: 62px; display: block; }
+        .card .cpie { width: 100%; padding: 4px 0; font: 700 7px 'Inter Tight'; color: #fff; background: linear-gradient(90deg, #0b1644, #fc0000); letter-spacing: .1em; }
 
         /* ===== UI fija ===== */
         .ui { position: fixed; inset: 0; z-index: 20; pointer-events: none; --n: min(calc(100vw / 1440), calc(100vh / 900)); }
@@ -320,12 +324,13 @@
             <div class="badge-in">
                 <div class="strap"></div><div class="clip"></div>
                 <div class="sleeve"><div class="card">
-                    <div class="top"><img class="blogo" src="{{ url('images/logo-ras-completo.png') }}" alt=""><img class="ph" src="{{ url('images/estudiante-rostro.webp') }}" alt=""></div>
-                    <h4>CARNET ESTUDIANTIL</h4><div class="band"></div>
-                    <div class="row"><span>NOMBRE</span><b>ESTUDIANTE R.A.S</b></div>
-                    <div class="row"><span>NIVEL</span><b>INICIAL · PRIMARIA · SEC.</b></div>
-                    <div class="row"><span>AÑO</span><b>{{ $anio }}</b></div>
-                    <div class="row"><span>ACCESO</span><b>INTRANET</b></div>
+                    <div class="ctop"><img src="{{ url('images/logo-ras.png') }}" alt=""><div><strong>REAL AMERICAN SCHOOL</strong><small>Disciplina, Honor y Lealtad</small></div></div>
+                    <div class="cfoto"><img src="{{ url('images/estudiante-rostro.webp') }}?v={{ filemtime(public_path('images/estudiante-rostro.webp')) }}" alt=""></div>
+                    <span class="ctipo">ESTUDIANTE</span>
+                    <div class="cnom"><b>APELLIDOS</b><span>Nombres del estudiante</span></div>
+                    <dl class="cdat"><div><dt>Nivel</dt><dd>Inicial · Primaria · Sec.</dd></div><div><dt>Acceso</dt><dd>Intranet {{ $anio }}</dd></div></dl>
+                    <div class="cqr">{!! '<img src="data:image/svg+xml;base64,' . base64_encode(\SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')->size(120)->margin(0)->generate(url('/'))) . '" alt="">' !!}</div>
+                    <div class="cpie">Año escolar {{ $anio }}</div>
                 </div></div>
             </div>
         </div>
