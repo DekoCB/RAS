@@ -247,9 +247,10 @@
                         var t = (((i - off) % n) + n) % n;
                         var vis = Math.max(0, Math.min(1, t / .3)) * Math.max(0, Math.min(1, (VIS - t) / 1.6));
                         var f = flat[i], th = hov >= 0 ? (((hov - off) % n) + n) % n : 0;
-                        var push = hov >= 0 && i !== hov ? Math.sign(t - th) * 46 * hovE * Math.max(0, 1 - Math.abs(t - th) / 3) : 0;
-                        c.style.transform = 'translate3d(' + (t * 86 + push) + 'px,' + (-t * 16) + 'px,' + (-t * GAP + f * 150) + 'px) rotateY(' + (-YAW * f) + 'deg) rotateX(' + (-TILT * f) + 'deg) scale(' + (1 + .06 * f) + ')';
-                        c.style.opacity = (f > .02 ? Math.max(vis, f) : vis).toFixed(3);
+                        var push = hov >= 0 && i !== hov ? (t < th ? -150 : 70) * hovE * Math.max(0, 1 - Math.abs(t - th) / 4) : 0;
+                        c.style.transform = 'translate3d(' + (t * 86 + push) + 'px,' + (-t * 16) + 'px,' + (-t * GAP + f * (t * GAP + 130)) + 'px) rotateY(' + (-YAW * f) + 'deg) rotateX(' + (-TILT * f) + 'deg) scale(' + (1 + .06 * f) + ')';
+                        c.style.opacity = (i === hov ? Math.max(vis, f) : vis).toFixed(3);
+                        c.style.filter = i === hov || hovE < .02 ? '' : 'brightness(' + (1 - .5 * hovE).toFixed(2) + ')';
                         c.style.zIndex = f > .02 ? 999 : Math.round((n - t) * 10);
                         c.style.pointerEvents = vis < .15 ? 'none' : 'auto';
                         c.tabIndex = vis < .15 ? -1 : 0;
@@ -286,7 +287,7 @@
                     'fecha' => $n->fecha?->locale('es')->isoFormat('D [de] MMMM, YYYY'),
                 ]]), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) !!};
                 var caja = document.getElementById('swNoticia');
-                function abrir(id) {
+                function abrir(id, desde) {
                     var d = datos[id]; if (!d) return;
                     document.getElementById('swNoticiaImg').src = d.imagen || '';
                     document.getElementById('swNoticiaImg').alt = d.titulo;
@@ -296,9 +297,27 @@
                     var t = document.getElementById('swNoticiaTexto'); t.innerHTML = '';
                     (d.texto || '').split('\n').forEach(function (l) { if (l.trim()) { var p = document.createElement('p'); p.textContent = l; t.appendChild(p); } });
                     caja.hidden = false; document.body.style.overflow = 'hidden';
+                    var im = document.getElementById('swNoticiaImg'), panel = caja.querySelector('.sw-lightbox__panel');
+                    if (!desde || !caja.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    var de = desde.getBoundingClientRect();
+                    caja.animate([{ backgroundColor: 'rgba(8,13,43,0)' }, { backgroundColor: 'rgba(8,13,43,.78)' }], { duration: 500, easing: 'ease-out' });
+                    panel.animate([{ opacity: 0, transform: 'translateY(16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 260, easing: 'cubic-bezier(.22,.9,.2,1)', fill: 'backwards' });
+                    im.style.visibility = 'hidden';
+                    (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
+                        var a = im.getBoundingClientRect();
+                        var vuelo = document.createElement('div');
+                        vuelo.style.cssText = 'position:fixed;z-index:3100;pointer-events:none;overflow:hidden;background:#0f1742 center/cover no-repeat;box-shadow:0 30px 70px rgba(0,0,0,.55);background-image:url("' + im.src + '")';
+                        document.body.appendChild(vuelo);
+                        var fin = function () { vuelo.remove(); im.style.visibility = ''; };
+                        var anim = vuelo.animate([
+                            { left: de.left + 'px', top: de.top + 'px', width: de.width + 'px', height: de.height + 'px', borderRadius: '18px' },
+                            { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', borderRadius: '0px' }
+                        ], { duration: 760, easing: 'cubic-bezier(.22,.9,.2,1)', fill: 'forwards' });
+                        anim.onfinish = fin; anim.oncancel = fin;
+                    });
                 }
                 function cerrar() { caja.hidden = true; document.body.style.overflow = ''; }
-                document.querySelectorAll('[data-noticia]').forEach(function (b) { b.addEventListener('click', function () { abrir(b.dataset.noticia); }); });
+                document.querySelectorAll('[data-noticia]').forEach(function (b) { b.addEventListener('click', function () { abrir(b.dataset.noticia, b.classList.contains('sw-deck__card') ? b : null); }); });
                 document.getElementById('swNoticiaCerrar').addEventListener('click', cerrar);
                 caja.addEventListener('click', function (e) { if (e.target === caja) cerrar(); });
                 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !caja.hidden) cerrar(); });
