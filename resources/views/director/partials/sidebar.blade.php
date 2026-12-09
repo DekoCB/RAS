@@ -78,10 +78,31 @@
 
             {{-- Horario escolar --}}
 
+            <li class="pc-item {{ request()->routeIs('matriz.docentes') ? 'active' : '' }}">
+                <a href="{{ route('matriz.docentes') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="check-square"></i></span>
+                    <span class="pc-mtext">Registro de asistencia</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('director.asistencias-docentes.*') ? 'active' : '' }}">
                 <a href="{{ route('director.asistencias-docentes.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="clock"></i></span>
                     <span class="pc-mtext">Asistencias docentes</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('archivos.siagie') ? 'active' : '' }}">
+                <a href="{{ route('archivos.siagie') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="folder"></i></span>
+                    <span class="pc-mtext">SIAGIE</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('archivos.index') ? 'active' : '' }}">
+                <a href="{{ route('archivos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="archive"></i></span>
+                    <span class="pc-mtext">Gestión de archivos</span>
                 </a>
             </li>
 

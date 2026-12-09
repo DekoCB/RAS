@@ -68,6 +68,12 @@
                         </a>
                     </li>
 
+                    <li class="pc-item {{ request()->routeIs('matriz.alumnos') ? 'active' : '' }}">
+                        <a class="pc-link" href="{{ route('matriz.alumnos') }}">
+                            Registro (matriz)
+                        </a>
+                    </li>
+
                     <li class="pc-item {{ request()->routeIs('docente.asistencias.historial') ? 'active' : '' }}">
                         <a class="pc-link" href="{{ route('docente.asistencias.historial') }}">
                             Historial
@@ -86,6 +92,20 @@
                 <a href="{{ route('docente.notas.create') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="edit-3"></i></span>
                     <span class="pc-mtext">Notas</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('archivos.siagie') ? 'active' : '' }}">
+                <a href="{{ route('archivos.siagie') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="folder"></i></span>
+                    <span class="pc-mtext">SIAGIE</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('archivos.index') ? 'active' : '' }}">
+                <a href="{{ route('archivos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="printer"></i></span>
+                    <span class="pc-mtext">Archivos para imprimir</span>
                 </a>
             </li>
 

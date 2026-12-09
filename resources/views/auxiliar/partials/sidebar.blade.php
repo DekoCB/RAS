@@ -65,6 +65,12 @@
                             Registrar Manual
                         </a>
                     </li>
+                    <li class="pc-item {{ request()->routeIs('matriz.alumnos') ? 'active' : '' }}">
+                        <a class="pc-link" href="{{ route('matriz.alumnos') }}">
+                            Registro (matriz)
+                        </a>
+                    </li>
+
                     <li class="pc-item {{ request()->routeIs('auxiliar.asistencias.historial') ? 'active' : '' }}">
                         <a class="pc-link" href="{{ route('auxiliar.asistencias.historial') }}">
                             Historial
@@ -80,6 +86,13 @@
 
             <li class="pc-item pc-caption">
                 <label>Cuenta</label>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('archivos.index') ? 'active' : '' }}">
+                <a href="{{ route('archivos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="printer"></i></span>
+                    <span class="pc-mtext">Archivos para imprimir</span>
+                </a>
             </li>
 
             <li class="pc-item {{ request()->routeIs('auxiliar.carnet.show') ? 'active' : '' }}">

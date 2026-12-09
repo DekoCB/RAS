@@ -85,6 +85,20 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('archivos.index') ? 'active' : '' }}">
+                <a href="{{ route('archivos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="archive"></i></span>
+                    <span class="pc-mtext">Gestión de archivos</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('matriz.alumnos') ? 'active' : '' }}">
+                <a href="{{ route('matriz.alumnos') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="check-square"></i></span>
+                    <span class="pc-mtext">Registro de asistencia</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('secretaria.asistencias.*') ? 'active' : '' }}">
                 <a href="{{ route('secretaria.asistencias.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="calendar"></i></span>

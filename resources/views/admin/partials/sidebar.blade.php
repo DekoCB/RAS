@@ -52,6 +52,7 @@
                 || request()->routeIs('admin-sistema.asistencias-docentes.*')
                 || request()->routeIs('admin-sistema.qr-docentes.*')
                 || request()->routeIs('registros.*')
+                || request()->routeIs('matriz.docentes')
                 || request()->routeIs('academico.modalidades');
 
             $mAlumnado = request()->routeIs('secretaria.estudiantes.*')
@@ -224,6 +225,20 @@
                 </ul>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('archivos.siagie') ? 'active' : '' }}">
+                <a href="{{ route('archivos.siagie') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="folder"></i></span>
+                    <span class="pc-mtext">SIAGIE</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('archivos.index') ? 'active' : '' }}">
+                <a href="{{ route('archivos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="archive"></i></span>
+                    <span class="pc-mtext">Gestión de archivos</span>
+                </a>
+            </li>
+
             {{-- Docentes --}}
             <li class="pc-item jp-has-sub {{ $mDocentes ? 'jp-sub-open' : '' }}">
                 <a href="#!" class="pc-link jp-sub-toggle">
@@ -238,6 +253,12 @@
                         <a href="{{ route('admin-sistema.asignacion-docente.index') }}">
                             <span class="jp-sub-dot"></span>
                             Asignación docente
+                        </a>
+                    </li>
+                    <li class="{{ request()->routeIs('matriz.docentes') ? 'jp-sub-active' : '' }}">
+                        <a href="{{ route('matriz.docentes') }}">
+                            <span class="jp-sub-dot"></span>
+                            Registro de asistencia
                         </a>
                     </li>
                     <li class="{{ request()->routeIs('admin-sistema.asistencias-docentes.*') ? 'jp-sub-active' : '' }}">

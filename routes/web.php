@@ -989,3 +989,24 @@ Route::middleware(['auth', 'role:SuperAdmin|Director|Docente'])
         Route::get('exportar', [\App\Http\Controllers\RegistroAuxiliarController::class, 'exportar'])->name('exportar');
         Route::post('importar', [\App\Http\Controllers\RegistroAuxiliarController::class, 'importar'])->name('importar');
     });
+
+// Registro de asistencia en matriz (personal y alumnos) con filtro por rango de fechas y por puntual, tardanza o falta.
+Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria|Docente|Auxiliar'])
+    ->prefix('registro-asistencia')
+    ->name('matriz.')
+    ->group(function () {
+        Route::get('personal', [\App\Http\Controllers\MatrizAsistenciaController::class, 'docentes'])->name('docentes');
+        Route::get('alumnos', [\App\Http\Controllers\MatrizAsistenciaController::class, 'alumnos'])->name('alumnos');
+    });
+
+// Gestion de archivos (institucionales, UGEL, para imprimir) y SIAGIE.
+Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria|Docente|Auxiliar'])
+    ->prefix('gestion-archivos')
+    ->name('archivos.')
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\GestionArchivosController::class, 'archivos'])->name('index');
+        Route::get('siagie', [\App\Http\Controllers\GestionArchivosController::class, 'siagie'])->name('siagie');
+        Route::post('subir', [\App\Http\Controllers\GestionArchivosController::class, 'subir'])->name('subir');
+        Route::get('{archivo}/descargar', [\App\Http\Controllers\GestionArchivosController::class, 'descargar'])->name('descargar');
+        Route::delete('{archivo}', [\App\Http\Controllers\GestionArchivosController::class, 'eliminar'])->name('eliminar');
+    });
