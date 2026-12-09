@@ -11,10 +11,15 @@
             .jp-voucher-actions {
                 display: none !important;
             }
-            .pc-container,
             .pc-header,
-            .pc-sidebar {
+            .pc-sidebar,
+            .pc-footer,
+            footer {
                 display: none !important;
+            }
+            .pc-container {
+                margin: 0 !important;
+                padding: 0 !important;
             }
             body {
                 background: #fff !important;
@@ -33,9 +38,13 @@
             <i data-feather="arrow-left"></i>
             Volver a productos
         </a>
-        <button class="btn jp-btn-incidencia" type="button" onclick="window.print()">
+        <a class="btn jp-btn-incidencia" href="{{ route(auth()->user()->hasRole('SuperAdmin') ? 'admin-sistema.productos.ventas.voucher' : 'secretaria.productos.ventas.voucher', [$venta, 'formato' => '80']) }}" target="_blank" rel="noopener">
             <i data-feather="printer"></i>
-            Imprimir
+            Ticket 80 mm
+        </a>
+        <button class="btn btn-outline-secondary" type="button" onclick="window.print()">
+            <i data-feather="printer"></i>
+            Imprimir A4
         </button>
     </div>
 

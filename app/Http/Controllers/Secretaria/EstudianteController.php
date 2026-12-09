@@ -57,6 +57,9 @@ class EstudianteController extends Controller
             ->limit(1);
 
         $verInhabilitados = $request->input('estado') === 'inhabilitados';
+        $seccionesDestino = \App\Models\Seccion::with('grado')
+            ->where('anio_escolar_id', \App\Models\AnioEscolar::where('activo', true)->value('id'))
+            ->orderBy('grado_id')->orderBy('nombre')->get();
 
         $baseQuery = Estudiante::with('apoderados')
             ->when($verInhabilitados, fn ($q) => $q->where('estudiantes.estado', 'inactivo'), fn ($q) => $q->habilitados())
@@ -145,8 +148,30 @@ class EstudianteController extends Controller
         return view('secretaria.estudiantes.index', compact(
             'estudiantes', 'nivel', 'conteosPorNivel',
             'grados', 'secciones', 'gradoId', 'seccionId',
-            'ultimas', 'usuarios', 'mensualidades', 'incidencias', 'verInhabilitados'
+            'ultimas', 'usuarios', 'mensualidades', 'incidencias', 'verInhabilitados', 'seccionesDestino'
         ));
+    }
+
+    /** Cambia de seccion (y de grado, segun la seccion) a uno o varios alumnos en el año activo. */
+    public function cambiarSeccion(Request $request)
+    {
+        $data = $request->validate(['ids' => 'required|array|min:1', 'ids.*' => 'integer', 'seccion_id' => 'required|integer|exists:secciones,id']);
+        $seccion = \App\Models\Seccion::findOrFail($data['seccion_id']);
+
+        $n = 0;
+        DB::transaction(function () use ($data, $seccion, &$n) {
+            foreach ($data['ids'] as $id) {
+                $m = Matricula::where('estudiante_id', $id)->where('anio_escolar_id', $seccion->anio_escolar_id)
+                    ->whereIn('estado', [Matricula::ESTADO_REGISTRADA, Matricula::ESTADO_ACTIVA])->latest('id')->first();
+                if ($m && $m->seccion_id !== $seccion->id) {
+                    $m->update(['seccion_id' => $seccion->id, 'grado_id' => $seccion->grado_id]);
+                    $n++;
+                }
+            }
+        });
+        \App\Services\AuditoriaService::log($request->user()->id, 'cambio_seccion', 'matriculas', 0, ['seccion' => $seccion->id, 'alumnos' => $data['ids'], 'cambiados' => $n], $request);
+
+        return back()->with('status', $n ? "{$n} alumno(s) pasaron a " . $seccion->grado->nombre . ' "' . $seccion->nombre . '".' : 'Los alumnos ya estaban en esa sección.');
     }
 
     /** Habilita o inhabilita al alumno: el inhabilitado deja de aparecer en deudas, notas, registros y demas reportes. */

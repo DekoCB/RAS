@@ -25,6 +25,81 @@ class PersonalFichaController extends Controller
         $this->middleware('permission:usuarios.gestionar');
     }
 
+    /** Tipos de personal: los tres primeros tienen usuario en el sistema; el resto es personal sin acceso. */
+    public const TIPOS = [
+        'Docente' => ['Profesor(a)', true], 'Auxiliar' => ['Auxiliar', true], 'Secretaria' => ['Secretaria', true],
+        'Administrativo' => ['Administrativo', false], 'Limpieza' => ['Personal de limpieza', false], 'Otro' => ['Otro', false],
+    ];
+
+    public function nuevo()
+    {
+        $codigo = 'DOC-' . str_pad((string) ((\App\Models\Docente::withoutGlobalScopes()->max('id') ?? 0) + 1), 5, '0', STR_PAD_LEFT);
+
+        return view('director.personal.nuevo', ['tipos' => self::TIPOS, 'codigo' => $codigo]);
+    }
+
+    public function crear(Request $request)
+    {
+        $tipo = $request->input('tipo');
+        abort_unless(isset(self::TIPOS[$tipo]), 422);
+        $conAcceso = self::TIPOS[$tipo][1];
+
+        $data = $request->validate([
+            'tipo' => ['required'],
+            'nombres' => ['required', 'string', 'max:255'],
+            'apellidos' => ['required', 'string', 'max:255'],
+            'documento' => ['required', 'string', 'max:20', Rule::unique('docentes', 'dni')],
+            'direccion' => ['nullable', 'string', 'max:255'],
+            'email' => [$conAcceso ? 'required' : 'nullable', 'email', 'max:255', Rule::unique('users', 'email')],
+            'telefono' => ['nullable', 'string', 'max:30'],
+            'usuario' => [$conAcceso ? 'required' : 'nullable', 'string', 'regex:/^[A-Za-z0-9 ._-]{4,20}$/', Rule::unique('users', 'dni')],
+            'clave' => ['nullable', 'string', 'min:6', 'max:60'],
+            'especialidad' => ['nullable', 'string', 'max:120'],
+            'sueldo' => ['nullable', 'numeric', 'min:0', 'max:999999'],
+            'cuenta' => ['nullable', 'string', 'max:40'],
+            'afp' => ['nullable', 'string', 'max:60'],
+            'seguro' => ['nullable', 'string', 'max:60'],
+            'fecha_planilla' => ['nullable', 'date'],
+            'estado' => ['required', 'in:activo,inactivo'],
+            'fecha_cese' => ['nullable', 'date'],
+            'motivo_cese' => ['nullable', 'string', 'max:255'],
+            'observacion' => ['nullable', 'string', 'max:1500'],
+            'foto' => ['nullable', 'image', 'max:2048'],
+        ], ['usuario.regex' => 'El usuario debe tener entre 4 y 20 caracteres (letras, numeros, punto, guion).']);
+
+        $user = null;
+        DB::transaction(function () use ($data, $request, $tipo, $conAcceso, &$user) {
+            $foto = $request->hasFile('foto') ? $request->file('foto')->store('avatars', 'public') : null;
+            if ($conAcceso) {
+                $user = User::create([
+                    'name' => trim($data['nombres'] . ' ' . $data['apellidos']),
+                    'email' => $data['email'],
+                    'dni' => $data['usuario'],
+                    'password' => $data['clave'] ?: $data['documento'],
+                    'avatar_path' => $foto,
+                ]);
+                $user->assignRole($tipo);
+            }
+
+            $docente = \App\Models\Docente::create([
+                'user_id' => $user?->id, 'tipo_personal' => $tipo,
+                'nombres' => $data['nombres'], 'apellidos' => $data['apellidos'], 'dni' => $data['documento'],
+                'direccion' => $data['direccion'] ?? null, 'telefono' => $data['telefono'] ?? null, 'especialidad' => $data['especialidad'] ?? null,
+                'sueldo' => $data['sueldo'] ?? 0, 'cuenta' => $data['cuenta'] ?? null, 'afp' => $data['afp'] ?? null, 'seguro' => $data['seguro'] ?? null,
+                'fecha_planilla' => $data['fecha_planilla'] ?? null, 'estado' => $data['estado'],
+                'fecha_cese' => $data['fecha_cese'] ?? null, 'motivo_cese' => $data['motivo_cese'] ?? null, 'observacion' => $data['observacion'] ?? null,
+                'foto_path' => $conAcceso ? null : $foto,
+            ]);
+            $docente->codigo = 'DOC-' . str_pad((string) $docente->id, 5, '0', STR_PAD_LEFT);
+            $docente->carnet_codigo = 'RAS-DOC-' . strtoupper(\Illuminate\Support\Str::random(8));
+            $docente->save();
+        });
+
+        return $user
+            ? redirect()->route('director.personal.ficha', $user)->with('status', 'Personal registrado.')
+            : redirect()->route('director.personal.index')->with('status', 'Personal registrado (sin acceso al sistema).');
+    }
+
     public function ficha(User $user)
     {
         $docente = $this->docente($user);

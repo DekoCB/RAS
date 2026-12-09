@@ -50,6 +50,12 @@
                                 </option>
                             @endforeach
                         </select>
+<select name="mes" class="form-select">
+                            <option value="">Todos los meses</option>
+                            @foreach (\App\Services\RegistroAuxiliar::MESES as $n => $nom)
+                                <option value="{{ $n }}" @selected((int) ($mes ?? 0) === $n)>{{ $nom }}</option>
+                            @endforeach
+                        </select>
                         <button class="est-btn-filter" type="submit">
                             <i data-feather="search" style="width:14px;height:14px;display:inline;"></i>
                             Ver

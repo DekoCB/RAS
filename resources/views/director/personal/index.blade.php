@@ -336,7 +336,11 @@
                 </form>
 
                 {{-- Register buttons --}}
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{{ route('director.personal.nuevo') }}" class="jp-btn-registrar" style="background:linear-gradient(135deg,#d40000,#fc0000);text-decoration:none;">
+                        <i data-feather="user-plus" style="width:15px;height:15px;"></i>
+                        Registrar personal
+                    </a>
                     <button class="jp-btn-registrar" data-bs-toggle="modal" data-bs-target="#modalDocente">
                         <i data-feather="plus" style="width:15px;height:15px;"></i>
                         Nuevo Docente

@@ -287,6 +287,8 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         Route::get('pagos/{pago}/voucher', [PagoController::class, 'voucher'])->name('pagos.voucher');
         Route::patch('pagos/{pago}/anular', [PagoController::class, 'anular'])->name('pagos.anular');
         Route::delete('pagos/{pago}/vouchers/{voucher}', [PagoController::class, 'destroyVoucher'])->name('pagos.vouchers.destroy');
+        Route::get('pagos/mensualidades', [\App\Http\Controllers\Secretaria\MensualidadMasivaController::class, 'index'])->name('pagos.mensualidades');
+        Route::post('pagos/mensualidades', [\App\Http\Controllers\Secretaria\MensualidadMasivaController::class, 'aplicar'])->name('pagos.mensualidades.aplicar');
         Route::resource('pagos', PagoController::class);
         Route::get('reportes/pagos-dia', [ReporteController::class, 'pagosDelDia'])->name('reportes.pagos-dia');
         Route::get('reportes/pagos-dia-excel', [ReporteController::class, 'pagosDelDiaExcel'])->name('reportes.pagos-dia.excel');
@@ -333,6 +335,8 @@ Route::middleware(['auth', 'role:Director|SuperAdmin'])
             ->name('personal.secretarias.store');
         Route::put('personal/{user}', [DirectorPersonalController::class, 'update'])
             ->name('personal.update');
+        Route::get('personal/nuevo', [\App\Http\Controllers\Director\PersonalFichaController::class, 'nuevo'])->name('personal.nuevo');
+        Route::post('personal/nuevo', [\App\Http\Controllers\Director\PersonalFichaController::class, 'crear'])->name('personal.crear');
         Route::get('personal/{user}/ficha', [\App\Http\Controllers\Director\PersonalFichaController::class, 'ficha'])->name('personal.ficha');
         Route::post('personal/{user}/ficha', [\App\Http\Controllers\Director\PersonalFichaController::class, 'guardarFicha'])->name('personal.ficha.guardar');
         Route::get('personal/{user}/asistencias', [\App\Http\Controllers\Director\PersonalFichaController::class, 'asistencias'])->name('personal.asistencias');
@@ -393,6 +397,7 @@ Route::middleware(['auth', 'role:Secretaria|SuperAdmin', 'cleanup.matricula.draf
             ->name('estudiantes.pagos');
         Route::get('estudiantes/{estudiante}/carnet', [EstudianteController::class, 'carnet'])
             ->name('estudiantes.carnet');
+        Route::post('estudiantes/cambiar-seccion', [EstudianteController::class, 'cambiarSeccion'])->name('estudiantes.cambiar-seccion');
         Route::post('estudiantes/{estudiante}/estado', [EstudianteController::class, 'cambiarEstado'])
             ->name('estudiantes.estado');
         Route::get('estudiantes/{estudiante}/info', [EstudianteController::class, 'info'])
@@ -450,6 +455,8 @@ Route::middleware(['auth', 'role:Secretaria|SuperAdmin', 'cleanup.matricula.draf
         Route::get('pagos/{pago}/voucher', [PagoController::class, 'voucher'])->name('pagos.voucher');
         Route::patch('pagos/{pago}/anular', [PagoController::class, 'anular'])->name('pagos.anular');
         Route::delete('pagos/{pago}/vouchers/{voucher}', [PagoController::class, 'destroyVoucher'])->name('pagos.vouchers.destroy');
+        Route::get('pagos/mensualidades', [\App\Http\Controllers\Secretaria\MensualidadMasivaController::class, 'index'])->name('pagos.mensualidades');
+        Route::post('pagos/mensualidades', [\App\Http\Controllers\Secretaria\MensualidadMasivaController::class, 'aplicar'])->name('pagos.mensualidades.aplicar');
         Route::resource('pagos', PagoController::class);
         Route::get('caja', [CajaController::class, 'index'])->name('caja.index');
         Route::post('caja/abrir', [CajaController::class, 'abrir'])->name('caja.abrir');

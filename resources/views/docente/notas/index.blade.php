@@ -87,6 +87,15 @@
                         </select>
                     </div>
                     <div class="col-lg-2">
+                        <label class="form-label">Mes</label>
+                        <select name="mes" class="form-select">
+                            <option value="">Todos los meses</option>
+                            @foreach (\App\Services\RegistroAuxiliar::MESES as $n => $nom)
+                                <option value="{{ $n }}" @selected((int) ($mes ?? 0) === $n)>{{ $nom }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
                         <label class="form-label">Buscar alumno</label>
                         <input type="text" name="buscar" class="form-control" placeholder="Nombre, apellido o DNI"
                             value="{{ $buscar }}">

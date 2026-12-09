@@ -43,8 +43,8 @@
     <title>Recibo de ingreso {{ $numero }}</title>
     <style>
         @if ($formato === '80')
-            /* Rollo de 80 mm: ancho util 72 mm, alto automatico (EPSON TM-T20II) */
-            @page { size: 80mm auto; margin: 0; }
+            /* Rollo de 80 mm (EPSON TM-T20II): ancho util 72 mm; el alto lo da el papel elegido en la impresora */
+            @page { margin: 0; }
             body { width: 72mm; margin: 0 auto; padding: 3mm 0; font-size: 11.5px; }
         @else
             @page { size: A4; margin: 12mm; }
@@ -53,7 +53,7 @@
         * { box-sizing: border-box; }
         body { font-family: 'Courier New', Courier, monospace; color: #000; line-height: 1.3; }
         .c { text-align: center; } .r { text-align: right; } .b { font-weight: bold; } .u { text-transform: uppercase; }
-        .logo { width: 17mm; height: 17mm; object-fit: contain; display: block; margin: 0 auto 1mm; filter: grayscale(100%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .logo { width: 17mm; height: 17mm; object-fit: contain; display: block; margin: 0 auto 1mm; }
         .sep { border-top: 1px dashed #000; margin: 6px 0; }
         .fila { display: flex; justify-content: space-between; gap: 6px; }
         .titulo { font-size: 1.15em; font-weight: bold; letter-spacing: .5px; margin: 6px 0 2px; }
@@ -68,8 +68,9 @@
         @media print { .no-print { display: none !important; } }
     </style>
 </head>
-<body onload="window.print()">
+<body>
     <script>
+        window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 400); });
         window.onafterprint = function () { window.location.href = '{{ $afterPrintUrl }}'; };
     </script>
 

@@ -90,6 +90,10 @@ class NotaController extends Controller
         if ($periodoAcademicoId) {
             $notasQuery->where('periodo_academico_id', $periodoAcademicoId);
         }
+        $mes = \App\Services\RegistroAuxiliar::mes($request->input('mes'));
+        if ($mes) {
+            $notasQuery->whereMonth('updated_at', $mes);
+        }
         if ($seccionId) {
             $notasQuery->where('seccion_id', $seccionId);
         }
@@ -113,6 +117,7 @@ class NotaController extends Controller
             ->withQueryString();
 
         return view('docente.notas.index', compact(
+            'mes',
             'notas',
             'anios',
             'anioId',

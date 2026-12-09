@@ -46,8 +46,10 @@ class NotaController extends Controller
 
             $periodoAcademicoId = $periodoSeleccionado?->id;
 
+            $mes = \App\Services\RegistroAuxiliar::mes($request->input('mes'));
             $notas = Nota::where('estudiante_id', $estudiante->id)
                 ->with(['curso'])
+                ->when($mes, fn ($q) => $q->whereMonth('updated_at', $mes))
                 ->when($anioId, fn($q) => $q->where('anio_escolar_id', $anioId))
                 ->when($periodoAcademicoId, fn($q) => $q->where('periodo_academico_id', $periodoAcademicoId))
                 ->get();
@@ -82,7 +84,10 @@ class NotaController extends Controller
                 ->values();
         }
 
+        $mes = $mes ?? \App\Services\RegistroAuxiliar::mes($request->input('mes'));
+
         return view('estudiante.notas.index', compact(
+            'mes',
             'estudiante',
             'notas',
             'anios',

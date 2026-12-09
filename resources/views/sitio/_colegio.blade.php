@@ -419,27 +419,55 @@
             <div class="sw-section__head sw-reveal">
                 <span class="sw-eyebrow">Conócenos</span>
                 <h2>Vive la experiencia R.A.S</h2>
-                <p>Así se vive la familia {{ $sigla }}: actividades, logros y momentos del colegio.</p>
+                <p>Fotos y videos que nos representan como familia {{ $sigla }}.</p>
             </div>
 
             @php
                 $videos = collect(range(1, 4))->filter(fn ($n) => file_exists(public_path("videos/ras-{$n}.mp4")))->values();
                 $tiktok = $institucion->tiktok_url ?: 'https://www.tiktok.com/@realamericanschool';
             @endphp
-            <div class="sw-videos sw-reveal">
-                @foreach ($videos as $n)
-                    <figure class="sw-video-card">
-                        <video controls preload="none" playsinline poster="{{ asset('videos/ras-' . $n . '.jpg') }}">
-                            <source src="{{ asset('videos/ras-' . $n . '.mp4') }}" type="video/mp4">
-                        </video>
-                    </figure>
-                @endforeach
+            <div class="sw-tabs sw-reveal" role="tablist">
+                <button class="sw-tab is-active" type="button" data-tab="fotos" role="tab" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-4.5-4.5a2 2 0 0 0-2.8 0L5 20"/></svg>
+                    Fotos
+                </button>
+                <button class="sw-tab" type="button" data-tab="videos" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg>
+                    Videos
+                </button>
             </div>
-            <div class="sw-videos__mas sw-reveal">
-                <a class="sw-btn sw-btn--navy" href="{{ $tiktok }}" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.7"/></svg>
-                    Síguenos en TikTok @realamericanschool
-                </a>
+
+            {{-- Fotos --}}
+            <div class="sw-tabpanel is-active" id="tab-fotos" role="tabpanel">
+                <div class="sw-gallery">
+                    @forelse (($fotos ?? []) as $foto)
+                        @php $dim = @getimagesize(public_path($foto)); $alta = $dim && $dim[1] > $dim[0]; @endphp
+                        <figure class="sw-gallery__item {{ $alta ? 'sw-gallery__item--alta' : '' }}">
+                            <img src="{{ asset($foto) }}" alt="Foto de {{ $nombre }}" loading="lazy">
+                        </figure>
+                    @empty
+                        <div class="sw-empty"><span>Fotos próximamente</span></div>
+                    @endforelse
+                </div>
+            </div>
+
+            {{-- Videos --}}
+            <div class="sw-tabpanel" id="tab-videos" role="tabpanel">
+                <div class="sw-videos">
+                    @foreach ($videos as $n)
+                        <figure class="sw-video-card">
+                            <video controls preload="none" playsinline poster="{{ asset('videos/ras-' . $n . '.jpg') }}">
+                                <source src="{{ asset('videos/ras-' . $n . '.mp4') }}" type="video/mp4">
+                            </video>
+                        </figure>
+                    @endforeach
+                </div>
+                <div class="sw-videos__mas">
+                    <a class="sw-btn sw-btn--navy" href="{{ $tiktok }}" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.7"/></svg>
+                        Síguenos en TikTok @realamericanschool
+                    </a>
+                </div>
             </div>
 
         </div>

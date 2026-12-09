@@ -152,6 +152,7 @@
                 <table class="table jp-table jp-students-table mb-0">
                     <thead>
                         <tr>
+                            <th style="width:34px;"><input type="checkbox" id="chkTodos" title="Seleccionar todos"></th>
                             <th>Acciones</th>
                             <th>Alumno</th>
                             <th>Documento</th>
@@ -187,8 +188,12 @@
                                 $nInc = $incidencias[$estudiante->id] ?? 0;
                             @endphp
                             <tr class="{{ $estCls === 'is-retirado' ? 'jp-row-alerta' : '' }}">
+                                <td><input type="checkbox" class="chk-alu" value="{{ $estudiante->id }}"></td>
                                 <td>
                                     <div class="jp-action-group">
+                                        <button type="button" class="jp-action-icon btn-cambiar-seccion" data-id="{{ $estudiante->id }}" title="Cambiar de sección" aria-label="Cambiar de sección">
+                                            <i data-feather="shuffle"></i>
+                                        </button>
                                         <a href="{{ route('secretaria.estudiantes.edit', $estudiante) }}"
                                             class="jp-action-icon is-edit" title="Editar ficha" aria-label="Editar ficha">
                                             <i data-feather="edit-2"></i>
@@ -244,7 +249,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="text-center text-muted">No hay estudiantes registrados.</td>
+                                <td colspan="10" class="text-center text-muted">No hay estudiantes registrados.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -291,6 +296,52 @@
             </div>
         </div>
     </div>
+
+    {{-- Barra de seleccion masiva --}}
+    <div id="barraMasiva" style="display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#0f1742;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.35);align-items:center;gap:14px;">
+        <span><b id="nSel">0</b> seleccionados</span>
+        <button type="button" class="btn btn-sm btn-light fw-bold btn-cambiar-seccion" data-masivo="1"><i data-feather="shuffle" style="width:14px;height:14px;"></i> Cambiar de sección</button>
+    </div>
+
+    <div class="modal fade" id="modalSeccion" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form method="POST" action="{{ route('secretaria.estudiantes.cambiar-seccion') }}" class="modal-content" id="formSeccion">
+                @csrf
+                <div class="modal-header"><h5 class="modal-title">Cambiar de sección</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <p class="text-muted" id="txtSeccion"></p>
+                    <label class="form-label fw-bold">Pasan a</label>
+                    <select name="seccion_id" class="form-select" required>
+                        <option value="">Elige grado y sección…</option>
+                        @foreach ($seccionesDestino->groupBy(fn ($s) => $s->grado->nivel) as $niv => $lista)
+                            <optgroup label="{{ $niv }}">@foreach ($lista as $s)<option value="{{ $s->id }}">{{ $s->grado->nombre }} "{{ $s->nombre }}"</option>@endforeach</optgroup>
+                        @endforeach
+                    </select>
+                    <small class="text-muted d-block mt-2">Se cambia la matrícula del año activo. El grado se ajusta según la sección elegida.</small>
+                    <div id="idsSeccion"></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary">Cambiar</button></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var todos = document.getElementById('chkTodos'), barra = document.getElementById('barraMasiva'), nSel = document.getElementById('nSel');
+            function marcados() { return Array.prototype.slice.call(document.querySelectorAll('.chk-alu:checked')).map(function (c) { return c.value; }); }
+            function refrescar() { var n = marcados().length; nSel.textContent = n; barra.style.display = n ? 'flex' : 'none'; }
+            if (todos) todos.addEventListener('change', function () { document.querySelectorAll('.chk-alu').forEach(function (c) { c.checked = todos.checked; }); refrescar(); });
+            document.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('chk-alu')) refrescar(); });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest && e.target.closest('.btn-cambiar-seccion'); if (!b) return;
+                var ids = b.dataset.masivo ? marcados() : [b.dataset.id];
+                if (!ids.length) return;
+                document.getElementById('idsSeccion').innerHTML = ids.map(function (i) { return '<input type="hidden" name="ids[]" value="' + i + '">'; }).join('');
+                document.getElementById('txtSeccion').textContent = ids.length === 1 ? 'Un alumno cambiará de sección.' : ids.length + ' alumnos cambiarán de sección.';
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalSeccion')).show();
+            });
+        })();
+    </script>
 
     <div class="modal fade jp-info-modal" id="estudianteCarnetModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">

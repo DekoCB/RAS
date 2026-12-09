@@ -364,11 +364,12 @@ class ProductoController extends Controller
             ->with('status', 'Venta registrada.');
     }
 
-    public function voucher(InventarioVenta $venta)
+    public function voucher(Request $request, InventarioVenta $venta)
     {
         $venta->load(['detalles.producto', 'estudiante', 'usuario']);
 
-        return view('secretaria.productos.voucher', compact('venta'));
+        // ?formato=80 abre el ticket de 80 mm para la ticketera
+        return view($request->input('formato') === '80' ? 'secretaria.productos.ticket' : 'secretaria.productos.voucher', compact('venta'));
     }
 
     private function generarVoucherCodigo(): string
