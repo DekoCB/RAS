@@ -327,7 +327,8 @@
                 ];
             @endphp
             <div class="sw-niveles">
-                @foreach ($ordenNiveles as $i => $nivel)
+                @foreach (['Secundaria', 'Inicial', 'Primaria'] as $nivel)
+                    @php $i = array_search($nivel, $ordenNiveles); @endphp
                     @php
                         $horario = $horariosNivel[$nivel] ?? null;
                         $info = $infoNivel[$nivel];
