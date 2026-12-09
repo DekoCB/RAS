@@ -182,7 +182,7 @@
 
     {{-- ══════════ Noticias y avisos ══════════ --}}
     @if (($noticias ?? collect())->isNotEmpty())
-        <section class="sw-section" id="noticias">
+        <section class="sw-section sw-noticias3d" id="noticias">
             <div class="sw-shell">
                 <div class="sw-section__head sw-reveal">
                     <span class="sw-eyebrow">Noticias y avisos</span>
@@ -190,27 +190,28 @@
                     <p>Admisión 2027, logros de nuestros estudiantes y actividades del colegio.</p>
                 </div>
 
-                <div class="sw-news">
-                    @foreach ($noticias as $i => $n)
-                        <article class="sw-news__card {{ $i === 0 ? 'sw-news__card--hero' : '' }} sw-reveal">
-                            <button type="button" class="sw-news__img" data-noticia="{{ $n->id }}" aria-label="Ver {{ $n->titulo }}">
-                                @if ($n->imagen_url)
-                                    <img src="{{ $n->imagen_url }}" alt="{{ $n->titulo }}" loading="lazy">
-                                @endif
-                                <span class="sw-news__cat">{{ $n->categoria }}</span>
-                            </button>
-                            <div class="sw-news__body">
-                                @if ($n->fecha)
-                                    <time datetime="{{ $n->fecha->toDateString() }}">{{ $n->fecha->locale('es')->isoFormat('D [de] MMMM, YYYY') }}</time>
-                                @endif
-                                <h3>{{ $n->titulo }}</h3>
-                                @if ($n->resumen)
-                                    <p>{{ $n->resumen }}</p>
-                                @endif
-                                <button type="button" class="sw-news__more" data-noticia="{{ $n->id }}">Ver más</button>
-                            </div>
-                        </article>
-                    @endforeach
+                <div class="sw-deck" id="swDeck" aria-label="Noticias del colegio">
+                    <div class="sw-deck__scene">
+                        <div class="sw-deck__stage">
+                            @foreach ($noticias as $n)
+                                <button type="button" class="sw-deck__card" data-noticia="{{ $n->id }}" aria-label="Ver {{ $n->titulo }}">
+                                    @if ($n->imagen_url)
+                                        <img src="{{ $n->imagen_url }}" alt="" loading="lazy" draggable="false">
+                                    @endif
+                                    <span class="sw-deck__info">
+                                        <span class="sw-news__cat">{{ $n->categoria }}</span>
+                                        @if ($n->fecha)<time datetime="{{ $n->fecha->toDateString() }}">{{ $n->fecha->locale('es')->isoFormat('D [de] MMMM, YYYY') }}</time>@endif
+                                        <strong>{{ $n->titulo }}</strong>
+                                    </span>
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                    <div class="sw-deck__ctrl">
+                        <button type="button" class="sw-deck__btn" data-deck="-1" aria-label="Noticia anterior">&larr;</button>
+                        <span class="sw-deck__hint">Pasa el mouse sobre una noticia para verla de frente</span>
+                        <button type="button" class="sw-deck__btn" data-deck="1" aria-label="Siguiente noticia">&rarr;</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -230,6 +231,53 @@
                 </div>
             </div>
         </div>
+        <script>
+            /* Mazo 3D de noticias: tarjetas apiladas en profundidad que avanzan solas; al pasar el mouse la tarjeta se endereza y se adelanta */
+            (function () {
+                var deck = document.getElementById('swDeck'); if (!deck) return;
+                var cards = [].slice.call(deck.querySelectorAll('.sw-deck__card')), n = cards.length; if (n < 2) { deck.classList.add('is-plano'); return; }
+                var stage = deck.querySelector('.sw-deck__stage'), scene = deck.querySelector('.sw-deck__scene');
+                var TILT = 7, YAW = -26, GAP = 170, VIS = Math.min(n, 5.4), SPEED = .14;
+                var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var off = 0, pend = 0, hov = -1, hovE = 0, flat = cards.map(function () { return 0; }), visible = true, last = 0, parar = false;
+                stage.style.transform = 'rotateX(' + TILT + 'deg) rotateY(' + YAW + 'deg)';
+
+                function pintar() {
+                    cards.forEach(function (c, i) {
+                        var t = (((i - off) % n) + n) % n;
+                        var vis = Math.max(0, Math.min(1, t / .3)) * Math.max(0, Math.min(1, (VIS - t) / 1.6));
+                        var f = flat[i], th = hov >= 0 ? (((hov - off) % n) + n) % n : 0;
+                        var push = hov >= 0 && i !== hov ? Math.sign(t - th) * 46 * hovE * Math.max(0, 1 - Math.abs(t - th) / 3) : 0;
+                        c.style.transform = 'translate3d(' + (t * 86 + push) + 'px,' + (-t * 16) + 'px,' + (-t * GAP + f * 150) + 'px) rotateY(' + (-YAW * f) + 'deg) rotateX(' + (-TILT * f) + 'deg) scale(' + (1 + .06 * f) + ')';
+                        c.style.opacity = (f > .02 ? Math.max(vis, f) : vis).toFixed(3);
+                        c.style.zIndex = f > .02 ? 999 : Math.round((n - t) * 10);
+                        c.style.pointerEvents = vis < .15 ? 'none' : 'auto';
+                        c.tabIndex = vis < .15 ? -1 : 0;
+                    });
+                }
+                function tick(now) {
+                    var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+                    if (visible && !document.hidden) {
+                        if (!rm && hov < 0 && !parar) off += SPEED * dt;
+                        if (Math.abs(pend) > .001) { var d = pend * Math.min(1, dt * 7); off += d; pend -= d; }
+                        var k = 1 - Math.pow(.001, dt);
+                        hovE += ((hov >= 0 ? 1 : 0) - hovE) * k;
+                        cards.forEach(function (c, i) { flat[i] += ((i === hov ? 1 : 0) - flat[i]) * k * .9; });
+                        pintar();
+                    }
+                    requestAnimationFrame(tick);
+                }
+                cards.forEach(function (c, i) {
+                    c.addEventListener('pointerenter', function () { hov = i; });
+                    c.addEventListener('pointerleave', function () { if (hov === i) hov = -1; });
+                    c.addEventListener('focus', function () { hov = i; });
+                    c.addEventListener('blur', function () { if (hov === i) hov = -1; });
+                });
+                deck.querySelectorAll('[data-deck]').forEach(function (b) { b.addEventListener('click', function () { pend += +b.dataset.deck; }); });
+                if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(scene);
+                off = 0.001; pintar(); requestAnimationFrame(tick);
+            })();
+        </script>
         <script>
             (function () {
                 var datos = {!! json_encode($noticias->mapWithKeys(fn ($n) => [$n->id => [
