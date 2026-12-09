@@ -19,6 +19,13 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
+    /** De la A a la Z por apellidos: los toma de la ficha de docente o de estudiante; si no hay, de las dos ultimas palabras del nombre. */
+    public function scopeOrdenApellidos($query)
+    {
+        return $query->orderByRaw("COALESCE((SELECT d.apellidos FROM docentes d WHERE d.user_id = users.id LIMIT 1), (SELECT e.apellidos FROM estudiantes e WHERE e.user_id = users.id LIMIT 1), SUBSTRING_INDEX(users.name, ' ', -2)) ASC")
+            ->orderBy('users.name');
+    }
+
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
 

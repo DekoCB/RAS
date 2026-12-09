@@ -676,6 +676,7 @@ class ReporteGlobalController extends Controller
             ->get();
 
         $deudasPendientes = Deuda::when($anioId, fn($q) => $q->where('anio_escolar_id', $anioId))
+            ->whereHas('matricula.estudiante', fn ($e) => $e->habilitados())
             ->where('estado', 'pendiente')
             ->sum('saldo');
 

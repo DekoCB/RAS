@@ -81,7 +81,7 @@ class IncidenciaController extends Controller
 
         $estudiantes = collect();
         if ($seccionId) {
-            $estudiantes = Estudiante::whereHas('matriculas', function ($query) use ($anioId, $periodoActivo, $seccionId) {
+            $estudiantes = Estudiante::habilitados()->whereHas('matriculas', function ($query) use ($anioId, $periodoActivo, $seccionId) {
                 $query->where('seccion_id', $seccionId);
                 if ($anioId) {
                     $query->where('anio_escolar_id', $anioId);

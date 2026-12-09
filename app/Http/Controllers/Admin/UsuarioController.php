@@ -29,7 +29,7 @@ class UsuarioController extends Controller
                         ->orWhere('dni', 'like', "%{$qDirector}%");
                 });
             })
-            ->orderByDesc('created_at')
+            ->ordenApellidos()
             ->paginate(10, ['*'], 'directores_page')
             ->appends($request->query());
 
@@ -42,7 +42,7 @@ class UsuarioController extends Controller
                         ->orWhere('dni', 'like', "%{$qSecretaria}%");
                 });
             })
-            ->orderByDesc('created_at')
+            ->ordenApellidos()
             ->paginate(10, ['*'], 'secretarias_page')
             ->appends($request->query());
 
@@ -55,7 +55,7 @@ class UsuarioController extends Controller
                         ->orWhere('dni', 'like', "%{$qDocente}%");
                 });
             })
-            ->orderByDesc('created_at')
+            ->ordenApellidos()
             ->paginate(10, ['*'], 'docentes_page')
             ->appends($request->query());
 
@@ -68,7 +68,7 @@ class UsuarioController extends Controller
                         ->orWhere('dni', 'like', "%{$qEstudiante}%");
                 });
             })
-            ->orderByDesc('created_at')
+            ->ordenApellidos()
             ->paginate(10, ['*'], 'estudiantes_page')
             ->appends($request->query());
 
@@ -81,7 +81,7 @@ class UsuarioController extends Controller
                         ->orWhere('dni', 'like', "%{$qAuxiliar}%");
                 });
             })
-            ->orderByDesc('created_at')
+            ->ordenApellidos()
             ->paginate(10, ['*'], 'auxiliares_page')
             ->appends($request->query());
 

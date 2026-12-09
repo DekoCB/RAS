@@ -55,10 +55,12 @@ class DashboardController extends Controller
             ->get();
 
         $deudasPendientesMonto = Deuda::when($anioId, fn($q) => $q->where('anio_escolar_id', $anioId))
+            ->whereHas('matricula.estudiante', fn ($e) => $e->habilitados())
             ->where('estado', 'pendiente')
             ->sum('saldo');
 
         $morososMes = Deuda::when($anioId, fn($q) => $q->where('anio_escolar_id', $anioId))
+            ->whereHas('matricula.estudiante', fn ($e) => $e->habilitados())
             ->where('estado', 'pendiente')
             ->whereNotNull('fecha_vencimiento')
             ->whereDate('fecha_vencimiento', '<=', Carbon::today())

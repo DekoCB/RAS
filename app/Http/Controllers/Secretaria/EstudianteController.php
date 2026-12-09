@@ -56,7 +56,10 @@ class EstudianteController extends Controller
             ->orderByDesc('id')
             ->limit(1);
 
+        $verInhabilitados = $request->input('estado') === 'inhabilitados';
+
         $baseQuery = Estudiante::with('apoderados')
+            ->when($verInhabilitados, fn ($q) => $q->where('estudiantes.estado', 'inactivo'), fn ($q) => $q->habilitados())
             ->addSelect(['ultima_matricula_estado' => $ultimaMatriculaEstado])
             ->withMax([
                 'matriculas as matriculas_max_created_at' => function ($query) use ($estadosMatriculaVisibles) {
@@ -105,8 +108,8 @@ class EstudianteController extends Controller
                     $mq->whereIn('estado', $estadosMatriculaVisibles)->where('seccion_id', $seccionId);
                 });
             })
-            ->orderByDesc('matriculas_max_created_at')
-            ->orderByDesc('created_at')
+            ->orderBy('apellidos')
+            ->orderBy('nombres')
             ->paginate(15)
             ->withQueryString();
 
@@ -142,8 +145,18 @@ class EstudianteController extends Controller
         return view('secretaria.estudiantes.index', compact(
             'estudiantes', 'nivel', 'conteosPorNivel',
             'grados', 'secciones', 'gradoId', 'seccionId',
-            'ultimas', 'usuarios', 'mensualidades', 'incidencias'
+            'ultimas', 'usuarios', 'mensualidades', 'incidencias', 'verInhabilitados'
         ));
+    }
+
+    /** Habilita o inhabilita al alumno: el inhabilitado deja de aparecer en deudas, notas, registros y demas reportes. */
+    public function cambiarEstado(Request $request, Estudiante $estudiante)
+    {
+        $nuevo = $estudiante->estado === 'inactivo' ? 'activo' : 'inactivo';
+        $estudiante->update(['estado' => $nuevo]);
+        \App\Services\AuditoriaService::log($request->user()->id, $nuevo === 'inactivo' ? 'inhabilitar_alumno' : 'habilitar_alumno', 'estudiantes', $estudiante->id, ['alumno' => $estudiante->apellidos . ' ' . $estudiante->nombres], $request);
+
+        return back()->with('status', $estudiante->apellidos . ' ' . $estudiante->nombres . ($nuevo === 'inactivo' ? ' fue inhabilitado y ya no sale en reportes.' : ' fue habilitado nuevamente.'));
     }
 
     /**

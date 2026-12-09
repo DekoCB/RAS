@@ -126,6 +126,7 @@
                                     </form>
                                 </td>
                                 <td class="text-end">
+                                    <a href="{{ route('admin-sistema.anios-escolares.promocion', $anio) }}" class="btn btn-sm btn-outline-secondary mb-1" title="Matricular en este año a los alumnos de otro año, pasando al siguiente grado">Promover alumnos</a>
                                     @if (!$anio->activo)
                                         <form method="POST"
                                             action="{{ route('admin-sistema.anios-escolares.activar', $anio) }}"

@@ -50,7 +50,7 @@ class HorarioEscolarController extends Controller
         if ($nivel) {
             $docentes = User::role('Docente')
                 ->whereHas('docente', fn($q) => $q->where('estado', 'activo'))
-                ->orderBy('name')->get();
+                ->ordenApellidos()->get();
             $anios = AnioEscolar::orderBy('nombre', 'desc')->get();
             $anioSeleccionado = $request->input('anio_escolar_id');
             $anio = $anios->firstWhere('id', (int) $anioSeleccionado)

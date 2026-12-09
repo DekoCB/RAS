@@ -35,7 +35,7 @@ class CredencialController extends Controller
         $usuarios = $this->consulta(self::TABS[$tab][2])
             ->with('roles')
             ->when($q !== '', fn ($query) => $query->where(fn ($s) => $s->where('name', 'like', "%{$q}%")->orWhere('dni', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%")))
-            ->orderBy('name')
+            ->ordenApellidos()
             ->paginate(12)
             ->withQueryString();
 

@@ -186,7 +186,7 @@ class NotaController extends Controller
         $bloqueado = false;
 
         if ($anioId && $periodoAcademicoId && $seccionId && $cursoId && $periodo) {
-            $estudiantes = Estudiante::whereHas('matriculas', function ($query) use ($anioId, $periodoAcademicoId, $seccionId) {
+            $estudiantes = Estudiante::habilitados()->whereHas('matriculas', function ($query) use ($anioId, $periodoAcademicoId, $seccionId) {
                 $query->where('anio_escolar_id', $anioId)
                     ->where('periodo_academico_id', $periodoAcademicoId)
                     ->where('seccion_id', $seccionId);

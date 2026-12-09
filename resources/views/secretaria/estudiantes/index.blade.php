@@ -103,6 +103,11 @@
                             <i data-feather="printer" style="width:14px;height:14px;"></i>
                             Imprimir carnets
                         </a>
+                        <a href="{{ route('secretaria.estudiantes.index', array_filter(['nivel' => $nivel ?: null, 'estado' => ($verInhabilitados ?? false) ? null : 'inhabilitados'])) }}"
+                           class="btn {{ ($verInhabilitados ?? false) ? 'btn-dark' : 'btn-light' }} rounded-pill px-3 d-flex align-items-center gap-1 small fw-bold text-nowrap flex-shrink-0" style="min-height:44px;">
+                            <i data-feather="user-x" style="width:14px;height:14px;"></i>
+                            {{ ($verInhabilitados ?? false) ? 'Ver habilitados' : 'Inhabilitados' }}
+                        </a>
                         @if(request()->hasAny(['q', 'grado_id', 'seccion_id']))
                             <a href="{{ route('secretaria.estudiantes.index', array_filter(['nivel' => $nivel ?: null])) }}"
                                class="btn btn-light rounded-pill px-3 d-flex align-items-center gap-1 small fw-bold">
@@ -212,6 +217,13 @@
                                             title="Incidencias{{ $nInc ? ' (' . $nInc . ')' : '' }}" aria-label="Incidencias">
                                             <i data-feather="alert-triangle"></i>@if ($nInc)<span class="jp-inc-count">{{ $nInc }}</span>@endif
                                         </button>
+                                        <form method="POST" action="{{ route('secretaria.estudiantes.estado', $estudiante) }}" class="d-inline"
+                                              onsubmit="return confirm('{{ ($verInhabilitados ?? false) ? '¿Habilitar nuevamente a este alumno?' : '¿Inhabilitar a este alumno? Dejará de aparecer en deudas, notas y reportes.' }}')">
+                                            @csrf
+                                            <button type="submit" class="jp-action-icon" title="{{ ($verInhabilitados ?? false) ? 'Habilitar alumno' : 'Inhabilitar alumno' }}" aria-label="Cambiar estado">
+                                                <i data-feather="{{ ($verInhabilitados ?? false) ? 'user-check' : 'user-x' }}"></i>
+                                            </button>
+                                        </form>
                                         <button type="button"
                                             class="jp-action-icon is-delete btn-eliminar-estudiante"
                                             title="Eliminar" aria-label="Eliminar"

@@ -118,7 +118,7 @@ class DocenteCursoController extends Controller
 
         $docentes = User::role('Docente')
             ->whereHas('docente', fn($q) => $q->where('estado', 'activo'))
-            ->orderBy('name')->get();
+            ->ordenApellidos()->get();
 
         return view('director.docentes.asignaciones', compact(
             'anios',

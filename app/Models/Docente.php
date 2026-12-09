@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Docente extends Model
 {
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new \App\Models\Scopes\OrdenApellidosScope());
+    }
+
     protected $guarded = [];
 
     public function user(): BelongsTo

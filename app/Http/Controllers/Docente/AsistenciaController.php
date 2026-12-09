@@ -87,7 +87,7 @@ class AsistenciaController extends Controller
                     ? PeriodoAcademico::actualParaAnio($anio->id, $fechaSeleccionada)
                     : null;
 
-                $estudiantes = Estudiante::whereHas('matriculas', function ($query) use ($seccionId, $anio, $periodoAcademico) {
+                $estudiantes = Estudiante::habilitados()->whereHas('matriculas', function ($query) use ($seccionId, $anio, $periodoAcademico) {
                     $query->where('seccion_id', $seccionId);
                     if ($anio) {
                         $query->where('anio_escolar_id', $anio->id);

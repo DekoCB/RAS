@@ -34,13 +34,13 @@ class PersonalController extends Controller
         $docentes = $applySearch(
             User::with(['roles', 'docente'])
                 ->whereHas('roles', fn($q) => $q->where('name', 'Docente'))
-                ->orderByDesc('created_at')
+                ->ordenApellidos()
         )->paginate(10, ['*'], 'pag_doc')->withQueryString();
 
         $secretarias = $applySearch(
             User::with('roles')
                 ->whereHas('roles', fn($q) => $q->where('name', 'Secretaria'))
-                ->orderByDesc('created_at')
+                ->ordenApellidos()
         )->paginate(10, ['*'], 'pag_sec')->withQueryString();
 
         $apoyo = Docente::whereNull('user_id')->orderBy('apellidos')->orderBy('nombres')->get();

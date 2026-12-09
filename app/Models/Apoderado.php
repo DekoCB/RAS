@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Apoderado extends Model
 {
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new \App\Models\Scopes\OrdenApellidosScope());
+    }
+
     protected $guarded = [];
 
     public function user(): BelongsTo

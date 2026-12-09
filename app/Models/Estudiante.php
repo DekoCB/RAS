@@ -9,6 +9,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Estudiante extends Model
 {
+    /** Alumnos habilitados: los inhabilitados no salen en reportes de deudas, notas ni listas. */
+    public function scopeHabilitados($query)
+    {
+        return $query->where(fn ($q) => $q->whereNull('estudiantes.estado')->orWhere('estudiantes.estado', '!=', 'inactivo'));
+    }
+
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new \App\Models\Scopes\OrdenApellidosScope());
+    }
+
     protected $guarded = [];
 
     /** @return BelongsTo<User, self> */

@@ -158,6 +158,8 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         Route::post('anios-escolares', [AdminAnioEscolarController::class, 'store'])->name('anios-escolares.store');
         Route::post('anios-escolares/{anioEscolar}/activar', [AdminAnioEscolarController::class, 'activar'])
             ->name('anios-escolares.activar');
+        Route::get('anios-escolares/{anioEscolar}/promocion', [\App\Http\Controllers\Admin\PromocionController::class, 'index'])->name('anios-escolares.promocion');
+        Route::post('anios-escolares/{anioEscolar}/promocion', [\App\Http\Controllers\Admin\PromocionController::class, 'promover'])->name('anios-escolares.promover');
         Route::post('anios-escolares/{anioEscolar}/admision', [AdminAnioEscolarController::class, 'campanaAdmision'])
             ->name('anios-escolares.admision');
         Route::get('gestionar-secciones', [MatriculaController::class, 'directorSecciones'])->name('gestionar-secciones.index');
@@ -391,6 +393,8 @@ Route::middleware(['auth', 'role:Secretaria|SuperAdmin', 'cleanup.matricula.draf
             ->name('estudiantes.pagos');
         Route::get('estudiantes/{estudiante}/carnet', [EstudianteController::class, 'carnet'])
             ->name('estudiantes.carnet');
+        Route::post('estudiantes/{estudiante}/estado', [EstudianteController::class, 'cambiarEstado'])
+            ->name('estudiantes.estado');
         Route::get('estudiantes/{estudiante}/info', [EstudianteController::class, 'info'])
             ->name('estudiantes.info');
         Route::get('estudiantes/{estudiante}/incidencias', [EstudianteController::class, 'incidencias'])

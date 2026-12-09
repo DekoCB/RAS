@@ -131,7 +131,7 @@ class AnioEscolarController extends Controller
 
         return redirect()
             ->route('admin-sistema.anios-escolares.index')
-            ->with('status', 'Ano escolar activado.');
+            ->with('status', 'Año escolar activado. Si aún no pasaste a los alumnos al siguiente grado, usa «Promover alumnos» en este año.');
     }
 
     /**
