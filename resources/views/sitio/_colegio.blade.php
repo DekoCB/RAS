@@ -305,7 +305,7 @@
     </section>
 
     {{-- ══════════ Niveles ══════════ --}}
-    <section class="sw-section" id="niveles" style="background:#fff;border-block:1px solid var(--sw-line);">
+    <section class="sw-section sw-escena" id="niveles" style="background-image:url('{{ asset('images/niveles/colegio-fondo.webp') }}');">
         <div class="sw-shell">
             <div class="sw-section__head sw-reveal">
                 <span class="sw-eyebrow">Niveles educativos</span>
@@ -315,13 +315,13 @@
 
             @php
                 $infoNivel = [
-                    'Inicial' => ['rango' => '3 a 5 años', 'color' => '#fc0000', 'grados' => ['3 años', '4 años', '5 años'],
+                    'Inicial' => ['rango' => '3 a 5 años', 'color' => '#fc0000', 'foto' => 'inicial', 'grados' => ['3 años', '4 años', '5 años'],
                         'areas' => ['Personal social', 'Comunicación', 'Razonamiento', 'Inglés', 'Computación', 'Educación física', 'Grafomotricidad'],
                         'icono' => '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M9 3.5 12 1l3 2.5"/>'],
-                    'Primaria' => ['rango' => '1.º a 6.º grado', 'color' => '#d99a1b', 'grados' => ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
+                    'Primaria' => ['rango' => '1.º a 6.º grado', 'color' => '#0b1644', 'claro' => true, 'foto' => 'primaria', 'grados' => ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
                         'areas' => ['Comunicación', 'Matemática', 'Ciencia y Tecnología', 'Inglés', 'Computación', 'Arte', 'Educación física', 'Religión'],
                         'icono' => '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'],
-                    'Secundaria' => ['rango' => '1.º a 5.º año', 'color' => '#2a3a8c', 'grados' => ['1.º', '2.º', '3.º', '4.º', '5.º'],
+                    'Secundaria' => ['rango' => '1.º a 5.º año', 'color' => '#0b1644', 'foto' => 'secundaria', 'grados' => ['1.º', '2.º', '3.º', '4.º', '5.º'],
                         'areas' => ['Álgebra', 'Geometría', 'Trigonometría', 'Física', 'Química', 'Inglés', 'Computación', 'Psicología'],
                         'icono' => '<path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'],
                 ];
@@ -333,7 +333,11 @@
                         $info = $infoNivel[$nivel];
                         $consulta = $wa ? 'https://wa.me/51' . $wa . '?text=' . rawurlencode('Hola, quisiera información sobre ' . $nivel . ' 2027 en ' . $nombre) : null;
                     @endphp
-                    <article class="sw-niv sw-reveal" style="--niv: {{ $info['color'] }}" data-n="{{ sprintf('%02d', $i + 1) }}">
+                    <article class="sw-niv sw-reveal {{ ($info['claro'] ?? false) ? 'sw-niv--claro' : '' }}" style="--niv: {{ $info['color'] }}" data-n="{{ sprintf('%02d', $i + 1) }}">
+                        <figure class="sw-niv__foto">
+                            <img src="{{ asset('images/niveles/' . $info['foto'] . '.webp') }}" alt="Estudiante de {{ $nivel }}" loading="lazy">
+                        </figure>
+                        <div class="sw-niv__card">
                         <header class="sw-niv__head">
                             <span class="sw-niv__icono">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $info['icono'] !!}</svg>
@@ -370,6 +374,7 @@
                                 <a href="{{ $consulta }}" target="_blank" rel="noopener">Quiero información de {{ $nivel }} <span aria-hidden="true">→</span></a>
                             </footer>
                         @endif
+                        </div>
                     </article>
                 @endforeach
             </div>
