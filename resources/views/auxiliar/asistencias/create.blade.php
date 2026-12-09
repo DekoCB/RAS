@@ -83,10 +83,15 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-lg-3">
-                        <label class="form-label">Fecha</label>
+                    <div class="col-lg-2">
+                        <label class="form-label">Desde</label>
                         <input type="date" name="fecha" class="form-control"
                             value="{{ old('fecha', $fechaSeleccionada) }}">
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="form-label">Hasta <small class="text-muted">(opcional)</small></label>
+                        <input type="date" name="fecha_hasta" class="form-control"
+                            value="{{ old('fecha_hasta', $fechaHasta) }}">
                     </div>
                     <div class="col-lg-2">
                         <label class="form-label">A&ntilde;o escolar</label>
@@ -118,13 +123,16 @@
             <input type="hidden" name="anio_escolar_id" value="{{ $anio?->id }}">
             <input type="hidden" name="seccion_id" value="{{ $seccion->id }}">
             <input type="hidden" name="fecha" value="{{ old('fecha', $fechaSeleccionada) }}">
+            <input type="hidden" name="fecha_hasta" value="{{ old('fecha_hasta', $fechaHasta) }}">
 
             <div class="card jp-soft-card mt-3">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                         <div>
                             <h6 class="mb-1">Estudiantes de {{ $seccion->grado->nombre }} - {{ $seccion->nombre }}</h6>
-                            <p class="text-muted mb-0">Haz clic en el c&iacute;rculo para cambiar el estado.</p>
+                            <p class="text-muted mb-0">Haz clic en el c&iacute;rculo para cambiar el estado.
+                                @if ($fechaHasta && $fechaHasta !== $fechaSeleccionada) Se aplicar&aacute; a todos los d&iacute;as h&aacute;biles del {{ \Carbon\Carbon::parse($fechaSeleccionada)->format('d/m/Y') }} al {{ \Carbon\Carbon::parse($fechaHasta)->format('d/m/Y') }}.
+                                @elseif (count($existentes)) Ya hay asistencia registrada este d&iacute;a: puedes corregirla y guardar.@endif</p>
                         </div>
                         <div class="d-flex align-items-center gap-3 small">
                             <span class="d-flex align-items-center gap-1">
@@ -165,9 +173,9 @@
                                             <input type="hidden" name="asistencias[{{ $index }}][estudiante_id]"
                                                 value="{{ $estudiante->id }}">
                                             <input type="hidden" name="asistencias[{{ $index }}][estado]"
-                                                id="estado-{{ $index }}" value="presente">
+                                                id="estado-{{ $index }}" value="{{ $existentes[$estudiante->id] ?? 'presente' }}">
                                             <button type="button" class="btn btn-icon rounded-circle asistencia-toggle"
-                                                data-index="{{ $index }}" data-state="presente"
+                                                data-index="{{ $index }}" data-state="{{ $existentes[$estudiante->id] ?? 'presente' }}"
                                                 style="width:42px;height:42px;transition:all .2s;">
                                                 <i data-feather="check"></i>
                                             </button>
@@ -208,7 +216,7 @@
             }
 
             document.querySelectorAll('.asistencia-toggle').forEach(btn => {
-                updateButtonVisuals(btn, 'presente');
+                updateButtonVisuals(btn, btn.dataset.state);
                 btn.addEventListener('click', function () {
                     const index = this.dataset.index;
                     const currentState = this.dataset.state;

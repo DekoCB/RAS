@@ -195,6 +195,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     <label class="form-label fw-semibold" for="justMotivo">Motivo</label>
                     <textarea id="justMotivo" name="justificacion_motivo" rows="4" class="form-control" minlength="10" maxlength="1000" required
                         placeholder="Explica por qué no asististe o llegaste tarde (mínimo 10 caracteres)."></textarea>
+                    <label class="form-label fw-semibold mt-3" for="justDestino">Dirigir a</label>
+                    <select id="justDestino" name="justificacion_destinatario_id" class="form-select">
+                        <option value="">Cualquiera del personal (auxiliar, secretaría o dirección)</option>
+                        @foreach ($destinatarios as $rol => $lista)
+                            <optgroup label="{{ $rol === 'Docente' ? 'Docentes' : ($rol === 'Auxiliar' ? 'Auxiliares' : ($rol === 'Secretaria' ? 'Secretaría' : 'Dirección')) }}">
+                                @foreach ($lista as $u)<option value="{{ $u->id }}">{{ $u->name }}</option>@endforeach
+                            </optgroup>
+                        @endforeach
+                    </select>
                     <label class="form-label fw-semibold mt-3" for="justArchivo">Documento de sustento <small class="text-muted">(opcional: certificado médico, constancia…)</small></label>
                     <input id="justArchivo" type="file" name="justificacion_archivo" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.webp">
                 </div>

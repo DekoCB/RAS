@@ -228,10 +228,24 @@
                                                 data-doc-especialidad="{{ $usuario->docente?->especialidad }}"
                                                 data-doc-tipo-contrato="{{ $usuario->docente?->tipo_contrato }}"
                                                 data-doc-fecha-ingreso="{{ $usuario->docente?->fecha_ingreso ? \Illuminate\Support\Carbon::parse($usuario->docente->fecha_ingreso)->format('Y-m-d') : '' }}"
-                                                data-doc-estado="{{ $usuario->docente?->estado }}">
+                                                data-doc-estado="{{ $usuario->docente?->estado }}"
+                                                data-doc-sueldo="{{ $usuario->docente?->sueldo }}"
+                                                data-doc-cuenta="{{ $usuario->docente?->cuenta }}"
+                                                data-doc-afp="{{ $usuario->docente?->afp }}"
+                                                data-doc-seguro="{{ $usuario->docente?->seguro }}"
+                                                data-doc-fecha-planilla="{{ $usuario->docente?->fecha_planilla ? \Illuminate\Support\Carbon::parse($usuario->docente->fecha_planilla)->format('Y-m-d') : '' }}"
+                                                data-doc-fecha-cese="{{ $usuario->docente?->fecha_cese ? \Illuminate\Support\Carbon::parse($usuario->docente->fecha_cese)->format('Y-m-d') : '' }}"
+                                                data-doc-motivo-cese="{{ $usuario->docente?->motivo_cese }}"
+                                                data-doc-observacion="{{ $usuario->docente?->observacion }}"
+                                                data-doc-carnet="{{ $usuario->docente?->carnet_codigo ?? $usuario->carnet_codigo }}"
+                                                data-ficha-url="{{ route('director.personal.ficha', $usuario) }}"
+                                                data-pagos-url="{{ route('director.personal.pagos', $usuario) }}"
+                                                data-asist-url="{{ route('director.personal.asistencias', $usuario) }}">
                                             <i data-feather="eye"></i>
                                             Ver / Editar
                                         </button>
+                                        <a href="{{ route('director.personal.ficha', $usuario) }}" class="usr-action-btn" style="text-decoration:none;" title="Ficha laboral"><i data-feather="file-text"></i> Ficha</a>
+                                        <a href="{{ route('director.personal.pagos', $usuario) }}" class="usr-action-btn" style="text-decoration:none;" title="Pagos y adelantos del personal"><i data-feather="dollar-sign"></i> Pagos</a>
                                         @if ($activeTab === 'docentes')
                                             @if ($esDocenteInactivo)
                                                 <button type="button"
@@ -564,8 +578,23 @@
                                 </select>
                             </div>
                         </div>
+
+                        <div class="usr-section-label mt-3"><i data-feather="briefcase"></i> Datos laborales y planilla</div>
+                        <div class="row g-3">
+                            <div class="col-md-3"><label class="form-label">Sueldo mensual (S/)</label><input type="number" step="0.01" min="0" name="sueldo" id="editDocenteSueldo" class="form-control"></div>
+                            <div class="col-md-3"><label class="form-label">Cuenta</label><input type="text" name="cuenta" id="editDocenteCuenta" class="form-control" maxlength="40"></div>
+                            <div class="col-md-3"><label class="form-label">AFP</label><input type="text" name="afp" id="editDocenteAfp" class="form-control" maxlength="60"></div>
+                            <div class="col-md-3"><label class="form-label">Seguro</label><input type="text" name="seguro" id="editDocenteSeguro" class="form-control" maxlength="60"></div>
+                            <div class="col-md-3"><label class="form-label">Fecha de planilla</label><input type="date" name="fecha_planilla" id="editDocenteFechaPlanilla" class="form-control"></div>
+                            <div class="col-md-3"><label class="form-label">Código de tarjeta</label><input type="text" id="editDocenteCarnet" class="form-control" readonly></div>
+                            <div class="col-md-3"><label class="form-label">Fecha de cese</label><input type="date" name="fecha_cese" id="editDocenteFechaCese" class="form-control"></div>
+                            <div class="col-md-3"><label class="form-label">Motivo de cese</label><input type="text" name="motivo_cese" id="editDocenteMotivoCese" class="form-control" maxlength="255"></div>
+                            <div class="col-12"><label class="form-label">Observación</label><textarea name="observacion" id="editDocenteObservacion" rows="2" class="form-control" maxlength="1500"></textarea></div>
+                        </div>
                     </div>
                     <div class="modal-footer d-flex gap-2 justify-content-end">
+                        <a href="#" id="editDocenteFicha" class="usr-modal-cancel" style="text-decoration:none"><i data-feather="file-text"></i> Ficha completa</a>
+                        <a href="#" id="editDocentePagos" class="usr-modal-cancel" style="text-decoration:none"><i data-feather="dollar-sign"></i> Pagos</a>
                         <button type="button" class="usr-modal-cancel" data-bs-dismiss="modal">
                             <i data-feather="x"></i> Cancelar
                         </button>
@@ -834,6 +863,15 @@
             if (tipoContratoInput) tipoContratoInput.value = trigger.getAttribute('data-doc-tipo-contrato') || '';
             if (fechaIngresoInput) fechaIngresoInput.value = trigger.getAttribute('data-doc-fecha-ingreso') || '';
             if (estadoInput) estadoInput.value = trigger.getAttribute('data-doc-estado') || 'activo';
+            [['editDocenteSueldo', 'sueldo'], ['editDocenteCuenta', 'cuenta'], ['editDocenteAfp', 'afp'], ['editDocenteSeguro', 'seguro'],
+             ['editDocenteFechaPlanilla', 'fecha-planilla'], ['editDocenteFechaCese', 'fecha-cese'], ['editDocenteMotivoCese', 'motivo-cese'],
+             ['editDocenteObservacion', 'observacion'], ['editDocenteCarnet', 'carnet']].forEach(function (par) {
+                const el = document.getElementById(par[0]);
+                if (el) el.value = trigger.getAttribute('data-doc-' + par[1]) || '';
+            });
+            const lf = document.getElementById('editDocenteFicha'), lp = document.getElementById('editDocentePagos');
+            if (lf) lf.href = trigger.getAttribute('data-ficha-url') || '#';
+            if (lp) lp.href = trigger.getAttribute('data-pagos-url') || '#';
 
             if (generarPasswordInput) {
                 generarPasswordInput.checked = false;

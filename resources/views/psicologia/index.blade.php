@@ -166,7 +166,10 @@
                             <td>{{ $a->proxima_cita?->format('d/m/Y') ?: '--' }}</td>
                             <td class="text-end">
                                 @can('psicologia.gestionar')
-                                    <form method="POST" action="{{ route('psicologia.destroy', $a) }}"
+                                    <button type="button" class="btn btn-sm btn-outline-primary me-1 js-editar-atencion"
+                                            data-url="{{ route('psicologia.update', $a) }}"
+                                            data-atencion="{{ json_encode(['area' => $a->area, 'estudiante_id' => $a->estudiante_id, 'fecha' => $a->fecha?->toDateString(), 'estado' => $a->estado, 'motivo' => $a->motivo, 'responsable' => $a->responsable, 'proxima_cita' => $a->proxima_cita?->toDateString(), 'observacion' => $a->observacion, 'acuerdos' => $a->acuerdos, 'confidencial' => (bool) $a->confidencial], JSON_UNESCAPED_UNICODE) }}">Editar</button>
+                                    <form method="POST" action="{{ route('psicologia.destroy', $a) }}" class="d-inline"
                                           onsubmit="return confirm('Eliminar esta atencion?')">
                                         @csrf
                                         @method('DELETE')
@@ -186,4 +189,52 @@
             <div class="mod-card__body">{{ $atenciones->links() }}</div>
         @endif
     </div>
+
+    @can('psicologia.gestionar')
+        <div class="modal fade mod-modal" id="editar-atencion" tabindex="-1" aria-labelledby="editar-atencion-titulo" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div><h5 id="editar-atencion-titulo">Editar atencion</h5><small>Cambia los datos o el estado: abierta, en seguimiento o cerrada.</small></div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form method="POST" action="#" id="form-editar-atencion" class="mod-form row g-3">
+                            @csrf
+                            @method('PUT')
+                            <div class="col-md-4"><label>Area</label>
+                                <select name="area" class="form-select" required>@foreach ($areas as $clave => $etiqueta)<option value="{{ $clave }}">{{ $etiqueta }}</option>@endforeach</select></div>
+                            <div class="col-md-4"><label>Estudiante (opcional)</label>
+                                <select name="estudiante_id" class="form-select"><option value="">No aplica</option>@foreach ($estudiantes as $e)<option value="{{ $e->id }}">{{ $e->apellidos }}, {{ $e->nombres }}</option>@endforeach</select></div>
+                            <div class="col-md-2"><label>Fecha</label><input type="date" name="fecha" class="form-control" required></div>
+                            <div class="col-md-2"><label>Estado</label>
+                                <select name="estado" class="form-select" required>@foreach ($estados as $clave => $etiqueta)<option value="{{ $clave }}">{{ $etiqueta }}</option>@endforeach</select></div>
+                            <div class="col-md-6"><label>Motivo</label><input type="text" name="motivo" class="form-control" required maxlength="200"></div>
+                            <div class="col-md-3"><label>Responsable</label><input type="text" name="responsable" class="form-control"></div>
+                            <div class="col-md-3"><label>Proxima cita</label><input type="date" name="proxima_cita" class="form-control"></div>
+                            <div class="col-md-6"><label>Observacion</label><textarea name="observacion" class="form-control" rows="3"></textarea></div>
+                            <div class="col-md-6"><label>Acuerdos</label><textarea name="acuerdos" class="form-control" rows="3"></textarea></div>
+                            <div class="col-12 mod-form__pie">
+                                <label class="d-inline-flex align-items-center gap-2 mod-form__extra"><input type="checkbox" name="confidencial" value="1"> Confidencial</label>
+                                <button type="button" class="mod-btn-cancelar" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="mod-btn">Guardar cambios</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('.js-editar-atencion'); if (!b) return;
+                var d = JSON.parse(b.dataset.atencion), f = document.getElementById('form-editar-atencion');
+                f.action = b.dataset.url;
+                Object.keys(d).forEach(function (k) {
+                    var c = f.elements[k]; if (!c) return;
+                    if (c.type === 'checkbox') c.checked = !!d[k]; else c.value = d[k] == null ? '' : d[k];
+                });
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('editar-atencion')).show();
+            });
+        </script>
+    @endcan
 @endsection

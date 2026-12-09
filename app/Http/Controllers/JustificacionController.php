@@ -23,14 +23,14 @@ class JustificacionController extends Controller
             ->whereNotNull('justificacion_estado')
             ->when(in_array($estado, ['pendiente', 'aprobada', 'rechazada'], true), fn ($q) => $q->where('justificacion_estado', $estado))
             ->when(!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar']),
-                fn ($q) => $q->whereIn('seccion_id', AlcanceDocente::seccionIds($user)))
+                fn ($q) => $q->where(fn ($w) => $w->whereIn('seccion_id', AlcanceDocente::seccionIds($user))->orWhere('justificacion_destinatario_id', $user->id)))
             ->orderByDesc('justificacion_solicitada_at');
 
         $justificaciones = $query->paginate(15)->withQueryString();
 
         $pendientes = Asistencia::where('justificacion_estado', 'pendiente')
             ->when(!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar']),
-                fn ($q) => $q->whereIn('seccion_id', AlcanceDocente::seccionIds($user)))
+                fn ($q) => $q->where(fn ($w) => $w->whereIn('seccion_id', AlcanceDocente::seccionIds($user))->orWhere('justificacion_destinatario_id', $user->id)))
             ->count();
 
         return view('justificaciones.index', [
@@ -44,7 +44,7 @@ class JustificacionController extends Controller
     public function resolver(Request $request, Asistencia $asistencia)
     {
         $user = $request->user();
-        if (!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar'])) {
+        if (!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar']) && $asistencia->justificacion_destinatario_id !== $user->id) {
             AlcanceDocente::autorizarSeccion($user, $asistencia->seccion_id);
         }
 

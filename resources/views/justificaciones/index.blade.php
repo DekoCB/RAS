@@ -55,6 +55,7 @@
                 <span class="jf-pill" style="--c:#1d2a7a">{{ $j->estadoNormalizado() === 'tarde' ? 'Tardanza' : 'Inasistencia' }}</span>
                 <span class="jf-pill" style="--c: {{ $color }}">{{ ucfirst($j->justificacion_estado) }}</span>
             </div>
+            <div class="small text-muted mb-1">Dirigida a: <strong>{{ $j->justificacion_destinatario_id ? (\App\Models\User::find($j->justificacion_destinatario_id)?->name ?? '—') : 'Cualquiera del personal' }}</strong></div>
             <div class="jf-motivo">{{ $j->justificacion_motivo }}</div>
             @if ($j->justificacion_archivo)
                 <a href="{{ route('justificaciones.archivo', $j) }}" target="_blank" class="small">Ver documento adjunto</a>

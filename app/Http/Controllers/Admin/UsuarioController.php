@@ -214,6 +214,14 @@ class UsuarioController extends Controller
                 'tipo_contrato' => ['nullable', 'in:Nombrado,Contratado,Suplente'],
                 'fecha_ingreso' => ['nullable', 'date'],
                 'estado_docente' => ['nullable', 'in:activo,inactivo'],
+                'sueldo' => ['nullable', 'numeric', 'min:0', 'max:999999'],
+                'cuenta' => ['nullable', 'string', 'max:40'],
+                'afp' => ['nullable', 'string', 'max:60'],
+                'seguro' => ['nullable', 'string', 'max:60'],
+                'fecha_planilla' => ['nullable', 'date'],
+                'fecha_cese' => ['nullable', 'date'],
+                'motivo_cese' => ['nullable', 'string', 'max:255'],
+                'observacion' => ['nullable', 'string', 'max:1500'],
             ]);
 
             $data['name'] = trim($docenteData['nombres'] . ' ' . $docenteData['apellidos']);
@@ -257,6 +265,14 @@ class UsuarioController extends Controller
                     'tipo_contrato' => $docenteData['tipo_contrato'] ?? null,
                     'fecha_ingreso' => $docenteData['fecha_ingreso'] ?? null,
                     'estado' => $docenteData['estado_docente'] ?? 'activo',
+                    'sueldo' => $docenteData['sueldo'] ?? 0,
+                    'cuenta' => $docenteData['cuenta'] ?? null,
+                    'afp' => $docenteData['afp'] ?? null,
+                    'seguro' => $docenteData['seguro'] ?? null,
+                    'fecha_planilla' => $docenteData['fecha_planilla'] ?? null,
+                    'fecha_cese' => $docenteData['fecha_cese'] ?? null,
+                    'motivo_cese' => $docenteData['motivo_cese'] ?? null,
+                    'observacion' => $docenteData['observacion'] ?? null,
                 ]
             );
         }

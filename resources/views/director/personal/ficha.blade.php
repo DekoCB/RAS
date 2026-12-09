@@ -33,7 +33,7 @@
             <div class="row g-3">
                 <div class="col-md-3">
                     <label class="form-label">Tipo</label>
-                    <input class="form-control" value="{{ $esAuxiliar ? 'AUXILIAR' : 'PROFESOR(A)' }}" disabled>
+                    <input class="form-control" value="{{ $tipoEtiqueta }}" disabled>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Documento</label>

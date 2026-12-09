@@ -999,6 +999,18 @@ Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria|Docente|Auxiliar
         Route::get('alumnos', [\App\Http\Controllers\MatrizAsistenciaController::class, 'alumnos'])->name('alumnos');
     });
 
+// Grupos de WhatsApp: SuperAdmin y Director los administran; alumnos y docentes ven los suyos.
+Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria|Docente|Auxiliar|Estudiante|CoordinadorGeneral|CoordinadorNivel|CoordinadorAcademico'])
+    ->prefix('grupos-whatsapp')
+    ->name('grupos-whatsapp.')
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\GrupoWhatsappController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\GrupoWhatsappController::class, 'store'])->name('store');
+        Route::post('generar', [\App\Http\Controllers\GrupoWhatsappController::class, 'generar'])->name('generar');
+        Route::put('{grupo}', [\App\Http\Controllers\GrupoWhatsappController::class, 'update'])->name('update');
+        Route::delete('{grupo}', [\App\Http\Controllers\GrupoWhatsappController::class, 'destroy'])->name('destroy');
+    });
+
 // Gestion de archivos (institucionales, UGEL, para imprimir) y SIAGIE.
 Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria|Docente|Auxiliar'])
     ->prefix('gestion-archivos')

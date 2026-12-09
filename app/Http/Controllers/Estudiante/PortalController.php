@@ -201,6 +201,7 @@ class PortalController extends Controller
         $data = $request->validate([
             'justificacion_motivo' => ['required', 'string', 'min:10', 'max:1000'],
             'justificacion_archivo' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
+            'justificacion_destinatario_id' => ['nullable', 'exists:users,id'],
         ], [
             'justificacion_motivo.required' => 'Cuéntanos el motivo de la ' . ($asistencia->estadoNormalizado() === 'tarde' ? 'tardanza' : 'inasistencia') . '.',
             'justificacion_motivo.min' => 'El motivo debe tener al menos 10 caracteres.',
@@ -213,9 +214,10 @@ class PortalController extends Controller
                 ? $request->file('justificacion_archivo')->store('justificaciones', 'public')
                 : $asistencia->justificacion_archivo,
             'justificacion_solicitada_at' => now(),
+            'justificacion_destinatario_id' => $data['justificacion_destinatario_id'] ?? null,
             'justificacion_respuesta'     => null,
         ]);
 
-        return back()->with('status', 'Tu justificación fue enviada. Será revisada por el docente o el auxiliar.');
+        return back()->with('status', 'Tu justificación fue enviada. Será revisada por la persona a quien la dirigiste o por el personal del colegio.');
     }
 }

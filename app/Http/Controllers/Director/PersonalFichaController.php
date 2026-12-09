@@ -108,6 +108,7 @@ class PersonalFichaController extends Controller
             'user' => $user,
             'docente' => $docente,
             'esAuxiliar' => $user->hasRole('Auxiliar'),
+            'tipoEtiqueta' => strtoupper($docente->tipo_personal ? (self::TIPOS[$docente->tipo_personal][0] ?? $docente->tipo_personal) : ($user->roles->pluck('name')->first() === 'Docente' ? 'Profesor(a)' : (string) $user->roles->pluck('name')->first())),
         ]);
     }
 
@@ -300,7 +301,8 @@ class PersonalFichaController extends Controller
 
     private function docente(User $user): Docente
     {
-        abort_unless($user->hasAnyRole(['Docente', 'Auxiliar']), 404);
+        // Todo el personal del colegio; nunca alumnos ni padres de familia.
+        abort_if($user->hasAnyRole(['Estudiante', 'PadreFamilia']) || ! $user->roles()->exists(), 404);
 
         return Docente::firstOrCreate(['user_id' => $user->id], [
             'nombres' => $user->name, 'apellidos' => '', 'estado' => 'activo',

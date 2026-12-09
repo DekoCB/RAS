@@ -55,6 +55,8 @@ class AsistenciaController extends Controller
         $seccion = null;
         $mensajeFecha = null;
         $fechaSeleccionada = $request->input('fecha', date('Y-m-d'));
+        $fechaHasta = $request->input('fecha_hasta');
+        $existentes = [];
         $periodoAcademico = null;
 
         if ($seccionId) {
@@ -84,11 +86,22 @@ class AsistenciaController extends Controller
                     if ($anio) $query->where('anio_escolar_id', $anio->id);
                     if ($periodoAcademico) $query->where('periodo_academico_id', $periodoAcademico->id);
                 })->orderBy('apellidos')->get();
+
+                // Estado ya registrado ese dia, para poder cambiarlo (por ejemplo de presente a tardanza)
+                foreach (Asistencia::where('seccion_id', $seccionId)->whereDate('fecha', $fechaSeleccionada)->get() as $a) {
+                    $e = $a->estadoNormalizado();
+                    $existentes[$a->estudiante_id] = match (true) {
+                        $e === 'ausente' && $a->justificada => 'justificado',
+                        $e === 'tarde' && $a->justificada => 'tarde_justificada',
+                        $e === 'justificado' => 'justificado',
+                        default => $e,
+                    };
+                }
             }
         }
 
         return view('auxiliar.asistencias.create', compact(
-            'seccion', 'secciones', 'estudiantes', 'anio',
+            'seccion', 'secciones', 'estudiantes', 'anio', 'fechaHasta', 'existentes',
             'fechaSeleccionada', 'mensajeFecha', 'periodoAcademico'
         ));
     }
@@ -99,46 +112,59 @@ class AsistenciaController extends Controller
             'anio_escolar_id'                  => ['required', 'exists:anios_escolares,id'],
             'seccion_id'                        => ['required', 'exists:secciones,id'],
             'fecha'                             => ['required', 'date'],
+            'fecha_hasta'                       => ['nullable', 'date', 'after_or_equal:fecha'],
             'asistencias'                       => ['required', 'array'],
             'asistencias.*.estudiante_id'       => ['required', 'exists:estudiantes,id'],
             'asistencias.*.estado'              => ['required', 'in:presente,ausente,tarde,justificado,tarde_justificada'],
         ]);
 
-        $yaRegistrado = Asistencia::where('seccion_id', $data['seccion_id'])
-            ->whereDate('fecha', $data['fecha'])
-            ->exists();
-
-        if ($yaRegistrado) {
-            return back()->withInput()
-                ->withErrors(['fecha' => 'La asistencia de esta sección ya fue registrada para esta fecha.']);
+        // Un solo dia, o todos los dias habiles entre "desde" y "hasta". Lo ya registrado se actualiza (asi se corrige una tardanza o falta).
+        $desde = Carbon::parse($data['fecha'])->startOfDay();
+        $hasta = Carbon::parse($data['fecha_hasta'] ?? $data['fecha'])->startOfDay();
+        if ($desde->diffInDays($hasta) > 62) {
+            return back()->withInput()->withErrors(['fecha_hasta' => 'El rango no puede pasar de 62 dias.']);
+        }
+        $fechas = [];
+        for ($d = $desde->copy(); $d <= $hasta; $d->addDay()) {
+            if ($d->isWeekend() && ! $d->isSameDay($desde)) {
+                continue;
+            }
+            $fechas[] = $d->toDateString();
         }
 
-        DB::transaction(function () use ($data, $request) {
-            foreach ($data['asistencias'] as $item) {
-                // 'justificado' = inasistencia justificada; 'tarde_justificada' = tardanza justificada
-                $justificada = in_array($item['estado'], ['justificado', 'tarde_justificada'], true);
-                $estado = match ($item['estado']) {
-                    'justificado'       => 'ausente',
-                    'tarde_justificada' => 'tarde',
-                    default             => $item['estado'],
-                };
+        $nuevas = 0;
+        $actualizadas = 0;
+        DB::transaction(function () use ($data, $request, $fechas, &$nuevas, &$actualizadas) {
+            foreach ($fechas as $fecha) {
+                foreach ($data['asistencias'] as $item) {
+                    // 'justificado' = inasistencia justificada; 'tarde_justificada' = tardanza justificada
+                    $justificada = in_array($item['estado'], ['justificado', 'tarde_justificada'], true);
+                    $estado = match ($item['estado']) {
+                        'justificado'       => 'ausente',
+                        'tarde_justificada' => 'tarde',
+                        default             => $item['estado'],
+                    };
 
-                Asistencia::create([
-                    'anio_escolar_id'      => $data['anio_escolar_id'],
-                    'seccion_id'           => $data['seccion_id'],
-                    'fecha'                => $data['fecha'],
-                    'estudiante_id'        => $item['estudiante_id'],
-                    'estado'               => $estado,
-                    'justificada'          => $justificada,
-                    'justificacion_estado' => $justificada ? 'aprobada' : null,
-                    'justificacion_resuelta_por' => $justificada ? $request->user()->id : null,
-                    'justificacion_resuelta_at'  => $justificada ? now() : null,
-                    'registrado_por'       => $request->user()->id,
-                ]);
+                    $registro = Asistencia::updateOrCreate(
+                        ['seccion_id' => $data['seccion_id'], 'estudiante_id' => $item['estudiante_id'], 'fecha' => $fecha],
+                        [
+                            'anio_escolar_id'      => $data['anio_escolar_id'],
+                            'estado'               => $estado,
+                            'justificada'          => $justificada,
+                            'justificacion_estado' => $justificada ? 'aprobada' : null,
+                            'justificacion_resuelta_por' => $justificada ? $request->user()->id : null,
+                            'justificacion_resuelta_at'  => $justificada ? now() : null,
+                            'registrado_por'       => $request->user()->id,
+                        ]
+                    );
+                    $registro->wasRecentlyCreated ? $nuevas++ : $actualizadas++;
+                }
             }
         });
 
-        return redirect()->route('auxiliar.asistencias.index')->with('status', 'Asistencia registrada correctamente.');
+        $msg = 'Asistencia guardada: ' . count($fechas) . ' dia(s), ' . $nuevas . ' registro(s) nuevos' . ($actualizadas ? ' y ' . $actualizadas . ' actualizados.' : '.');
+
+        return redirect()->route('auxiliar.asistencias.index')->with('status', $msg);
     }
 
     public function historial(Request $request)

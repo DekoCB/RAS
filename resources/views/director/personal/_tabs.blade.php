@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <div>
         <h4 class="mb-0">{{ $user->name }}</h4>
-        <small class="text-muted">{{ $user->hasRole('Auxiliar') ? 'Auxiliar' : 'Docente' }} · usuario {{ $user->dni }}</small>
+        <small class="text-muted">{{ $user->roles->pluck('name')->first() ?? 'Personal' }} · usuario {{ $user->dni }}</small>
     </div>
     <div class="btn-group">
         <a class="btn btn-sm {{ $activa === 'ficha' ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ route('director.personal.ficha', $user) }}">Ficha</a>

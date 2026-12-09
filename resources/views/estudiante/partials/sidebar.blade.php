@@ -32,6 +32,13 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('grupos-whatsapp.*') ? 'active' : '' }}">
+                <a href="{{ route('grupos-whatsapp.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="message-circle"></i></span>
+                    <span class="pc-mtext">Grupos de WhatsApp</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('estudiante.notas.*') ? 'active' : '' }}">
                 <a href="{{ route('estudiante.notas.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="edit-3"></i></span>
