@@ -419,74 +419,27 @@
             <div class="sw-section__head sw-reveal">
                 <span class="sw-eyebrow">Conócenos</span>
                 <h2>Vive la experiencia R.A.S</h2>
-                <p>Fotos y videos que nos representan como familia {{ $sigla }}.</p>
+                <p>Así se vive la familia {{ $sigla }}: actividades, logros y momentos del colegio.</p>
             </div>
 
-            <div class="sw-tabs sw-reveal" role="tablist">
-                <button class="sw-tab is-active" type="button" data-tab="fotos" role="tab" aria-selected="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="5" width="18" height="14" rx="2"/>
-                        <circle cx="9" cy="10" r="2"/>
-                        <path d="m21 16-4.5-4.5a2 2 0 0 0-2.8 0L5 20"/>
-                    </svg>
-                    Fotos
-                </button>
-                <button class="sw-tab" type="button" data-tab="videos" role="tab" aria-selected="false">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="5" width="15" height="14" rx="2"/>
-                        <path d="m17 10 5-3v10l-5-3"/>
-                    </svg>
-                    Videos
-                </button>
+            @php
+                $videos = collect(range(1, 4))->filter(fn ($n) => file_exists(public_path("videos/ras-{$n}.mp4")))->values();
+                $tiktok = $institucion->tiktok_url ?: 'https://www.tiktok.com/@realamericanschool';
+            @endphp
+            <div class="sw-videos sw-reveal">
+                @foreach ($videos as $n)
+                    <figure class="sw-video-card">
+                        <video controls preload="none" playsinline poster="{{ asset('videos/ras-' . $n . '.jpg') }}">
+                            <source src="{{ asset('videos/ras-' . $n . '.mp4') }}" type="video/mp4">
+                        </video>
+                    </figure>
+                @endforeach
             </div>
-
-            {{-- Fotos --}}
-            <div class="sw-tabpanel is-active" id="tab-fotos" role="tabpanel">
-                <div class="sw-gallery">
-                    @forelse (($fotos ?? []) as $foto)
-                        @php $dim = @getimagesize(public_path($foto)); $alta = $dim && $dim[1] > $dim[0]; @endphp
-                        <figure class="sw-gallery__item {{ $alta ? 'sw-gallery__item--alta' : '' }}">
-                            <img src="{{ asset($foto) }}" alt="Foto de {{ $nombre }}" loading="lazy">
-                        </figure>
-                    @empty
-                        @for ($i = 0; $i < 6; $i++)
-                            <figure class="sw-gallery__item sw-gallery__item--vacio">
-                                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="5" width="18" height="14" rx="2"/>
-                                    <circle cx="9" cy="10" r="2"/>
-                                    <path d="m21 16-4.5-4.5a2 2 0 0 0-2.8 0L5 20"/>
-                                </svg>
-                                <span>Foto próximamente</span>
-                            </figure>
-                        @endfor
-                    @endforelse
-                </div>
-            </div>
-
-            {{-- Videos --}}
-            <div class="sw-tabpanel" id="tab-videos" role="tabpanel">
-                @forelse (($videosTiktok ?? []) as $videoId)
-                    @if ($loop->first)
-                        <div class="sw-tiktok-grid">
-                    @endif
-
-                    <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ras/video/{{ $videoId }}"
-                        data-video-id="{{ $videoId }}" style="max-width: 325px; min-width: 260px;">
-                        <section></section>
-                    </blockquote>
-
-                    @if ($loop->last)
-                        </div>
-                    @endif
-                @empty
-                    <div class="sw-empty">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="5" width="15" height="14" rx="2"/>
-                            <path d="m17 10 5-3v10l-5-3"/>
-                        </svg>
-                        <span>Videos próximamente</span>
-                    </div>
-                @endforelse
+            <div class="sw-videos__mas sw-reveal">
+                <a class="sw-btn sw-btn--navy" href="{{ $tiktok }}" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.7"/></svg>
+                    Síguenos en TikTok @realamericanschool
+                </a>
             </div>
 
         </div>
@@ -861,9 +814,6 @@
         </div>
     @endif
 
-    @if (!empty($videosTiktok))
-        <script>if (window.top === window.self) { var t = document.createElement('script'); t.async = true; t.src = 'https://www.tiktok.com/embed.js'; document.body.appendChild(t); }</script>
-    @endif
 
     <script>
         // Menu movil

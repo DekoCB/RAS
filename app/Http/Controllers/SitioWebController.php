@@ -41,7 +41,7 @@ class SitioWebController extends Controller
     }
 
     /** Datos del sitio del colegio; los usan /colegio y la portada, que lo muestra al desplazar hacia abajo. */
-    private function datosSitio(): array
+    public function datosSitio(): array
     {
         $institucion = Institucion::first() ?? new Institucion(['nombre' => 'R.A.S']);
 

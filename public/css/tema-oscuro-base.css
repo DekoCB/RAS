@@ -109,3 +109,7 @@ html[data-bs-theme="dark"] .badge.bg-success,
 html[data-bs-theme="dark"] .btn-success { background-color: #1f8a3b !important; border-color: #1f8a3b; color: #fff; }
 html:not([data-bs-theme="dark"]) .pc-footer,
 html:not([data-bs-theme="dark"]) .pc-footer span { color: #5d6780; }
+
+/* Año escolar en curso (cuadrito pequeño de la barra superior) */
+.ras-anio { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; background: #eef1fb; color: #1d2a7a; font: 800 .72rem/1 'Inter Tight', 'Inter', sans-serif; letter-spacing: .04em; border: 1px solid #d4d9ee; white-space: nowrap; }
+html[data-bs-theme="dark"] .ras-anio { background: #1d2670; color: #fff; border-color: #3a46a0; }

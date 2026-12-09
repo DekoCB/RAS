@@ -7,86 +7,7 @@
 @push('styles')
 @php $cssRol = auth()->user()->hasRole('SuperAdmin') ? 'superadmin' : (auth()->user()->hasRole('Director') ? 'director' : 'docente'); @endphp
 <link rel="stylesheet" href="{{ url('css/' . $cssRol . '-dashboard.css') }}?v={{ filemtime(public_path('css/' . $cssRol . '-dashboard.css')) }}">
-<style>
-    .ra-wrap { display: grid; gap: 18px; }
-    .ra-card { background: #fff; border: 1px solid #e3e7f5; border-radius: 18px; box-shadow: 0 8px 26px rgba(17, 26, 82, .07); }
-    .ra-head { padding: 22px 26px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; }
-    .ra-head h4 { margin: 0; font-weight: 800; color: #0f1742; display: flex; align-items: center; gap: 10px; }
-    .ra-head p { margin: 4px 0 0; color: #5b6182; font-size: .92rem; }
-    .ra-bim { display: inline-flex; gap: 6px; background: #eef1fb; padding: 5px; border-radius: 14px; }
-    .ra-bim a { padding: 8px 18px; border-radius: 10px; font-weight: 800; color: #3b4470; text-decoration: none; font-size: .92rem; }
-    .ra-bim a.on { background: #0f1742; color: #fff; box-shadow: 0 4px 10px rgba(15, 23, 66, .25); }
-    .ra-filtros { padding: 0 26px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
-    .ra-filtros label { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #5b6182; margin-bottom: 5px; }
-    .ra-filtros select { height: 42px; min-width: 230px; border-radius: 12px; border: 1.5px solid #d4d9ee; padding: 0 12px; background: #fff; color: #0f1742; font-weight: 600; }
-    .ra-btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 12px; border: 0; font-weight: 800; font-size: .9rem; cursor: pointer; text-decoration: none; color: #fff; background: linear-gradient(135deg, #1d2a7a, #0f1742); }
-    .ra-btn.rojo { background: linear-gradient(135deg, #ff2b2b, #d40000); }
-    .ra-btn.claro { background: #eef1fb; color: #0f1742; }
-    .ra-info { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0 26px 18px; font-size: .92rem; color: #3b4470; }
-    .ra-info b { color: #0f1742; }
-    .ra-scroll { overflow: auto; max-height: 72vh; border-top: 1px solid #e3e7f5; }
-    table.ra { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: .86rem; }
-    table.ra th, table.ra td { border-right: 1px solid #e3e7f5; border-bottom: 1px solid #e3e7f5; padding: 0; background: #fff; }
-    table.ra thead th { position: sticky; z-index: 3; background: #e8ecfb; color: #0f1742; font-weight: 800; text-align: center; padding: 8px 6px; }
-    table.ra thead tr.r1 th { top: 0; }
-    table.ra thead tr.r2 th { top: 40px; }
-    table.ra .cap { width: 54px; min-width: 54px; height: 190px; vertical-align: bottom; padding: 8px 2px; background: #f2f4fd; }
-    table.ra .cap span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; max-height: 170px; overflow: hidden; font-size: .74rem; font-weight: 700; line-height: 1.15; }
-    table.ra .logro-h { background: #fde4e4 !important; color: #a80000; width: 64px; min-width: 64px; vertical-align: bottom; }
-    table.ra .logro-h span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; font-size: .74rem; }
-    table.ra .comp { background: #1d2a7a !important; color: #fff; font-size: .74rem; line-height: 1.2; padding: 8px 10px; text-transform: uppercase; }
-    table.ra .n, table.ra .nom { position: sticky; background: #fff; z-index: 2; }
-    table.ra .n { left: 0; width: 42px; min-width: 42px; text-align: center; font-weight: 700; color: #5b6182; }
-    table.ra .nom { left: 42px; min-width: 250px; max-width: 250px; padding: 6px 10px; font-weight: 700; color: #0f1742; box-shadow: 4px 0 8px rgba(15, 23, 66, .06); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    table.ra thead th.n, table.ra thead th.nom { z-index: 5; }
-    table.ra td.v { width: 54px; text-align: center; }
-    table.ra td.v input { width: 100%; height: 34px; border: 0; background: transparent; text-align: center; font-weight: 700; color: #0f1742; outline: none; -moz-appearance: textfield; }
-    table.ra td.v input::-webkit-outer-spin-button, table.ra td.v input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    table.ra td.v input:focus { background: #fff7d6; box-shadow: inset 0 0 0 2px #fc0000; }
-    table.ra td.v.bajo input { color: #d40000; }
-    table.ra td.v.ok input { background: #e6f7ec; }
-    table.ra td.lg { text-align: center; font-weight: 800; background: #fff1f1; color: #a80000; min-width: 64px; }
-    table.ra td.pr { text-align: center; font-weight: 800; min-width: 86px; background: #eef1fb; color: #0f1742; }
-    table.ra td.nv { text-align: center; font-weight: 800; min-width: 130px; font-size: .74rem; letter-spacing: .03em; }
-    .nv-sat { color: #0a7a3d; } .nv-pro { color: #a86a00; } .nv-ini { color: #d40000; }
-    .ra-pie { padding: 22px 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .ra-pie h6 { margin: 0 0 10px; font-weight: 800; color: #0f1742; text-transform: uppercase; font-size: .78rem; letter-spacing: .08em; }
-    .ra-kv { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; font-size: .92rem; color: #3b4470; }
-    .ra-kv b { color: #0f1742; text-align: right; }
-    .ra-kv i { font-style: normal; color: #8089ad; text-align: right; }
-    .ra-estado { position: fixed; right: 22px; bottom: 22px; z-index: 50; background: #0f1742; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: .85rem; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
-    .ra-estado.on { opacity: 1; transform: none; }
-    .ra-estado.err { background: #d40000; }
-    .ra-vacio { padding: 44px 26px; text-align: center; color: #5b6182; }
-    .ra-vacio svg { width: 44px; height: 44px; stroke: #c3cae8; margin-bottom: 10px; }
-    .ra-det { padding: 0 26px 22px; }
-    .ra-det summary { cursor: pointer; font-weight: 800; color: #1d2a7a; }
-    .ra-det textarea { width: 100%; min-height: 220px; border-radius: 12px; border: 1.5px solid #d4d9ee; padding: 12px; font: 600 .85rem/1.5 ui-monospace, Consolas, monospace; margin-top: 10px; }
-    .ra-det small { color: #5b6182; display: block; margin-top: 6px; }
-    .ra-solo-print { display: none; }
-    html[data-bs-theme="dark"] .ra-card { background: #141b4a; border-color: #2a3380; }
-    html[data-bs-theme="dark"] .ra-head h4, html[data-bs-theme="dark"] .ra-info b, html[data-bs-theme="dark"] .ra-pie h6, html[data-bs-theme="dark"] .ra-kv b { color: #fff; }
-    html[data-bs-theme="dark"] .ra-head p, html[data-bs-theme="dark"] .ra-info, html[data-bs-theme="dark"] .ra-kv, html[data-bs-theme="dark"] .ra-vacio { color: #b9c2ee; }
-    html[data-bs-theme="dark"] .ra-bim { background: #1d2670; } html[data-bs-theme="dark"] .ra-bim a { color: #cfd6ff; } html[data-bs-theme="dark"] .ra-bim a.on { background: #fc0000; color: #fff; }
-    html[data-bs-theme="dark"] .ra-filtros select, html[data-bs-theme="dark"] .ra-det textarea { background: #0f1642; color: #fff; border-color: #3a46a0; }
-    html[data-bs-theme="dark"] .ra-filtros label { color: #b9c2ee; } html[data-bs-theme="dark"] .ra-btn.claro { background: #232d7c; color: #fff; }
-    html[data-bs-theme="dark"] table.ra th, html[data-bs-theme="dark"] table.ra td { background: #141b4a; border-color: #2a3380; color: #e8ecff; }
-    html[data-bs-theme="dark"] table.ra thead th { background: #1d2670; color: #fff; } html[data-bs-theme="dark"] table.ra .cap { background: #19226b; }
-    html[data-bs-theme="dark"] table.ra .comp { background: #0b1144 !important; } html[data-bs-theme="dark"] table.ra .logro-h { background: #5a1420 !important; color: #ffd0d0; }
-    html[data-bs-theme="dark"] table.ra td.v input, html[data-bs-theme="dark"] table.ra .nom { color: #fff; } html[data-bs-theme="dark"] table.ra td.v input:focus { background: #3a3500; }
-    html[data-bs-theme="dark"] table.ra td.lg { background: #3a1822; color: #ffb4b4; } html[data-bs-theme="dark"] table.ra td.pr { background: #1d2670; color: #fff; }
-    html[data-bs-theme="dark"] table.ra td.v.ok input { background: #123d2b; } html[data-bs-theme="dark"] table.ra .n, html[data-bs-theme="dark"] table.ra .nom { background: #141b4a; }
-    @media print {
-        .ra-noprint, .pc-sidebar, .pc-header, .ra-estado, footer { display: none !important; }
-        .pc-container { margin: 0 !important; padding: 0 !important; }
-        .ra-solo-print { display: block; text-align: center; margin-bottom: 8px; }
-        .ra-scroll { overflow: visible; max-height: none; }
-        table.ra { font-size: 8px; } table.ra .nom { max-width: 150px; min-width: 150px; position: static; } table.ra .n { position: static; }
-        table.ra thead th { position: static; } table.ra td.v input { height: 18px; font-size: 8px; }
-        @page { size: A4 landscape; margin: 8mm; }
-        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-</style>
+<link rel="stylesheet" href="{{ url('css/registro-auxiliar.css') }}?v={{ filemtime(public_path('css/registro-auxiliar.css')) }}">
 @endpush
 
 @section('sidebar')
@@ -97,7 +18,7 @@
 @php
     $romano = \App\Services\RegistroAuxiliar::BIMESTRES;
     $r = $registro;
-    $q = fn (array $extra = []) => array_merge(['bimestre' => $bimestre, 'seccion_id' => $seccionId ?: null, 'curso_id' => $cursoId ?: null], $extra);
+    $q = fn (array $extra = []) => array_merge(['bimestre' => $bimestre, 'seccion_id' => $seccionId ?: null, 'curso_id' => $cursoId ?: null, 'mes' => $mes ?: null], $extra);
 @endphp
 
 <div class="ra-wrap">
@@ -140,6 +61,15 @@
                 <label for="raCurso">Curso</label>
                 <select name="curso_id" id="raCurso" required></select>
             </div>
+            <div>
+                <label for="raMes">Mes</label>
+                <select name="mes" id="raMes" style="min-width:150px;">
+                    <option value="">Todos (marzo a diciembre)</option>
+                    @foreach (\App\Services\RegistroAuxiliar::MESES as $n => $nom)
+                        <option value="{{ $n }}" @selected(($mes ?? null) === $n)>{{ $nom }}</option>
+                    @endforeach
+                </select>
+            </div>
             <button class="ra-btn" type="submit"><i data-feather="search"></i> Ver registro</button>
             @if ($r)
                 <a class="ra-btn claro" href="{{ route('registros.exportar', $q()) }}"><i data-feather="download"></i> Excel</a>
@@ -169,14 +99,14 @@
                     <h4 style="font-size:1.15rem;">{{ $r['curso']->nombre }} · {{ $r['seccion']->grado->nombre }} "{{ $r['seccion']->nombre }}" · Bimestre {{ $romano[$bimestre] }}</h4>
                 </div>
                 <span class="ra-noprint" style="font-weight:700;color:{{ $r['editable'] ? '#0a7a3d' : '#8089ad' }};font-size:.88rem;">
-                    {{ $r['editable'] ? 'Puedes registrar notas (se guardan solas)' : 'Solo lectura' }}
+                    {{ $r['editable'] ? 'Puedes registrar notas (se guardan solas)' : 'Solo lectura' }}{{ ($mes ?? null) ? ' · Mes de ' . \App\Services\RegistroAuxiliar::MESES[$mes] : '' }}
                 </span>
             </div>
             <div class="ra-info">
                 <span>Nivel: <b>{{ $r['seccion']->grado->nivel }}</b></span>
                 <span>Docente: <b>{{ $r['docente'] ?: 'Sin asignar' }}</b></span>
                 <span>Estudiantes: <b>{{ count($r['filas']) }}</b></span>
-                <span>Escala: <b>0 a 20</b> · Satisfactorio 17-20 · En proceso 11-16 · En inicio 0-10</span>
+                <span>Escala: <b>0 a 20</b> · AD 18-20 · A 14-17 · B 11-13 · C 0-10</span>
             </div>
 
             @if ($est->isEmpty())
@@ -187,7 +117,7 @@
             @else
                 <div class="ra-scroll">
                     <table class="ra" id="raTabla" data-url="{{ route('registros.guardar') }}" data-editable="{{ $r['editable'] ? 1 : 0 }}"
-                           data-seccion="{{ $r['seccion']->id }}" data-curso="{{ $r['curso']->id }}" data-bimestre="{{ $bimestre }}">
+                           data-seccion="{{ $r['seccion']->id }}" data-curso="{{ $r['curso']->id }}" data-bimestre="{{ $bimestre }}" data-mes="{{ $mes ?? '' }}">
                         <thead>
                             <tr class="r1">
                                 <th class="n" rowspan="2" style="left:0;">N.º</th>
@@ -197,6 +127,7 @@
                                 @endforeach
                                 <th rowspan="2" class="logro-h" style="width:90px;"><span style="writing-mode:horizontal-tb;transform:none;">Promedio<br>Bim. {{ $romano[$bimestre] }}</span></th>
                                 <th rowspan="2" class="logro-h" style="width:130px;"><span style="writing-mode:horizontal-tb;transform:none;">Nivel de logro</span></th>
+                                <th rowspan="2" class="logro-h" style="width:80px;"><span style="writing-mode:horizontal-tb;transform:none;">Calif.<br>AD · A · B · C</span></th>
                             </tr>
                             <tr class="r2">
                                 @foreach ($est as $comp)
@@ -219,10 +150,11 @@
                                                 <input type="number" min="0" max="20" step="1" inputmode="numeric" value="{{ $val }}" data-cap="{{ $cap->id }}" @disabled(! $r['editable'])>
                                             </td>
                                         @endforeach
-                                        <td class="lg" data-logro="{{ $comp->id }}">{{ $f['calculo']['logros'][$comp->id] }}</td>
+                                        <td class="lg" data-logro="{{ $comp->id }}">{{ $f['calculo']['logros'][$comp->id] }}<sup>{{ \App\Services\RegistroAuxiliar::letra($f['calculo']['logros'][$comp->id]) }}</sup></td>
                                     @endforeach
                                     <td class="pr" data-prom>{{ $f['calculo']['promedio'] }}</td>
                                     <td class="nv {{ ['SATISFACTORIO' => 'nv-sat', 'EN PROCESO' => 'nv-pro', 'EN INICIO' => 'nv-ini'][$f['calculo']['nivel']] ?? '' }}" data-nivel>{{ $f['calculo']['nivel'] }}</td>
+                                    <td class="cl cl-{{ \App\Services\RegistroAuxiliar::letra($f['calculo']['promedio']) }}" data-cual>{{ \App\Services\RegistroAuxiliar::letra($f['calculo']['promedio']) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -253,7 +185,7 @@
                         <h6>Niveles de logro</h6>
                         <div class="ra-kv">
                             @foreach ($sum['bandas'] as $rango => $b)
-                                <span>{{ $rango }}</span><b data-banda="{{ $rango }}">{{ $b['f'] }}</b><i data-bpct="{{ $rango }}">{{ $b['pct'] }}%</i>
+                                <span>{{ ['18 - 20' => 'AD (18 - 20)', '14 - 17' => 'A (14 - 17)', '11 - 13' => 'B (11 - 13)', '0 - 10' => 'C (0 - 10)'][$rango] ?? $rango }}</span><b data-banda="{{ $rango }}">{{ $b['f'] }}</b><i data-bpct="{{ $rango }}">{{ $b['pct'] }}%</i>
                             @endforeach
                         </div>
                     </div>
@@ -316,6 +248,7 @@
     var estado = document.getElementById('raEstado'), tm;
     function aviso(txt, err) { estado.textContent = txt; estado.classList.toggle('err', !!err); estado.classList.add('on'); clearTimeout(tm); tm = setTimeout(function () { estado.classList.remove('on'); }, 1600); }
     function redondear(v) { return Math.floor(v + 0.5); }
+    function letra(n) { return n === null ? '' : (n >= 18 ? 'AD' : (n >= 14 ? 'A' : (n >= 11 ? 'B' : 'C'))); }
     function nivel(p) { return p === null || p <= 0 ? '' : (p >= 17 ? 'SATISFACTORIO' : (p >= 10.5 ? 'EN PROCESO' : 'EN INICIO')); }
     var clase = { 'SATISFACTORIO': 'nv-sat', 'EN PROCESO': 'nv-pro', 'EN INICIO': 'nv-ini' };
 
@@ -330,11 +263,12 @@
         tr.querySelectorAll('td.lg').forEach(function (td) {
             var n = (porComp[td.dataset.logro] || []).filter(function (v) { return v !== null; });
             var l = n.length ? redondear(n.reduce(function (a, b) { return a + b; }, 0) / n.length) : null;
-            td.textContent = l === null ? '' : l; if (l !== null) logros.push(l);
+            td.innerHTML = l === null ? '' : l + '<sup>' + letra(l) + '</sup>'; if (l !== null) logros.push(l);
         });
         var p = logros.length ? redondear(logros.reduce(function (a, b) { return a + b; }, 0) / logros.length) : null;
         tr.querySelector('[data-prom]').textContent = p === null ? '' : p;
         var nv = tr.querySelector('[data-nivel]'); nv.textContent = nivel(p); nv.className = 'nv ' + (clase[nivel(p)] || '');
+        var cl = tr.querySelector('[data-cual]'); cl.textContent = letra(p); cl.className = 'cl cl-' + letra(p);
         return p;
     }
     function recalcPie() {
@@ -363,7 +297,7 @@
         var tr = inp.closest('tr');
         fetch(tabla.dataset.url, {
             method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
-            body: JSON.stringify({ seccion_id: +tabla.dataset.seccion, curso_id: +tabla.dataset.curso, bimestre: +tabla.dataset.bimestre, estudiante_id: +tr.dataset.est, capacidad_id: +inp.dataset.cap, valor: inp.value === '' ? null : +inp.value })
+            body: JSON.stringify({ seccion_id: +tabla.dataset.seccion, curso_id: +tabla.dataset.curso, bimestre: +tabla.dataset.bimestre, estudiante_id: +tr.dataset.est, capacidad_id: +inp.dataset.cap, valor: inp.value === '' ? null : +inp.value, mes: tabla.dataset.mes ? +tabla.dataset.mes : null })
         }).then(function (r) { if (!r.ok) throw 0; aviso('Guardado'); }).catch(function () { aviso('No se pudo guardar', true); });
     });
     // Enter baja a la celda de abajo, como en la hoja de calculo

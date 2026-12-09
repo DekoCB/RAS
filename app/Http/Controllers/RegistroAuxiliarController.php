@@ -34,6 +34,7 @@ class RegistroAuxiliarController extends Controller
         $anio = AnioEscolar::where('activo', true)->first() ?? AnioEscolar::orderByDesc('id')->first();
         $bimestre = in_array((int) $request->input('bimestre'), [1, 2, 3, 4], true) ? (int) $request->input('bimestre') : 1;
 
+        $mes = RegistroAuxiliar::mes($request->input('mes'));
         $asignaciones = $this->asignaciones($user, $anio?->id);
         $secciones = $asignaciones->groupBy('seccion_id')->map(fn ($f) => [
             'id' => $f->first()->seccion_id,
@@ -58,10 +59,11 @@ class RegistroAuxiliarController extends Controller
             'cursoId' => $cursoId,
             'sidebar' => $this->sidebar($user),
             'registro' => null,
+            'mes' => $mes,
         ];
 
         if ($sel && $cursoId) {
-            $vista['registro'] = $this->armar($anio, $bimestre, Seccion::with('grado')->find($seccionId), Curso::find($cursoId), $user);
+            $vista['registro'] = $this->armar($anio, $bimestre, Seccion::with('grado')->find($seccionId), Curso::find($cursoId), $user, $mes);
         }
 
         return view('registro_auxiliar.index', $vista);
@@ -72,7 +74,7 @@ class RegistroAuxiliarController extends Controller
         $d = $request->validate([
             'seccion_id' => 'required|integer', 'curso_id' => 'required|integer', 'bimestre' => 'required|integer|between:1,4',
             'estudiante_id' => 'required|integer', 'capacidad_id' => 'required|integer',
-            'valor' => 'nullable|integer|between:0,20',
+            'valor' => 'nullable|integer|between:0,20', 'mes' => 'nullable|integer|between:3,12',
         ]);
         $anio = AnioEscolar::where('activo', true)->first();
         abort_unless($anio && $this->puedeEditar($request->user(), $anio->id, $d['seccion_id'], $d['curso_id']), 403);
@@ -84,7 +86,7 @@ class RegistroAuxiliarController extends Controller
 
         RegistroNota::updateOrCreate(
             ['bimestre' => $d['bimestre'], 'seccion_id' => $d['seccion_id'], 'curso_id' => $d['curso_id'], 'estudiante_id' => $d['estudiante_id'], 'capacidad_id' => $d['capacidad_id']],
-            ['anio_escolar_id' => $anio->id, 'valor' => $d['valor'] ?? null, 'registrado_por_id' => $request->user()->id]
+            ['anio_escolar_id' => $anio->id, 'valor' => $d['valor'] ?? null, 'mes' => $d['mes'] ?? max(3, (int) date('n')), 'registrado_por_id' => $request->user()->id]
         );
 
         return response()->json(['ok' => true]);
@@ -147,12 +149,12 @@ class RegistroAuxiliarController extends Controller
         $curso = Curso::findOrFail((int) $request->input('curso_id'));
         abort_unless($anio && $this->asignaciones($request->user(), $anio->id)->contains(fn ($a) => $a->seccion_id == $seccion->id && $a->curso_id == $curso->id), 403);
         $bimestre = max(1, min(4, (int) $request->input('bimestre', 1)));
-        $r = $this->armar($anio, $bimestre, $seccion, $curso, $request->user());
+        $r = $this->armar($anio, $bimestre, $seccion, $curso, $request->user(), RegistroAuxiliar::mes($request->input('mes')));
 
         $xl = new Spreadsheet();
         $ws = $xl->getActiveSheet()->setTitle(Str::limit($curso->nombre, 28, ''));
         $est = $r['estructura'];
-        $nCols = 2 + $est->sum(fn ($c) => $c->capacidades->count() + 1) + 2;
+        $nCols = 2 + $est->sum(fn ($c) => $c->capacidades->count() + 1) + 3;
         $ult = Coordinate::stringFromColumnIndex($nCols);
         $inst = Institucion::first();
         $ws->setCellValue('A1', 'INSTITUCIÓN EDUCATIVA PRIVADA "' . strtoupper($inst?->nombre ?: 'REAL AMERICAN SCHOOL') . '"');
@@ -179,8 +181,10 @@ class RegistroAuxiliarController extends Controller
         }
         $ws->setCellValue([$col, 5], 'PROMEDIO BIMESTRE ' . RegistroAuxiliar::BIMESTRES[$bimestre]);
         $ws->setCellValue([$col + 1, 5], 'NIVEL DE LOGRO');
+        $ws->setCellValue([$col + 2, 5], 'CALIF. (AD, A, B, C)');
         $ws->mergeCells([$col, 5, $col, 6]);
         $ws->mergeCells([$col + 1, 5, $col + 1, 6]);
+        $ws->mergeCells([$col + 2, 5, $col + 2, 6]);
         $ws->mergeCells('A5:A6');
         $ws->mergeCells('B5:B6');
         $ws->getStyle("A5:{$ult}6")->applyFromArray(['font' => ['bold' => true], 'alignment' => ['wrapText' => true, 'horizontal' => 'center', 'vertical' => 'center'], 'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => 'DDE3F7']]]);
@@ -202,7 +206,7 @@ class RegistroAuxiliarController extends Controller
                 $ws->getStyle([$col, $fila])->getFont()->setBold(true);
                 $col++;
             }
-            $ws->setCellValue([$col, $fila], $f['calculo']['promedio'])->setCellValue([$col + 1, $fila], $f['calculo']['nivel']);
+            $ws->setCellValue([$col, $fila], $f['calculo']['promedio'])->setCellValue([$col + 1, $fila], $f['calculo']['nivel'])->setCellValue([$col + 2, $fila], RegistroAuxiliar::letra($f['calculo']['promedio']));
             $fila++;
         }
         $ws->getStyle("A5:{$ult}" . ($fila - 1))->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
@@ -370,37 +374,15 @@ class RegistroAuxiliarController extends Controller
 
     // ───────────────────────── apoyo ─────────────────────────
 
-    private function armar(?AnioEscolar $anio, int $bimestre, Seccion $seccion, Curso $curso, $user): array
+    private function armar(?AnioEscolar $anio, int $bimestre, Seccion $seccion, Curso $curso, $user, ?int $mes = null): array
     {
-        $estructura = RegistroAuxiliar::estructura($curso->id, $seccion->grado->nivel);
-        $alumnos = $this->estudiantes($anio->id, $seccion->id);
-        $notas = RegistroNota::where('anio_escolar_id', $anio->id)->where('bimestre', $bimestre)
-            ->where('seccion_id', $seccion->id)->where('curso_id', $curso->id)->get()
-            ->groupBy('estudiante_id')->map(fn ($g) => $g->pluck('valor', 'capacidad_id')->all());
-
-        $filas = [];
-        foreach ($alumnos as $a) {
-            $valores = $notas[$a->id] ?? [];
-            $filas[] = ['id' => $a->id, 'nombre' => trim($a->apellidos . ', ' . $a->nombres), 'valores' => $valores, 'calculo' => RegistroAuxiliar::calcular($estructura, $valores)];
-        }
-        $docente = DB::table('seccion_curso')->join('users', 'users.id', '=', 'seccion_curso.docente_id')
-            ->where('seccion_curso.anio_escolar_id', $anio->id)->where('seccion_id', $seccion->id)->where('curso_id', $curso->id)
-            ->orderByDesc('seccion_curso.periodo_academico_id')->value('users.name');
-
-        return [
-            'seccion' => $seccion, 'curso' => $curso, 'estructura' => $estructura, 'filas' => $filas, 'docente' => $docente,
-            'editable' => $this->puedeEditar($user, $anio->id, $seccion->id, $curso->id),
-            'resumen' => RegistroAuxiliar::resumen(array_map(fn ($f) => $f['calculo']['promedio'], $filas), count($filas)),
-            'estructuraTexto' => $estructura->map(fn ($c) => $c->nombre . "\n" . $c->capacidades->map(fn ($k) => '- ' . $k->nombre)->implode("\n"))->implode("\n"),
-        ];
+        return RegistroAuxiliar::armar($anio->id, $bimestre, $seccion, $curso, $mes)
+            + ['editable' => $this->puedeEditar($user, $anio->id, $seccion->id, $curso->id), 'mes' => $mes];
     }
 
     private function estudiantes(int $anioId, int $seccionId)
     {
-        return DB::table('matriculas')->join('estudiantes', 'estudiantes.id', '=', 'matriculas.estudiante_id')
-            ->where('matriculas.anio_escolar_id', $anioId)->where('matriculas.seccion_id', $seccionId)->where('matriculas.estado', 'activa')
-            ->orderBy('estudiantes.apellidos')->orderBy('estudiantes.nombres')
-            ->get(['estudiantes.id', 'estudiantes.apellidos', 'estudiantes.nombres']);
+        return RegistroAuxiliar::estudiantes($anioId, $seccionId);
     }
 
     /** Secciones y cursos asignados (todos para SuperAdmin y Director; solo los propios para el docente). */

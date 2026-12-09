@@ -573,6 +573,8 @@ Route::middleware(['auth', 'role:Estudiante'])
         Route::get('/carnet/descargar', [EstudianteCarnetController::class, 'descargar'])->name('carnet.descargar');
         Route::get('/asistencias', [EstudianteAsistenciaController::class, 'index'])->name('asistencias.index');
         Route::get('/notas', [EstudianteNotaController::class, 'index'])->name('notas.index');
+        Route::get('/cursos', [\App\Http\Controllers\Estudiante\CursoController::class, 'index'])->name('cursos.index');
+        Route::get('/cursos/{curso}', [\App\Http\Controllers\Estudiante\CursoController::class, 'show'])->name('cursos.show');
         Route::get('/deudas', [EstudianteDeudaController::class, 'index'])->name('deudas.index');
         Route::get('/contrasena', [\App\Http\Controllers\PerfilController::class, 'show'])->name('password');
         Route::get('/perfil', [\App\Http\Controllers\PerfilController::class, 'show'])->name('perfil');

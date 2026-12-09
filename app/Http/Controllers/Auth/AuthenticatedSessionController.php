@@ -21,7 +21,7 @@ class AuthenticatedSessionController extends Controller
         // El login vive en la pantalla de la laptop de la portada: aqui se abre ya enfocada.
         $institucion = \App\Models\Institucion::first() ?? new \App\Models\Institucion(['nombre' => 'Real American School', 'sigla' => 'R.A.S']);
 
-        return view('sitio.portada', ['institucion' => $institucion, 'forzarCase' => true]);
+        return view('sitio.portada', ['forzarCase' => true] + app(\App\Http\Controllers\SitioWebController::class)->datosSitio());
     }
 
     /**

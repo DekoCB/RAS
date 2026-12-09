@@ -8,13 +8,7 @@
     $wa = preg_replace('/\D+/', '', $institucion->whatsapp ?: ($institucion->telefono_central ?? ''));
     $waUrl = $wa ? 'https://wa.me/51' . $wa . '?text=' . rawurlencode('Hola, quisiera información sobre los requisitos de matrícula ' . $anio) : null;
 
-    // Cada tipo de matrícula: lista de pasos (titulo + items). Un tipo sin pasos muestra el aviso de "por confirmar".
-    $tipos = [
-        'nuevo' => [
-            'titulo' => 'Alumno nuevo',
-            'icono' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
-            'resumen' => 'Para estudiantes que ingresan por primera vez al colegio.',
-            'pasos' => [
+    $pasosNuevo = [
                 ['titulo' => 'Solicitud de admisión', 'icono' => '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>', 'items' => [
                     'Solicitud de admisión (Secretaría).',
                     'Boleta de calificaciones.',
@@ -40,19 +34,40 @@
                     'Pago de matrícula (Caja).',
                     'Matrícula y firma de documentos.',
                 ]],
-            ],
+            ];
+
+    // Cada tipo de matrícula: lista de pasos (titulo + items). Un tipo sin pasos muestra el aviso de "por confirmar".
+    $tipos = [
+        'nuevo' => [
+            'titulo' => 'Alumno nuevo',
+            'icono' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+            'resumen' => 'Para estudiantes que ingresan por primera vez al colegio.',
+            'pasos' => $pasosNuevo,
         ],
         'traslado' => [
             'titulo' => 'Alumno traslado',
             'icono' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
             'resumen' => 'Para estudiantes que vienen de otro colegio durante el año.',
-            'pasos' => [],
+            'pasos' => $pasosNuevo,
         ],
         'regular' => [
             'titulo' => 'Alumno regular',
             'icono' => '<path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M5.5 15A8 8 0 0 0 20 14M18.5 9A8 8 0 0 0 4 10"/>',
             'resumen' => 'Para estudiantes del colegio que continúan al siguiente año.',
-            'pasos' => [],
+            'pasos' => [
+                ['titulo' => 'Informes y requisitos', 'icono' => '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>', 'items' => [
+                    'Informes (Secretaría).',
+                    'Presenta los requisitos:',
+                    ['sub' => [
+                        'Boleta de calificaciones.',
+                        'Pago por derecho de matrícula (ratificación).',
+                        'Llenar la ficha de actualización de datos.',
+                    ]],
+                ]],
+                ['titulo' => 'Matrícula', 'icono' => '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', 'items' => [
+                    'Matrícula y firma de documentos.',
+                ]],
+            ],
         ],
     ];
 @endphp

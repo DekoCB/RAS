@@ -135,6 +135,10 @@ $dashboardUrl = match(true) {
             {{-- [Mobile Media Block end] --}}
             <div class="ms-auto">
                 <ul class="list-unstyled mb-0">
+                    @php $anioVisible = \App\Models\AnioEscolar::where('activo', true)->value('nombre'); @endphp
+                    @if ($anioVisible)
+                        <li class="pc-h-item"><span class="ras-anio" title="Año escolar en curso">Año {{ $anioVisible }}</span></li>
+                    @endif
                     <li class="pc-h-item">
                         <button type="button" class="ras-tema-btn pc-head-link" id="ras-tema-toggle" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
                             <svg class="i-luna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>

@@ -25,6 +25,13 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('estudiante.cursos.*') ? 'active' : '' }}">
+                <a href="{{ route('estudiante.cursos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="book-open"></i></span>
+                    <span class="pc-mtext">Mis cursos</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('estudiante.notas.*') ? 'active' : '' }}">
                 <a href="{{ route('estudiante.notas.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="edit-3"></i></span>
