@@ -91,6 +91,7 @@
         @endphp
         <div class="ra-card">
             <div class="ra-solo-print">
+                <img src="{{ url('images/logo-ras.png') }}" alt="R.A.S" style="height:46px;display:block;margin:0 auto 4px;">
                 <strong>INSTITUCIÓN EDUCATIVA PRIVADA "REAL AMERICAN SCHOOL"</strong><br>
                 REGISTRO AUXILIAR DE {{ strtoupper($r['curso']->nombre) }} - {{ $anio->nombre }}
             </div>

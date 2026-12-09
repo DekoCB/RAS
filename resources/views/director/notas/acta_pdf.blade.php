@@ -56,6 +56,7 @@
 <body>
 
     <div class="header">
+        <img src="{{ url('images/logo-ras.png') }}" alt="R.A.S" style="height:64px;display:block;margin:0 auto 6px;">
         <h1>R.A.S</h1>
         <h2>ACTA DE CIERRE DE NOTAS</h2>
         <div class="subtitle">Generado el {{ now()->format('d/m/Y H:i') }}</div>

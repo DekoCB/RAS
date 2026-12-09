@@ -733,6 +733,7 @@
                             </form>
 
                             <div class="print-only mt-4">
+                                <img src="{{ url('images/logo-ras.png') }}" alt="R.A.S" style="height:56px;display:block;margin:0 0 4px;">
                                 <div class="mb-2">
                                     <strong>{{ config('app.name', 'R.A.S') }}</strong>
                                     <div class="text-muted">

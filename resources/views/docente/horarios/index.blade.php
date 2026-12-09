@@ -168,6 +168,7 @@
         <div class="card-body">
             @if ($horarios->isNotEmpty())
                 <div class="print-only mb-3">
+                    <img src="{{ url('images/logo-ras.png') }}" alt="R.A.S" style="height:56px;display:block;margin:0 auto 4px;">
                     <div style="font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 6px;">
                         HORARIO DEL DOCENTE
                     </div>

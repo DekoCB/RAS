@@ -52,6 +52,7 @@
         <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between gap-3">
                 <div>
+                    <img src="{{ url('images/logo-ras.png') }}" alt="R.A.S" style="height:54px;margin-bottom:6px;">
                     <h4 class="mb-1">Voucher de Venta</h4>
                     <div class="text-muted">C&oacute;digo: <strong>{{ $venta->voucher_codigo }}</strong></div>
                     <div class="text-muted">Fecha: {{ $venta->fecha_venta->format('d/m/Y H:i') }}</div>

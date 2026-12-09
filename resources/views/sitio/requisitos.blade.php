@@ -48,7 +48,31 @@
             'titulo' => 'Alumno traslado',
             'icono' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
             'resumen' => 'Para estudiantes que vienen de otro colegio durante el año.',
-            'pasos' => $pasosNuevo,
+            'pasos' => [
+                ['titulo' => 'Informes y solicitud', 'icono' => '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>', 'items' => [
+                    'Informes y solicitud de vacante (Secretaría).',
+                    'Verificación de vacante disponible según grado y sección.',
+                ]],
+                ['titulo' => 'Entrevista', 'icono' => '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>', 'items' => [
+                    'Entrevista con los padres y el estudiante.',
+                    'Evaluación de nivelación académica, si corresponde.',
+                ]],
+                ['titulo' => 'Documentos y matrícula', 'icono' => '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', 'items' => [
+                    'Presenta los documentos:',
+                    ['sub' => [
+                        'Resolución o constancia de traslado del colegio de origen.',
+                        'Ficha única de matrícula (SIAGIE) con la autorización de traslado.',
+                        'Certificados de estudios de los años cursados.',
+                        'Boleta de calificaciones del año en curso.',
+                        'Constancia de no adeudar del colegio de origen.',
+                        'Copia de DNI del estudiante y copia simple de los padres.',
+                        'Partida de nacimiento original del estudiante.',
+                        'Fotografía tamaño carnet a color.',
+                    ]],
+                    'Pago de matrícula (Caja).',
+                    'Matrícula y firma de documentos.',
+                ]],
+            ],
         ],
         'regular' => [
             'titulo' => 'Alumno regular',

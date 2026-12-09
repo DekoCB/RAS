@@ -27,6 +27,7 @@
 </head>
 <body>
     <div class="caja">
+        <img src="{{ url('images/logo-ras.png') }}" alt="R.A.S" style="height:72px;display:block;margin:0 auto 10px;">
         <h1>Agregar otra cuenta</h1>
         <p class="sub">Inicia sesión con otro usuario sin cerrar el actual. Luego cambias entre ellos desde el menú de tu perfil.</p>
 
