@@ -563,7 +563,9 @@
                         var items = [].slice.call(cf.querySelectorAll('.sw-cf__item')), n = items.length; if (!n) return;
                         var stage = cf.querySelector('.sw-cf__stage');
                         var AW = +cf.dataset.aw, AH = +cf.dataset.ah, RW = +cf.dataset.rw, RH = +cf.dataset.rh, GAP = +cf.dataset.gap;
-                        var target = 0, pos = 0, last = 0, activo = -1;
+                        var target = 0, pos = 0, last = 0, activo = -1, enVista = true;
+                        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { enVista = e[0].isIntersecting; if (!enVista) detener(); }, { threshold: .35 }).observe(cf);
+                        function detener() { activo = -1; items.forEach(function (it) { var v = it.querySelector('video'); if (v && !v.paused) v.pause(); }); }
                         cf.querySelectorAll('[data-cf-dir]').forEach(function (b) { b.addEventListener('click', function () { target += +b.dataset.cfDir; }); });
                         items.forEach(function (it, i) {
                             it.querySelector('.sw-cf__pick').addEventListener('click', function () {
@@ -596,17 +598,19 @@
                                 it.classList.toggle('is-centro', ar < .5);
                                 if (ar < .5) elegido = i;
                             });
+                            if (!enVista) return;
                             if (elegido !== activo) {
                                 activo = elegido;
                                 items.forEach(function (it, i) {
                                     var v = it.querySelector('video'); if (!v) return;
-                                    if (i === activo) { v.controls = true; } else { v.controls = false; if (!v.paused) v.pause(); }
+                                    if (i === activo) { v.controls = true; v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.controls = false; if (!v.paused) v.pause(); }
                                 });
                             }
                         }
                         function tick(now) {
                             var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-                            if (cf.offsetParent !== null) {
+                            if (cf.offsetParent === null) { if (activo !== -1) detener(); }
+                            else {
                                 var d = target - pos;
                                 pos += Math.abs(d) < .001 ? d : d * (RM ? 1 : (1 - Math.pow(.0005, dt)));
                                 layout();
