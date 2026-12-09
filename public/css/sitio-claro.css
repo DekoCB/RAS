@@ -280,3 +280,24 @@ body.sw:has(.sw-wizard) main, body.sw:has(.sw-page) main { color: var(--sw-blue)
 
 /* los z-index internos de los carruseles no deben pasar por encima de la cabecera fija */
 .sw-cf, .sw-deck { isolation: isolate; position: relative; z-index: 0; }
+
+/* ---------- Valores: orbita de tarjetas ---------- */
+.sw-orbit { position: relative; width: 100%; margin-top: 20px; overflow: hidden; isolation: isolate; z-index: 0; }
+.sw-orbit__centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -48%); display: grid; justify-items: center; gap: 12px; text-align: center; pointer-events: none; z-index: 0; }
+.sw-orbit__centro img { width: 120px; opacity: .9; filter: drop-shadow(0 10px 22px rgba(11, 22, 68, .22)); }
+.sw-orbit__centro span { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--sw-blue); opacity: .6; }
+.sw-orbit__item { position: absolute; left: 50%; top: 50%; width: 270px; will-change: transform, opacity; transition: filter .3s; }
+.sw-orbit__item .sw-valor { height: auto; min-height: 150px; padding: 20px 20px 18px; margin: 0; transform: none !important; box-shadow: 0 14px 34px rgba(11, 22, 68, .16); }
+.sw-orbit__item .sw-valor:hover { transform: none; }
+.sw-orbit__item .sw-valor__icon { width: 44px; height: 44px; border-radius: 13px; margin-bottom: 10px; }
+.sw-orbit__item .sw-valor__icon svg { width: 22px; height: 22px; }
+.sw-orbit__item .sw-valor h3 { font-size: 1.08rem; margin-bottom: 6px; }
+.sw-orbit__item .sw-valor p { font-size: .84rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sw-orbit__item .sw-valor::before { font-size: 3.6rem; }
+.sw-orbit__item.is-hov .sw-valor { box-shadow: 0 26px 60px rgba(11, 22, 68, .32), 0 0 0 3px #fc0000; }
+.sw-orbit__item.is-hov .sw-valor p { -webkit-line-clamp: unset; overflow: visible; }
+.sw-valores--grid { display: none; }
+@media (max-width: 760px) {
+  .sw-orbit { display: none; }
+  .sw-valores--grid { display: grid; }
+}

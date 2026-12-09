@@ -556,6 +556,48 @@
             </div>
 
             <script>
+                /* Orbita de valores: las tarjetas giran despacio alrededor de un anillo; al acercar el mouse a una, el giro se detiene y la tarjeta pasa al frente */
+                (function () {
+                    var grid = document.querySelector('.sw-valores'); if (!grid) return;
+                    var cards = [].slice.call(grid.querySelectorAll('.sw-valor')), n = cards.length; if (n < 3) return;
+                    var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    var orbit = document.createElement('div'); orbit.className = 'sw-orbit'; orbit.setAttribute('aria-label', 'Nuestros valores');
+                    var centro = document.createElement('div'); centro.className = 'sw-orbit__centro'; centro.innerHTML = '<img src="{{ url('images/logo-ras.png') }}" alt="" draggable="false"><span>Nuestros valores</span>';
+                    orbit.appendChild(centro);
+                    var items = cards.map(function (c) { var d = document.createElement('div'); d.className = 'sw-orbit__item'; d.appendChild(c.cloneNode(true)); orbit.appendChild(d); return d; });
+                    grid.parentNode.insertBefore(orbit, grid); grid.classList.add('sw-valores--grid');
+                    var rot = 0, mult = 1, hov = -1, last = 0, visible = true, BASE = (Math.PI * 2) / 110; /* una vuelta cada ~110 s */
+                    items.forEach(function (it, i) {
+                        it.addEventListener('pointerenter', function () { hov = i; });
+                        it.addEventListener('pointerleave', function () { if (hov === i) hov = -1; });
+                    });
+                    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(orbit);
+                    function pintar() {
+                        var W = orbit.clientWidth, rx = Math.min(W * .38, 500), ry = 185, h = Math.round(2 * ry + 270);
+                        orbit.style.height = h + 'px';
+                        items.forEach(function (it, i) {
+                            var a = rot + i * Math.PI * 2 / n, x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+                            var depth = (Math.sin(a) + 1) / 2, esc = .74 + .3 * depth, op = 1, z = Math.round(depth * 100);
+                            if (i === hov) { esc = 1.12; op = 1; z = 300; }
+                            it.style.transform = 'translate(-50%, -50%) translate(' + x.toFixed(1) + 'px,' + (y + 20).toFixed(1) + 'px) scale(' + esc.toFixed(3) + ')';
+                            it.style.opacity = op; it.style.zIndex = z;
+                            it.style.filter = i === hov ? '' : 'brightness(' + (.9 + .1 * depth).toFixed(2) + ') saturate(' + (.85 + .15 * depth).toFixed(2) + ')';
+                            it.classList.toggle('is-hov', i === hov);
+                        });
+                    }
+                    function tick(now) {
+                        var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+                        if (orbit.offsetParent !== null && visible) {
+                            mult += ((hov >= 0 ? 0 : 1) - mult) * (1 - Math.pow(.002, dt));
+                            if (!RM) rot += BASE * mult * dt;
+                            pintar();
+                        }
+                        requestAnimationFrame(tick);
+                    }
+                    pintar(); requestAnimationFrame(tick);
+                })();
+            </script>
+            <script>
                 /* Coverflow: una tarjeta grande al centro y laminas finas a los lados; se avanza con flechas, clic, teclado o deslizando */
                 (function () {
                     var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
