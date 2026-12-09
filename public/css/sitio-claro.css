@@ -260,3 +260,20 @@ body.sw:has(.sw-wizard) main, body.sw:has(.sw-page) main { color: var(--sw-blue)
   .sw-deck__stage { width: 230px; height: 310px; margin-left: -52%; }
 }
 @media (hover: none) { .sw-deck__hint { display: none; } }
+
+/* ---------- Coverflow de fotos y videos ---------- */
+.sw-cf { position: relative; width: 100%; margin-top: 10px; outline: none; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.sw-cf__stage { position: relative; width: 100%; overflow: hidden; }
+.sw-cf__item { position: absolute; left: 50%; top: 50%; margin: 0; border-radius: 18px; overflow: hidden; background: #0b1644; box-shadow: 0 18px 44px rgba(11, 22, 68, .28); will-change: transform, width, height, opacity; }
+.sw-cf__item.is-centro { box-shadow: 0 30px 70px rgba(11, 22, 68, .4), 0 0 0 3px #fff; }
+.sw-cf__item img, .sw-cf__item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sw-cf__item--alta img { object-fit: contain; background: #fff; }
+.sw-cf__pick { position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; z-index: 2; }
+.sw-cf__item.is-centro .sw-cf__pick { display: none; }
+.sw-cf__item:not(.is-centro) img, .sw-cf__item:not(.is-centro) video { filter: brightness(.82) saturate(.9); transition: filter .3s; }
+.sw-cf__item:not(.is-centro):hover img, .sw-cf__item:not(.is-centro):hover video { filter: none; }
+.sw-cf__nav { position: absolute; top: 50%; z-index: 200; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; border: 0; background: #fff; color: #0b1644; font-size: 1.2rem; cursor: pointer; box-shadow: 0 8px 22px rgba(11, 22, 68, .25); transition: background .2s, color .2s, transform .2s; }
+.sw-cf__nav:hover { background: #fc0000; color: #fff; transform: scale(1.08); }
+.sw-cf__nav--prev { left: 8px; } .sw-cf__nav--next { right: 8px; }
+.sw-cf--video .sw-videos__mas { display: none; }
+@media (max-width: 640px) { .sw-cf__nav { width: 38px; height: 38px; margin-top: -19px; } }

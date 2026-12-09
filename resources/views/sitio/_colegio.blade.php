@@ -512,28 +512,40 @@
 
             {{-- Fotos --}}
             <div class="sw-tabpanel is-active" id="tab-fotos" role="tabpanel">
-                <div class="sw-gallery">
-                    @forelse (($fotos ?? []) as $foto)
-                        @php $dim = @getimagesize(public_path($foto)); $alta = $dim && $dim[1] > $dim[0]; @endphp
-                        <figure class="sw-gallery__item {{ $alta ? 'sw-gallery__item--alta' : '' }}">
-                            <img src="{{ asset($foto) }}" alt="Foto de {{ $nombre }}" loading="lazy">
-                        </figure>
-                    @empty
-                        <div class="sw-empty"><span>Fotos próximamente</span></div>
-                    @endforelse
-                </div>
+                @if (! empty($fotos) && count($fotos))
+                    <div class="sw-cf" data-cf data-aw="640" data-ah="420" data-rw="150" data-rh="340" data-gap="26">
+                        <div class="sw-cf__stage">
+                            @foreach ($fotos as $foto)
+                                @php $dim = @getimagesize(public_path($foto)); $alta = $dim && $dim[1] > $dim[0]; @endphp
+                                <figure class="sw-cf__item {{ $alta ? 'sw-cf__item--alta' : '' }}">
+                                    <img src="{{ asset($foto) }}" alt="Foto de {{ $nombre }}" loading="lazy" draggable="false">
+                                    <button type="button" class="sw-cf__pick" aria-label="Ver esta foto"></button>
+                                </figure>
+                            @endforeach
+                        </div>
+                        <button type="button" class="sw-cf__nav sw-cf__nav--prev" data-cf-dir="-1" aria-label="Anterior">&larr;</button>
+                        <button type="button" class="sw-cf__nav sw-cf__nav--next" data-cf-dir="1" aria-label="Siguiente">&rarr;</button>
+                    </div>
+                @else
+                    <div class="sw-empty"><span>Fotos próximamente</span></div>
+                @endif
             </div>
 
             {{-- Videos --}}
             <div class="sw-tabpanel" id="tab-videos" role="tabpanel">
-                <div class="sw-videos">
-                    @foreach ($videos as $n)
-                        <figure class="sw-video-card">
-                            <video controls preload="none" playsinline poster="{{ asset('videos/ras-' . $n . '.jpg') }}">
-                                <source src="{{ asset('videos/ras-' . $n . '.mp4') }}" type="video/mp4">
-                            </video>
-                        </figure>
-                    @endforeach
+                <div class="sw-cf sw-cf--video" data-cf data-aw="300" data-ah="530" data-rw="120" data-rh="430" data-gap="22">
+                    <div class="sw-cf__stage">
+                        @foreach ($videos as $n)
+                            <figure class="sw-cf__item">
+                                <video preload="none" playsinline poster="{{ asset('videos/ras-' . $n . '.jpg') }}">
+                                    <source src="{{ asset('videos/ras-' . $n . '.mp4') }}" type="video/mp4">
+                                </video>
+                                <button type="button" class="sw-cf__pick" aria-label="Ver este video"></button>
+                            </figure>
+                        @endforeach
+                    </div>
+                    <button type="button" class="sw-cf__nav sw-cf__nav--prev" data-cf-dir="-1" aria-label="Anterior">&larr;</button>
+                    <button type="button" class="sw-cf__nav sw-cf__nav--next" data-cf-dir="1" aria-label="Siguiente">&rarr;</button>
                 </div>
                 <div class="sw-videos__mas">
                     <a class="sw-btn sw-btn--navy" href="{{ $tiktok }}" target="_blank" rel="noopener">
@@ -543,6 +555,68 @@
                 </div>
             </div>
 
+            <script>
+                /* Coverflow: una tarjeta grande al centro y laminas finas a los lados; se avanza con flechas, clic, teclado o deslizando */
+                (function () {
+                    var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    document.querySelectorAll('[data-cf]').forEach(function (cf) {
+                        var items = [].slice.call(cf.querySelectorAll('.sw-cf__item')), n = items.length; if (!n) return;
+                        var stage = cf.querySelector('.sw-cf__stage');
+                        var AW = +cf.dataset.aw, AH = +cf.dataset.ah, RW = +cf.dataset.rw, RH = +cf.dataset.rh, GAP = +cf.dataset.gap;
+                        var target = 0, pos = 0, last = 0, activo = -1;
+                        cf.querySelectorAll('[data-cf-dir]').forEach(function (b) { b.addEventListener('click', function () { target += +b.dataset.cfDir; }); });
+                        items.forEach(function (it, i) {
+                            it.querySelector('.sw-cf__pick').addEventListener('click', function () {
+                                var rel = (((i - target) % n) + n) % n; if (rel > n / 2) rel -= n; target += rel;
+                            });
+                        });
+                        cf.tabIndex = 0;
+                        cf.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') target++; else if (e.key === 'ArrowLeft') target--; else return; e.preventDefault(); });
+                        var x0 = null;
+                        cf.addEventListener('pointerdown', function (e) { if (e.target.closest('video[controls], .sw-cf__nav')) return; x0 = e.clientX; });
+                        window.addEventListener('pointerup', function (e) { if (x0 === null) return; var d = e.clientX - x0; x0 = null; if (Math.abs(d) > 50) target += d < 0 ? 1 : -1; });
+
+                        function layout() {
+                            var W = cf.clientWidth, k = Math.min(1, W / (AW + 2 * (RW + GAP) * 1.15));
+                            var aw = AW * k, ah = AH * k, rw = RW * k, rh = RH * k, gap = GAP * k;
+                            var c1 = aw / 2 + gap + rw / 2, pitch = rw + gap, vis = Math.max(1, Math.floor((W / 2 - c1) / pitch) + 1);
+                            stage.style.height = (ah + 30) + 'px';
+                            var elegido = -1;
+                            items.forEach(function (it, i) {
+                                var rel = (((i - pos) % n) + n) % n; if (rel > n / 2) rel -= n;
+                                var ar = Math.abs(rel), sg = rel < 0 ? -1 : 1, a = Math.min(ar, 1);
+                                var x = ar < 1 ? sg * c1 * ar : sg * (c1 + (ar - 1) * pitch);
+                                var w = aw + (rw - aw) * a, h = ah + (rh - ah) * a;
+                                var op = ar <= vis ? 1 : Math.max(0, 1 - (ar - vis) * 1.2);
+                                it.style.width = w + 'px'; it.style.height = h + 'px';
+                                it.style.transform = 'translate(' + (x - w / 2) + 'px, ' + (-h / 2) + 'px)';
+                                it.style.opacity = op.toFixed(3);
+                                it.style.zIndex = Math.round(100 - ar * 10);
+                                it.style.pointerEvents = op < .1 ? 'none' : 'auto';
+                                it.classList.toggle('is-centro', ar < .5);
+                                if (ar < .5) elegido = i;
+                            });
+                            if (elegido !== activo) {
+                                activo = elegido;
+                                items.forEach(function (it, i) {
+                                    var v = it.querySelector('video'); if (!v) return;
+                                    if (i === activo) { v.controls = true; } else { v.controls = false; if (!v.paused) v.pause(); }
+                                });
+                            }
+                        }
+                        function tick(now) {
+                            var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+                            if (cf.offsetParent !== null) {
+                                var d = target - pos;
+                                pos += Math.abs(d) < .001 ? d : d * (RM ? 1 : (1 - Math.pow(.0005, dt)));
+                                layout();
+                            }
+                            requestAnimationFrame(tick);
+                        }
+                        requestAnimationFrame(tick);
+                    });
+                })();
+            </script>
         </div>
     </section>
 
