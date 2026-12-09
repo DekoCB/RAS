@@ -336,7 +336,7 @@
                     @endphp
                     <article class="sw-niv sw-reveal {{ ($info['claro'] ?? false) ? 'sw-niv--claro' : '' }}" style="--niv: {{ $info['color'] }}" data-n="{{ sprintf('%02d', $i + 1) }}">
                         <figure class="sw-niv__foto">
-                            <img src="{{ asset('images/niveles/' . $info['foto'] . '.webp') }}" alt="Estudiante de {{ $nivel }}" loading="lazy">
+                            <img src="{{ asset('images/niveles/' . $info['foto'] . '.webp') }}?v={{ filemtime(public_path('images/niveles/' . $info['foto'] . '.webp')) }}" alt="Estudiante de {{ $nivel }}" loading="lazy">
                         </figure>
                         <div class="sw-niv__card">
                         <header class="sw-niv__head">

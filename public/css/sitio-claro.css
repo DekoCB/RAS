@@ -201,13 +201,13 @@ body.sw:has(.sw-wizard) main, body.sw:has(.sw-page) main { color: var(--sw-blue)
 .sw-escena .sw-niv:nth-child(3) { margin-top: 40px; }
 
 /* estudiante recortado, grande, que sale por encima de la tarjeta */
-.sw-niv__foto { position: relative; z-index: 3; margin: 0 auto; width: 118%; margin-left: -9%; height: 400px; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.sw-niv__foto { position: relative; z-index: 1; margin: 0 auto; width: 118%; margin-left: -9%; height: 400px; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .sw-niv__foto img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(11, 22, 68, .38)); transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.2, .8, .2, 1), filter .5s; }
 .sw-niv__foto::after { display: none; }
 
 /* tarjeta que sube sobre la foto */
-.sw-niv__card { position: relative; z-index: 2; margin: -150px 6% 0; padding-top: 0; background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid var(--sw-line); box-shadow: 0 22px 50px rgba(11, 22, 68, .30); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; display: flex; flex-direction: column; }
-.sw-escena .sw-niv__head { border-radius: 0; padding: 150px 22px 30px; }
+.sw-niv__card { position: relative; z-index: 2; margin: -120px 6% 0; padding-top: 0; background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid var(--sw-line); box-shadow: 0 22px 50px rgba(11, 22, 68, .30); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; display: flex; flex-direction: column; }
+.sw-escena .sw-niv__head { border-radius: 0; padding: 24px 22px 34px; align-items: center; }
 .sw-escena .sw-niv__head::after { content: attr(data-n); }
 .sw-escena .sw-niv__body { margin-top: -16px; }
 .sw-niv--claro .sw-niv__head { background: #fff; color: #0b1644; border-bottom: 1px solid var(--sw-line); }
@@ -229,3 +229,7 @@ body.sw:has(.sw-wizard) main, body.sw:has(.sw-page) main { color: var(--sw-blue)
   .sw-niv__foto { width: 100%; margin-left: 0; height: 340px; }
 }
 @media (prefers-reduced-motion: reduce) { .sw-escena .sw-niv, .sw-niv__foto, .sw-niv__foto img, .sw-niv__card { transition: none; } .sw-escena .sw-niv:hover { transform: none; } }
+
+/* iconos de nivel centrados en su recuadro */
+.sw-escena .sw-niv__icono { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 18px; padding: 0; }
+.sw-escena .sw-niv__icono svg { display: block; width: 34px; height: 34px; margin: 0; flex: none; stroke-width: 1.9; }
