@@ -392,6 +392,13 @@ Route::middleware(['auth', 'role:Secretaria|SuperAdmin', 'cleanup.matricula.draf
             ->name('usuarios.credenciales');
         Route::get('asistencias', [SecretariaAsistenciaController::class, 'index'])->name('asistencias.index');
         Route::get('asistencias/excel', [SecretariaAsistenciaController::class, 'excel'])->name('asistencias.excel');
+        // Carga masiva de alumnos desde Excel (antes del resource para que 'importar' no se lea como un {estudiante})
+        Route::get('estudiantes/importar', [\App\Http\Controllers\Secretaria\ImportarAlumnosController::class, 'index'])->name('estudiantes.importar');
+        Route::get('estudiantes/importar/plantilla', [\App\Http\Controllers\Secretaria\ImportarAlumnosController::class, 'plantilla'])->name('estudiantes.importar.plantilla');
+        Route::post('estudiantes/importar', [\App\Http\Controllers\Secretaria\ImportarAlumnosController::class, 'previsualizar'])->name('estudiantes.importar.previsualizar');
+        Route::post('estudiantes/importar/confirmar', [\App\Http\Controllers\Secretaria\ImportarAlumnosController::class, 'confirmar'])->name('estudiantes.importar.confirmar');
+        Route::get('estudiantes/importar/credenciales', [\App\Http\Controllers\Secretaria\ImportarAlumnosController::class, 'credenciales'])->name('estudiantes.importar.credenciales');
+        Route::post('estudiantes/importar/limpiar', [\App\Http\Controllers\Secretaria\ImportarAlumnosController::class, 'limpiar'])->name('estudiantes.importar.limpiar');
         Route::resource('estudiantes', EstudianteController::class);
         Route::get('estudiantes/{estudiante}/pagos', [EstudianteController::class, 'pagos'])
             ->name('estudiantes.pagos');

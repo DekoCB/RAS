@@ -103,6 +103,10 @@
                             <i data-feather="printer" style="width:14px;height:14px;"></i>
                             Imprimir carnets
                         </a>
+                        <a href="{{ route('secretaria.estudiantes.importar') }}" class="btn btn-light rounded-pill px-3 d-flex align-items-center gap-1 small fw-bold text-nowrap flex-shrink-0" style="min-height:44px;" title="Cargar alumnos matriculados desde un Excel">
+                            <i data-feather="upload" style="width:14px;height:14px;"></i>
+                            Importar alumnos
+                        </a>
                         <a href="{{ route('secretaria.estudiantes.index', array_filter(['nivel' => $nivel ?: null, 'estado' => ($verInhabilitados ?? false) ? null : 'inhabilitados'])) }}"
                            class="btn {{ ($verInhabilitados ?? false) ? 'btn-dark' : 'btn-light' }} rounded-pill px-3 d-flex align-items-center gap-1 small fw-bold text-nowrap flex-shrink-0" style="min-height:44px;">
                             <i data-feather="user-x" style="width:14px;height:14px;"></i>
