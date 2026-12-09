@@ -34,6 +34,9 @@
         .im-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .72rem; font-weight: 800; }
         .im-tag.nuevo { background: #e3f6ea; color: #137a3c; } .im-tag.existente { background: #e4e8fb; color: #1d2a7a; } .im-tag.error { background: #fde4e4; color: #c40000; }
         .im-err { color: #c40000; font-weight: 600; }
+        .im-alerta { background: #fff1f1; border: 1.5px solid #fc0000; border-left-width: 6px; border-radius: 12px; padding: 14px 18px; margin: 0 0 14px; color: #8a0000; }
+        .im-alerta b { display: block; font-size: 1rem; color: #c40000; margin-bottom: 4px; } .im-alerta ul { margin: 4px 0 8px 18px; padding: 0; } .im-alerta--suave { background: #fff8e6; border-color: #e0a100; color: #6b4a00; }
+        html[data-bs-theme="dark"] .im-alerta { background: #3a1822; color: #ffd0d0; } html[data-bs-theme="dark"] .im-alerta--suave { background: #3a3000; color: #ffe9a8; }
         .im-scroll { max-height: 520px; overflow: auto; border: 1px solid #e3e7f5; border-radius: 12px; }
         html[data-bs-theme="dark"] .im-card { background: #141b4a; border-color: #2a3380; } html[data-bs-theme="dark"] .im-card h5 { color: #fff; }
         html[data-bs-theme="dark"] .im-paso { background: #1d2670; } html[data-bs-theme="dark"] .im-paso span { color: #e8ecff; }
@@ -86,6 +89,22 @@
                 <span class="im-chip existente">{{ $res['existentes'] }} ya existen (se actualiza su matrícula)</span>
                 <span class="im-chip error">{{ $res['errores'] }} con errores (no se importan)</span>
             </div>
+            @if (! empty($vista['faltantes']))
+                <div class="im-alerta" role="alert">
+                    <b>⚠ Hay secciones que no existen en el año {{ $vista['anio'] }}</b>
+                    <ul>
+                        @foreach ($vista['faltantes'] as $sec => $filas)
+                            <li><strong>{{ $sec }}</strong> · filas {{ implode(', ', $filas) }}</li>
+                        @endforeach
+                    </ul>
+                    <span>Esos alumnos no se importarán. Crea la sección en Director → Secciones (o corrige la letra en el Excel) y vuelve a subir el archivo.</span>
+                </div>
+            @endif
+            @if ($res['errores'])
+                <div class="im-alerta im-alerta--suave">
+                    {{ $res['errores'] }} fila(s) con errores no se importarán; las demás sí. Mira la columna <b>Observaciones</b> en rojo para ver qué corregir.
+                </div>
+            @endif
             <div class="im-scroll">
                 <table class="im">
                     <thead><tr><th>Fila</th><th>Estado</th><th>Alumno</th><th>DNI</th><th>Grado y sección</th><th>Apoderado</th><th>Observaciones</th></tr></thead>

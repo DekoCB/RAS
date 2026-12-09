@@ -15,6 +15,7 @@ use App\Services\AuditoriaService;
 use App\Services\PlantillaAlumnos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -156,7 +157,7 @@ class ImportarAlumnosController extends Controller
                 });
             } catch (\Throwable $e) {
                 report($e);
-                $fallos[] = 'Fila ' . $f['fila'] . ': no se pudo guardar.';
+                $fallos[] = 'Fila ' . $f['fila'] . ' (' . $f['apellidos'] . ', ' . $f['nombres'] . '): no se pudo guardar. ' . Str::limit($e->getMessage(), 160);
             }
         }
 
@@ -260,6 +261,7 @@ class ImportarAlumnosController extends Controller
         $secciones = Seccion::where('anio_escolar_id', $anio->id)->get()->groupBy('grado_id');
         $dnisArchivo = [];
         $salida = [];
+        $faltantes = [];
         $resumen = ['nuevos' => 0, 'existentes' => 0, 'errores' => 0];
 
         foreach ($filas as $f) {
@@ -313,6 +315,7 @@ class ImportarAlumnosController extends Controller
                         $sec = ($secciones[$grado->id] ?? collect())->first(fn ($s) => mb_strtoupper($s->nombre) === mb_strtoupper($f['seccion']));
                         if (! $sec) {
                             $e[] = "No existe la sección {$f['seccion']} en {$grado->nombre} ({$anio->nombre})";
+                            $faltantes[$grado->nombre . ' · sección ' . mb_strtoupper($f['seccion'])][] = $f['_fila'];
                         } else {
                             $gradoId = $grado->id;
                             $seccionId = $sec->id;
@@ -364,7 +367,7 @@ class ImportarAlumnosController extends Controller
             ];
         }
 
-        return ['filas' => $salida, 'resumen' => $resumen, 'anio' => $anio->nombre];
+        return ['filas' => $salida, 'resumen' => $resumen, 'anio' => $anio->nombre, 'faltantes' => $faltantes];
     }
 
     private function descargar(Spreadsheet $libro, string $nombre)
