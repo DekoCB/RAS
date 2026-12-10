@@ -239,10 +239,17 @@ class ArchivadorController extends Controller
         abort_unless(Storage::disk(self::DISCO)->exists($archivo->ruta), 404);
         abort_unless($archivo->seVePorDentro(), 404);
 
-        return Storage::disk(self::DISCO)->response($archivo->ruta, $archivo->nombre, [
-            'Content-Type'        => $archivo->mime ?: 'application/octet-stream',
-            'Content-Disposition' => 'inline; filename="' . $archivo->nombre . '"',
-        ]);
+        $cabeceras = [
+            'Content-Type'           => $archivo->mime ?: 'application/octet-stream',
+            'Content-Disposition'    => 'inline; filename="' . $archivo->nombre . '"',
+            'X-Content-Type-Options' => 'nosniff',
+        ];
+        // Un SVG puede llevar scripts: se muestra como imagen pero sin permitirle ejecutar nada en el sitio.
+        if ($archivo->extension === 'svg') {
+            $cabeceras['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+        }
+
+        return Storage::disk(self::DISCO)->response($archivo->ruta, $archivo->nombre, $cabeceras);
     }
 
     public function renombrarArchivo(Request $request, Archivo $archivo)

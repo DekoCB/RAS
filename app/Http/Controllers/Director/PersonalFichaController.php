@@ -253,7 +253,7 @@ class PersonalFichaController extends Controller
                 $anio = AnioEscolar::where('activo', true)->value('id');
                 $egreso = IngresoEgreso::create([
                     'tipo' => 'egreso', 'subtipo' => 'pago_docente', 'categoria' => 'salarios',
-                    'concepto' => self::TIPOS_PAGO[$data['tipo']] . ' - ' . $user->name . ($data['detalle'] ? ' (' . $data['detalle'] . ')' : ''),
+                    'concepto' => self::TIPOS_PAGO[$data['tipo']] . ' - ' . $user->name . (! empty($data['detalle']) ? ' (' . $data['detalle'] . ')' : ''),
                     'monto' => $data['monto'], 'fecha' => $data['fecha'], 'usuario_id' => $request->user()->id, 'anio_escolar_id' => $anio,
                     'metodo_pago' => $data['metodo_pago'] ?? 'Efectivo', 'tipo_comprobante' => 'Recibo',
                     'referencia' => 'personal_pago:' . $pagoId, 'docente_curso' => $user->name, 'estado' => 'registrado',

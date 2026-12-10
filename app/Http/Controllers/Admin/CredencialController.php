@@ -52,7 +52,7 @@ class CredencialController extends Controller
     public function restablecer(Request $request, User $user)
     {
         $data = $request->validate(['clave' => ['nullable', 'string', 'min:6', 'max:60']]);
-        $clave = $data['clave'] ?: Str::upper(Str::random(3)) . random_int(1000, 9999) . Str::lower(Str::random(2));
+        $clave = ($data['clave'] ?? null) ?: Str::upper(Str::random(3)) . random_int(1000, 9999) . Str::lower(Str::random(2));
 
         $user->update(['password' => $clave]);
         AuditoriaService::log($request->user()?->id, 'restablecer_clave', 'users', $user->id, ['usuario' => $user->dni], $request);

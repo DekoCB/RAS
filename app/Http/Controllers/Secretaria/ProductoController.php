@@ -302,7 +302,7 @@ class ProductoController extends Controller
 
             $estudiante = null;
             if ($data['tipo_comprador'] === 'alumno') {
-                $estudiante = Estudiante::find($data['estudiante_id']);
+                $estudiante = Estudiante::find($data['estudiante_id'] ?? null);
             }
 
             $compradorNombre    = $data['tipo_comprador'] === 'alumno'
@@ -310,7 +310,7 @@ class ProductoController extends Controller
                 : $data['comprador_nombre'];
             $compradorDocumento = $data['tipo_comprador'] === 'alumno'
                 ? $estudiante?->dni
-                : $data['comprador_documento'];
+                : ($data['comprador_documento'] ?? null);
 
             // Método principal = primer pago; si hay varios → "Mixto"
             $metodosPago   = array_column($data['pagos'], 'metodo');
@@ -321,7 +321,7 @@ class ProductoController extends Controller
             $venta = InventarioVenta::create([
                 'fecha_venta'          => now(),
                 'tipo_comprador'       => $data['tipo_comprador'],
-                'estudiante_id'        => $data['tipo_comprador'] === 'alumno' ? $data['estudiante_id'] : null,
+                'estudiante_id'        => $data['tipo_comprador'] === 'alumno' ? ($data['estudiante_id'] ?? null) : null,
                 'comprador_nombre'     => $compradorNombre,
                 'comprador_documento'  => $compradorDocumento,
                 'total'                => $subtotal,
