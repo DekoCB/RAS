@@ -100,8 +100,8 @@ class PreinscripcionController extends Controller
     public function consulta(Request $request)
     {
         // Solo texto: si llega una lista (?codigo[]=x) se ignora en vez de provocar un error.
-        $codigo = trim($request->string('codigo')->toString());
-        $dni    = trim($request->string('dni')->toString());
+        $codigo = trim(is_string($request->input('codigo')) ? $request->input('codigo') : '');
+        $dni    = trim(is_string($request->input('dni')) ? $request->input('dni') : '');
         $buscado = $codigo !== '' && $dni !== '';
 
         $postulante = $buscado
