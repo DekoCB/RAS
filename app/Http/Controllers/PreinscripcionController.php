@@ -99,8 +99,9 @@ class PreinscripcionController extends Controller
     /** Consulta del estado con codigo + DNI del postulante. */
     public function consulta(Request $request)
     {
-        $codigo = trim((string) $request->query('codigo', ''));
-        $dni    = trim((string) $request->query('dni', ''));
+        // Solo texto: si llega una lista (?codigo[]=x) se ignora en vez de provocar un error.
+        $codigo = trim($request->string('codigo')->toString());
+        $dni    = trim($request->string('dni')->toString());
         $buscado = $codigo !== '' && $dni !== '';
 
         $postulante = $buscado

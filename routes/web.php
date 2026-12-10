@@ -167,6 +167,10 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         Route::post('gestionar-secciones/{seccion}/cursos', [MatriculaController::class, 'guardarCursosSeccionDirector'])->name('gestionar-secciones.cursos.guardar');
         Route::put('gestionar-secciones/{seccion}', [MatriculaController::class, 'actualizarSeccionDirector'])->name('gestionar-secciones.update');
         Route::delete('gestionar-secciones/{seccion}', [MatriculaController::class, 'eliminarSeccionDirector'])->name('gestionar-secciones.destroy');
+        Route::get('niveles-grados', [AdminNivelGradoController::class, 'index'])->name('niveles-grados.index');
+        Route::post('niveles-grados', [AdminNivelGradoController::class, 'store'])->name('niveles-grados.store');
+        Route::put('niveles-grados/{grado}', [AdminNivelGradoController::class, 'update'])->name('niveles-grados.update');
+        Route::delete('niveles-grados/{grado}', [AdminNivelGradoController::class, 'destroy'])->name('niveles-grados.destroy');
         Route::get('cursos', [AdminCursoController::class, 'index'])->name('cursos.index');
         Route::post('cursos', [AdminCursoController::class, 'store'])->name('cursos.store');
         Route::put('cursos/{curso}', [AdminCursoController::class, 'update'])->name('cursos.update');

@@ -11,7 +11,8 @@ class NivelGradoController extends Controller
     public function index()
     {
         $grados = Grado::withCount(['secciones', 'matriculas'])
-            ->orderBy('nivel')
+            ->orderByRaw("field(nivel, 'Inicial', 'Primaria', 'Secundaria')")
+            ->orderBy('orden')
             ->orderBy('nombre')
             ->get();
 
@@ -27,13 +28,15 @@ class NivelGradoController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'nivel' => ['required', 'string', 'max:50'],
-            'nombre' => ['required', 'string', 'max:100'],
-        ]);
+            'nivel' => ['required', 'in:Inicial,Primaria,Secundaria'],
+            'nombre' => ['required', 'string', 'max:100', 'unique:grados,nombre'],
+        ], ['nombre.unique' => 'Ya existe un grado con ese nombre.']);
 
+        // El orden es dentro de cada nivel: el grado nuevo va al final de su nivel.
         Grado::create([
             'nivel' => $data['nivel'],
             'nombre' => $data['nombre'],
+            'orden' => (int) Grado::where('nivel', $data['nivel'])->max('orden') + 1,
         ]);
 
         return redirect()
@@ -44,9 +47,15 @@ class NivelGradoController extends Controller
     public function update(Request $request, Grado $grado)
     {
         $data = $request->validate([
-            'nivel' => ['required', 'string', 'max:50'],
-            'nombre' => ['required', 'string', 'max:100'],
-        ]);
+            'nivel' => ['required', 'in:Inicial,Primaria,Secundaria'],
+            'nombre' => ['required', 'string', 'max:100', 'unique:grados,nombre,' . $grado->id],
+        ], ['nombre.unique' => 'Ya existe un grado con ese nombre.']);
+
+        // El sitio y los reportes dependen del nombre y del nivel: con matriculas no se cambia de nivel.
+        if ($data['nivel'] !== $grado->nivel && $grado->matriculas()->exists()) {
+            return redirect()->route('admin-sistema.niveles-grados.index')
+                ->with('error', 'No se puede cambiar de nivel un grado que ya tiene matrículas.');
+        }
 
         $grado->update([
             'nivel' => $data['nivel'],
@@ -63,7 +72,7 @@ class NivelGradoController extends Controller
         if ($grado->secciones()->exists() || $grado->matriculas()->exists()) {
             return redirect()
                 ->route('admin-sistema.niveles-grados.index')
-                ->with('error', 'No se puede eliminar un grado con secciones o matriculas.');
+                ->with('error', 'No se puede eliminar un grado con secciones o matrículas.');
         }
 
         $grado->delete();

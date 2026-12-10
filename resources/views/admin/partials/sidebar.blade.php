@@ -140,6 +140,12 @@
                             Gestionar Secciones
                         </a>
                     </li>
+                    <li class="{{ request()->routeIs('admin-sistema.niveles-grados.*') ? 'jp-sub-active' : '' }}">
+                        <a href="{{ route('admin-sistema.niveles-grados.index') }}">
+                            <span class="jp-sub-dot"></span>
+                            Niveles y grados
+                        </a>
+                    </li>
                     <li class="{{ request()->routeIs('admin-sistema.cursos.*') ? 'jp-sub-active' : '' }}">
                         <a href="{{ route('admin-sistema.cursos.index') }}">
                             <span class="jp-sub-dot"></span>
