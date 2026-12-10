@@ -284,7 +284,7 @@
                 Académico
             </div>
             <h4>Asignación Docente</h4>
-            <p>Asigna docentes a los cursos de cada sección por año escolar y periodo académico.</p>
+            <p>Asigna docentes a los cursos de cada sección por año escolar y período académico.</p>
         </div>
     </div>
 
@@ -315,7 +315,7 @@
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <label class="asig-filter-label">Periodo académico</label>
+                        <label class="asig-filter-label">Período académico</label>
                         <select name="periodo_academico_id" class="form-select">
                             @forelse ($periodos as $periodoItem)
                                 <option value="{{ $periodoItem->id }}" @selected($periodo?->id === $periodoItem->id)>
@@ -350,7 +350,7 @@
     @unless ($seccion)
         <div class="alert alert-info d-flex align-items-start gap-2 mt-3 mb-0" role="alert">
             <strong>Para asignar docentes:</strong>
-            <span>elige el año, el periodo y la <strong>sección</strong> arriba y pulsa <strong>Cargar cursos</strong>.
+            <span>elige el año, el período y la <strong>sección</strong> arriba y pulsa <strong>Cargar cursos</strong>.
             Aparecerá la lista de cursos de esa sección, cada uno con su docente, y el botón para guardar.
             Lo de abajo es solo el resumen de lo ya asignado.</span>
         </div>

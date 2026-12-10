@@ -71,7 +71,7 @@ class ProductoController extends Controller
             ->orderBy('nombre')
             ->get();
 
-        $estudiantes = Estudiante::query()
+        $estudiantes = Estudiante::habilitados()
             ->orderBy('apellidos')
             ->orderBy('nombres')
             ->get(['id', 'nombres', 'apellidos', 'dni']);
@@ -395,7 +395,7 @@ class ProductoController extends Controller
 
         AuditoriaService::log($request->user()?->id, 'crear', 'inventario_categorias', $categoria->id, $data, $request);
 
-        return redirect()->route($this->routePrefix() . 'productos.categorias')->with('status', 'Categoria registrada.');
+        return redirect()->route($this->routePrefix() . 'productos.categorias')->with('status', 'Categoría registrada.');
     }
 
     public function updateCategoria(Request $request, InventarioCategoria $categoria)
@@ -415,7 +415,7 @@ class ProductoController extends Controller
 
         AuditoriaService::log($request->user()?->id, 'editar', 'inventario_categorias', $categoria->id, $data, $request);
 
-        return redirect()->route($this->routePrefix() . 'productos.categorias')->with('status', 'Categoria actualizada.');
+        return redirect()->route($this->routePrefix() . 'productos.categorias')->with('status', 'Categoría actualizada.');
     }
 
     public function destroyCategoria(Request $request, InventarioCategoria $categoria)
@@ -423,14 +423,14 @@ class ProductoController extends Controller
         if ($categoria->productos()->exists()) {
             return redirect()
                 ->route($this->routePrefix() . 'productos.categorias')
-                ->with('status', 'No se puede eliminar una categoria con productos asociados.');
+                ->with('status', 'No se puede eliminar una categoría con productos asociados.');
         }
 
         $categoria->delete();
 
         AuditoriaService::log($request->user()?->id, 'eliminar', 'inventario_categorias', $categoria->id, null, $request);
 
-        return redirect()->route($this->routePrefix() . 'productos.categorias')->with('status', 'Categoria eliminada.');
+        return redirect()->route($this->routePrefix() . 'productos.categorias')->with('status', 'Categoría eliminada.');
     }
 
     public function buscar(Request $request)

@@ -433,7 +433,7 @@ class AdmisionController extends Controller
     {
         if ($postulante->matricula_id) {
             return redirect()->route($this->prefijoMatricula() . 'matriculas.resumen', $postulante->matricula_id)
-                ->with('status', 'Este postulante ya tiene una matricula generada.');
+                ->with('status', 'Este postulante ya tiene una matrícula generada.');
         }
 
         if ($postulante->estado !== 'admitido') {
@@ -515,7 +515,7 @@ class AdmisionController extends Controller
 
         AdmisionExamen::create($data + ['activo' => true]);
 
-        return back()->with('status', 'Examen de admision registrado.');
+        return back()->with('status', 'Examen de admisión registrado.');
     }
 
     public function eliminarExamen(AdmisionExamen $examen)

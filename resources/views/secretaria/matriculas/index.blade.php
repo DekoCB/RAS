@@ -721,7 +721,7 @@
                         <th>Estudiante</th>
                         <th>Nivel/Grado</th>
                         <th>Sección</th>
-                        <th>Periodo</th>
+                        <th>Período</th>
                         <th>Fecha</th>
                         <th>Estado</th>
                         @if(!$esDirectorVista)

@@ -351,7 +351,7 @@
                 <div class="col-md-3 col-sm-6">
                     <label class="form-label fw-semibold" style="font-size:.82rem;">
                         <i data-feather="layers" style="width:13px;height:13px;margin-right:4px;"></i>
-                        Periodo académico
+                        Período académico
                     </label>
                     <select id="periodoAcademicoSelect" class="form-select form-select-sm">
                         <option value="">— Seleccione año primero —</option>
@@ -523,7 +523,7 @@
                     <tr>
                         <th>Acción</th>
                         <th>Año</th>
-                        <th>Periodo</th>
+                        <th>Período</th>
                         <th>Evaluación</th>
                         <th>Sección / Curso</th>
                         <th>Realizado por</th>
@@ -562,7 +562,7 @@
             <div class="modal-body p-4">
                 <div class="alert" style="background:#ecf6ff;border:1.5px solid #b9c2fc;border-radius:10px;">
                     <div class="fw-semibold mb-1" style="color:#1c297e;">¿Está seguro de cerrar las notas?</div>
-                    <small class="text-muted">Una vez cerradas, los docentes no podrán modificar las calificaciones. Podrá reabrir el periodo si es necesario.</small>
+                    <small class="text-muted">Una vez cerradas, los docentes no podrán modificar las calificaciones. Podrá reabrir el período si es necesario.</small>
                 </div>
                 <div id="cnResumenCierre" class="p-3 rounded" style="background:#f5faff;border:1.5px solid #d4ecfd;font-size:.85rem;"></div>
             </div>
@@ -618,13 +618,13 @@
             <div class="modal-header" style="background:linear-gradient(135deg,#1b5e20,#2e7d32);border-radius:14px 14px 0 0;border:none;">
                 <h5 class="modal-title text-white fw-bold">
                     <i data-feather="unlock" style="width:18px;height:18px;margin-right:8px;"></i>
-                    Reabrir Periodo de Notas
+                    Reabrir Período de Notas
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
                 <div class="alert" style="background:#e8f5e9;border:1.5px solid #a5d6a7;border-radius:10px;">
-                    <div class="fw-semibold" style="color:#1b5e20;">Reabrir periodo cerrado</div>
+                    <div class="fw-semibold" style="color:#1b5e20;">Reabrir período cerrado</div>
                     <small class="text-muted">Los docentes podrán volver a registrar o modificar notas. Esta acción queda registrada en el historial.</small>
                 </div>
                 <div class="mb-3">

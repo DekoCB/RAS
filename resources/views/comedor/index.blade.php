@@ -126,7 +126,7 @@
                 </div>
 
                 <div class="col-md-8">
-                    <label for="observacion">Observacion</label>
+                    <label for="observacion">Observación</label>
                     <input id="observacion" type="text" name="observacion" class="form-control" maxlength="255">
                 </div>
 
@@ -141,7 +141,7 @@
     <div class="mod-card">
         <div class="mod-card__head">
             <div>
-                <h5>Registros del dia</h5>
+                <h5>Registros del día</h5>
                 <small>{{ \Illuminate\Support\Carbon::parse($fecha)->translatedFormat('l d \d\e F \d\e Y') }}</small>
             </div>
             <form method="GET" action="{{ route('comedor.index') }}" class="mod-form d-flex gap-2">
@@ -160,7 +160,7 @@
                         <th>Origen</th>
                         <th>Monto</th>
                         <th>Cobro</th>
-                        <th>Observacion</th>
+                        <th>Observación</th>
                         <th></th>
                     </tr>
                 </thead>

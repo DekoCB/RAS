@@ -52,7 +52,7 @@
                             <th>Bimestres</th>
                             <th>Estado</th>
                             <th>Pre-inscripcion web</th>
-                            <th class="text-end">Accion</th>
+                            <th class="text-end">Acción</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -200,7 +200,7 @@
                                 <input type="date" name="periodo_0_fin" class="form-control" required>
                             </div>
                             <div class="col-12">
-                                <div class="jp-ano-section-label">Periodo 1</div>
+                                <div class="jp-ano-section-label">Período 1</div>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Inicio</label>
@@ -211,7 +211,7 @@
                                 <input type="date" name="periodo_1_fin" class="form-control" required>
                             </div>
                             <div class="col-12">
-                                <div class="jp-ano-section-label">Periodo 2</div>
+                                <div class="jp-ano-section-label">Período 2</div>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Inicio</label>
@@ -224,7 +224,7 @@
                         </div>
 
                         <hr class="my-4 jp-ano-divider">
-                        <h6 class="mb-2 jp-ano-section-title">Organizacion del ano</h6>
+                        <h6 class="mb-2 jp-ano-section-title">Organización del ano</h6>
                         <div class="mb-3 d-flex flex-wrap gap-3">
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="tipo_periodo" id="tipoBimestre" value="bimestre" checked>

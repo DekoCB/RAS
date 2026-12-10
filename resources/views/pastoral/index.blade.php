@@ -101,7 +101,7 @@
                     <input id="archivo" type="file" name="archivo" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
                 </div>
                 <div class="col-md-9">
-                    <label for="observacion">Observacion</label>
+                    <label for="observacion">Observación</label>
                     <input id="observacion" type="text" name="observacion" class="form-control">
                 </div>
                 <div class="col-12 mod-form__pie">

@@ -180,7 +180,7 @@
                 </div>
                 <div class="est-debt-card__body">
                     <div class="est-debt-row">
-                        <span>Periodo</span>
+                        <span>Período</span>
                         <strong>{{ $deuda->periodo ?? '-' }}</strong>
                     </div>
                     <div class="est-debt-row">

@@ -150,7 +150,7 @@ class AcademiaController extends Controller
 
         $alumno->evaluaciones()->create($data);
 
-        return back()->with('status', 'Evaluacion registrada.');
+        return back()->with('status', 'Evaluación registrada.');
     }
 
     public function registrarMaterial(Request $request, AcademiaAlumno $alumno)

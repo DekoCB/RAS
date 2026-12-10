@@ -47,12 +47,12 @@
                            value="{{ old('nombre') }}">
                 </div>
                 <div class="col-md-5">
-                    <label for="direccion">Direccion</label>
+                    <label for="direccion">Dirección</label>
                     <input id="direccion" type="text" name="direccion" class="form-control" required
                            value="{{ old('direccion') }}">
                 </div>
                 <div class="col-md-2">
-                    <label for="telefono">Telefono</label>
+                    <label for="telefono">Teléfono</label>
                     <input id="telefono" type="text" name="telefono" class="form-control" value="{{ old('telefono') }}">
                 </div>
                 <div class="col-md-2">
@@ -116,11 +116,11 @@
                             <input type="text" name="nombre" class="form-control" required value="{{ $sede->nombre }}">
                         </div>
                         <div class="col-md-5">
-                            <label>Direccion</label>
+                            <label>Dirección</label>
                             <input type="text" name="direccion" class="form-control" required value="{{ $sede->direccion }}">
                         </div>
                         <div class="col-md-2">
-                            <label>Telefono</label>
+                            <label>Teléfono</label>
                             <input type="text" name="telefono" class="form-control" value="{{ $sede->telefono }}">
                         </div>
                         <div class="col-md-2">
@@ -158,8 +158,8 @@
                         </div>
                     </form>
                 @else
-                    <p class="mb-1"><strong>Direccion:</strong> {{ $sede->direccion }}</p>
-                    <p class="mb-1"><strong>Telefono:</strong> {{ $sede->telefono ?: '--' }}</p>
+                    <p class="mb-1"><strong>Dirección:</strong> {{ $sede->direccion }}</p>
+                    <p class="mb-1"><strong>Teléfono:</strong> {{ $sede->telefono ?: '--' }}</p>
                     <p class="mb-0"><strong>Niveles:</strong> {{ implode(', ', $sede->niveles ?? []) ?: '--' }}</p>
                 @endcan
             </div>

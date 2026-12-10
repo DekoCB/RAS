@@ -49,7 +49,7 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label for="periodo">Periodo</label>
+                    <label for="periodo">Período</label>
                     <input id="periodo" type="text" name="periodo" class="form-control" required maxlength="60"
                            placeholder="Marzo / Bimestre I">
                 </div>
@@ -89,7 +89,7 @@
 
         <div class="mod-table-wrap">
             <table class="mod-table">
-                <thead><tr><th>Estudiante</th><th>Tipo</th><th>Periodo</th><th>Logros</th><th></th></tr></thead>
+                <thead><tr><th>Estudiante</th><th>Tipo</th><th>Período</th><th>Logros</th><th></th></tr></thead>
                 <tbody>
                     @forelse ($informes as $i)
                         <tr>

@@ -64,11 +64,11 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label for="titulo">Titulo</label>
+                    <label for="titulo">Título</label>
                     <input id="titulo" type="text" name="titulo" class="form-control" required maxlength="180">
                 </div>
                 <div class="col-12">
-                    <label for="descripcion">Descripcion</label>
+                    <label for="descripcion">Descripción</label>
                     <input id="descripcion" type="text" name="descripcion" class="form-control">
                 </div>
 
@@ -103,7 +103,7 @@
         </div>
         <div class="mod-table-wrap">
             <table class="mod-table">
-                <thead><tr><th>Titulo</th><th>Curso</th><th>Nivel</th><th>Criterios</th><th></th></tr></thead>
+                <thead><tr><th>Título</th><th>Curso</th><th>Nivel</th><th>Criterios</th><th></th></tr></thead>
                 <tbody>
                     @forelse ($rubricas as $r)
                         <tr>

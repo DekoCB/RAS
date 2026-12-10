@@ -48,7 +48,7 @@
                 <strong>{{ $matricula->seccion?->nombre ?? '-' }}</strong>
             </div>
             <div class="jp-info-item">
-                <span>Periodo</span>
+                <span>Período</span>
                 <strong>
                     {{ $matricula->periodoAcademico?->codigo ?? '-' }}
                     @if ($matricula->periodoAcademico?->nombre)
@@ -80,7 +80,7 @@
                     <strong>{{ $usuarioLogin ?? '-' }}</strong>
                 </div>
                 <div class="jp-info-item">
-                    <span>Contrasena temporal</span>
+                    <span>Contraseña temporal</span>
                     <strong>{{ $passwordTemporal ?? 'No disponible' }}</strong>
                 </div>
             </div>
@@ -89,13 +89,13 @@
                     <button type="button"
                         class="btn btn-sm btn-warning text-white jp-cred-reset"
                         data-url="{{ route('secretaria.matriculas.credenciales', $matricula) }}">
-                        Generar nueva contrasena
+                        Generar nueva contraseña
                     </button>
                     <button type="button"
                         class="btn btn-sm btn-outline-secondary jp-cred-custom"
                         data-url="{{ route('secretaria.matriculas.credenciales.set', $matricula) }}"
                         data-email="{{ $usuarioLogin ?? '' }}">
-                        Cambiar contrasena
+                        Cambiar contraseña
                     </button>
                 </div>
             @endif

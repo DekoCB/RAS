@@ -106,7 +106,7 @@
                 <a href="{{ route('logout') }}" class="pc-link"
                     onclick="event.preventDefault(); document.getElementById('logout-form-estudiante').submit();">
                     <span class="pc-micon"><i data-feather="log-out"></i></span>
-                    <span class="pc-mtext">Cerrar Sesion</span>
+                    <span class="pc-mtext">Cerrar Sesión</span>
                 </a>
                 <form method="POST" action="{{ route('logout') }}" id="logout-form-estudiante" class="d-none">
                     @csrf

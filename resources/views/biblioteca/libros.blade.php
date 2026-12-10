@@ -46,7 +46,7 @@
                 @csrf
                 <div class="bib-bloque__body bib-rejilla">
                     <div class="bib-c4">
-                        <label class="bib-etiqueta" for="titulo">Titulo</label>
+                        <label class="bib-etiqueta" for="titulo">Título</label>
                         <input id="titulo" type="text" name="titulo" class="bib-input" required maxlength="200"
                                value="{{ old('titulo') }}">
                     </div>
@@ -59,7 +59,7 @@
                         <input id="editorial" type="text" name="editorial" class="bib-input" value="{{ old('editorial') }}">
                     </div>
                     <div class="bib-c2">
-                        <label class="bib-etiqueta" for="codigo">Codigo</label>
+                        <label class="bib-etiqueta" for="codigo">Código</label>
                         <input id="codigo" type="text" name="codigo" class="bib-input" value="{{ old('codigo') }}">
                     </div>
                     <div class="bib-c5">
@@ -113,7 +113,7 @@
                         <th>Obra</th>
                         <th>Editorial</th>
                         <th>Nivel / grado</th>
-                        <th>Codigo</th>
+                        <th>Código</th>
                         <th>Ejemplares</th>
                         <th></th>
                     </tr>

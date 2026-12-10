@@ -39,8 +39,8 @@
             </div>
 
             <h1 class="sw-doc__titulo">
-                <span class="sw-doc__pantalla">Inscripcion recibida</span>
-                <span class="sw-doc__papel">Constancia de inscripcion</span>
+                <span class="sw-doc__pantalla">Inscripción recibida</span>
+                <span class="sw-doc__papel">Constancia de inscripción</span>
             </h1>
             <p class="sw-doc__bajada">
                 Guarda este codigo. Con el y el DNI del postulante puedes consultar el avance cuando quieras.
@@ -77,16 +77,16 @@
 
             <div class="sw-alert sw-alert--info sw-doc__nota">
                 <strong>Esto todavia no es una matricula.</strong>
-                Tu solicitud quedo registrada y reservada en el sistema de admision. La matricula se firma
+                Tu solicitud quedo registrada y reservada en el sistema de admision. La matrícula se firma
                 en el colegio una vez completado el proceso.
             </div>
 
             <h2 class="sw-doc__subtitulo">Que sigue ahora</h2>
             <ol class="sw-steps-next">
-                <li>Secretaria revisa tu solicitud y se comunica contigo al telefono o correo que registraste.</li>
+                <li>Secretaria revisa tu solicitud y se comunica contigo al teléfono o correo que registraste.</li>
                 <li>Se agenda la entrevista de presentacion y se te entrega el cronograma de admision.</li>
                 <li>Presentas los documentos del postulante y el pago del derecho de admision.</li>
-                <li>Publicado el resultado, pasas a firmar la matricula en el colegio.</li>
+                <li>Publicado el resultado, pasas a firmar la matrícula en el colegio.</li>
             </ol>
 
             {{-- Pie del documento: solo en el papel --}}
@@ -114,7 +114,7 @@
                 @endif
                 <a class="sw-btn sw-btn--claro"
                     href="{{ route('preinscripcion.consulta', ['codigo' => $postulante->codigo, 'dni' => $postulante->dni]) }}">
-                    Consultar mi inscripcion
+                    Consultar mi inscripción
                 </a>
                 <button type="button" class="sw-btn sw-btn--navy" onclick="window.print()">Imprimir constancia</button>
             </div>

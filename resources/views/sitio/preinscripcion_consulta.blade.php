@@ -21,16 +21,16 @@
     <div class="sw-shell">
 
         <div class="sw-page__head">
-            <span class="sw-eyebrow" style="justify-content:center;">Admision</span>
-            <h1>Consultar mi inscripcion</h1>
-            <p>Ingresa el codigo que recibiste al inscribirte y el DNI del postulante.</p>
+            <span class="sw-eyebrow" style="justify-content:center;">Admisión</span>
+            <h1>Consultar mi inscripción</h1>
+            <p>Ingresa el código que recibiste al inscribirte y el DNI del postulante.</p>
         </div>
 
         <div class="sw-card" style="max-width:640px;margin:0 auto;">
             <form method="GET" action="{{ route('preinscripcion.consulta') }}">
                 <div class="sw-grid">
                     <div class="sw-field sw-col-6">
-                        <label for="codigo">Codigo de inscripcion</label>
+                        <label for="codigo">Código de inscripción</label>
                         <input id="codigo" type="text" name="codigo" value="{{ $codigo }}"
                             placeholder="ADM-2027-0001" maxlength="30" required>
                     </div>
@@ -42,7 +42,7 @@
                 </div>
 
                 <div class="sw-actions">
-                    <span class="sw-actions__note">Sin el codigo, escribenos y lo buscamos por ti.</span>
+                    <span class="sw-actions__note">Sin el código, escribenos y lo buscamos por ti.</span>
                     <button type="submit" class="sw-btn sw-btn--gold">Consultar</button>
                 </div>
             </form>
@@ -52,7 +52,7 @@
             @if (!$postulante)
                 <div class="sw-card" style="max-width:640px;margin:22px auto 0;">
                     <div class="sw-alert sw-alert--bad" style="margin:0;">
-                        No encontramos una inscripcion con ese codigo y DNI. Revisa que ambos datos
+                        No encontramos una inscripción con ese código y DNI. Revisa que ambos datos
                         coincidan con los de la constancia.
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                             <dd>{{ $postulante->nombres }} {{ $postulante->apellidos }}</dd>
                         </div>
                         <div>
-                            <dt>Codigo</dt>
+                            <dt>Código</dt>
                             <dd>{{ $postulante->codigo }}</dd>
                         </div>
                         <div>
@@ -88,7 +88,7 @@
 
                     @if ($postulante->matricula_id)
                         <div class="sw-alert sw-alert--info" style="margin:20px 0 0;">
-                            <strong>Matricula generada.</strong> El colegio ya registro la matricula de este
+                            <strong>Matrícula generada.</strong> El colegio ya registro la matricula de este
                             estudiante para el {{ $postulante->anioEscolar?->nombre }}.
                         </div>
                     @endif

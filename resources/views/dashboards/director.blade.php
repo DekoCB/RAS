@@ -221,7 +221,7 @@
                 </div>
                 <div>
                     <p class="dir-action__title">Cierre de notas</p>
-                    <p class="dir-action__desc">Controla y gestiona los cierres por periodo y curso.</p>
+                    <p class="dir-action__desc">Controla y gestiona los cierres por período y curso.</p>
                 </div>
             </div>
 
@@ -285,7 +285,7 @@
                     <span class="dir-card-icon"><i data-feather="file-text"></i></span>
                     <div>
                         <p class="dir-card-title">&Uacute;ltimos cierres de notas</p>
-                        <p class="dir-card-sub">Historial reciente del periodo activo.</p>
+                        <p class="dir-card-sub">Historial reciente del período activo.</p>
                     </div>
                 </div>
                 <a href="{{ route('director.notas.cierre') }}" class="dir-card-link">

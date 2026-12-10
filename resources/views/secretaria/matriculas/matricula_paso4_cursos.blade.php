@@ -31,7 +31,7 @@
                     <div class="wizard-step__circle">2</div><span>Datos del Estudiante</span>
                 </div>
                 <div class="wizard-step">
-                    <div class="wizard-step__circle">3</div><span>Pago de Matricula</span>
+                    <div class="wizard-step__circle">3</div><span>Pago de Matrícula</span>
                 </div>
                 <div class="wizard-step is-active">
                     <div class="wizard-step__circle">4</div><span>Asignaci&oacute;n de Cursos</span>

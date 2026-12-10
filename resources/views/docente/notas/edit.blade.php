@@ -42,7 +42,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="text-sm text-gray-600">Periodo</label>
+                            <label class="text-sm text-gray-600">Período</label>
                             <input name="periodo" value="{{ $nota->periodo }}" class="mt-1 w-full rounded border-gray-300" required />
                         </div>
                         <div>

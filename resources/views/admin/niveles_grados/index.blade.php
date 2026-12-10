@@ -33,7 +33,7 @@
                         <i data-feather="layers"></i>
                         Niveles
                     </div>
-                    <h5 class="mb-1 jp-role-title">Gestion de niveles y grados</h5>
+                    <h5 class="mb-1 jp-role-title">Gestión de niveles y grados</h5>
                     <p class="mb-0 text-muted jp-role-sub">
                         Organiza los niveles academicos y los grados disponibles.
                     </p>

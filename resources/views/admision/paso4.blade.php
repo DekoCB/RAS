@@ -72,7 +72,7 @@
                     </select>
                 </div>
                 <div class="ad-field c-3">
-                    <label for="numero_operacion">Numero de operacion</label>
+                    <label for="numero_operacion">Número de operación</label>
                     <input id="numero_operacion" type="text" name="numero_operacion" class="ad-input" maxlength="60"
                            placeholder="Opcional">
                 </div>
@@ -87,7 +87,7 @@
                            accept=".pdf,.jpg,.jpeg,.png,.webp">
                 </div>
                 <div class="ad-field c-9">
-                    <label for="observacion">Observacion</label>
+                    <label for="observacion">Observación</label>
                     <input id="observacion" type="text" name="observacion" class="ad-input" maxlength="255"
                            placeholder="Opcional">
                 </div>
@@ -115,7 +115,7 @@
             <table class="ad-table">
                 <thead>
                     <tr>
-                        <th>Fecha</th><th>Monto</th><th>Metodo</th><th>Operacion</th>
+                        <th>Fecha</th><th>Monto</th><th>Metodo</th><th>Operación</th>
                         <th>Voucher</th><th>Estado</th><th></th>
                     </tr>
                 </thead>

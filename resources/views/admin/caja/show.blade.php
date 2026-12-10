@@ -229,7 +229,7 @@
                                 $periodo = trim($d->periodo ?? '');
                                 $label = $periodo !== '' ? $periodo : $nombre;
                                 $aplicado = (float)($d->pivot->monto_aplicado ?? 0);
-                                return $label . ' <span style="color:#94a3b8;font-size:.78rem;">(S/ ' . number_format($aplicado, 2) . ')</span>';
+                                return e($label) . ' <span style="color:#94a3b8;font-size:.78rem;">(S/ ' . number_format($aplicado, 2) . ')</span>';
                             })->filter()->values();
 
                             $montoAplicado = $pago->deudas->sum(fn($d) => (float)($d->pivot->monto_aplicado ?? 0));

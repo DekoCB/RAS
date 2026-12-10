@@ -48,7 +48,7 @@
                       enctype="multipart/form-data" class="mod-form row g-3">
                     @csrf
                     <div class="col-12">
-                        <label for="titulo_doc">Titulo del documento</label>
+                        <label for="titulo_doc">Título del documento</label>
                         <input id="titulo_doc" type="text" name="titulo" class="form-control" required maxlength="180"
                                placeholder="Ej. Plan anual de actividades 2026" value="{{ old('titulo') }}" autofocus>
                     </div>

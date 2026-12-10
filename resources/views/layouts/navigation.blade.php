@@ -27,7 +27,7 @@
                     @endrole
                     @role('Director')
                         <x-nav-link :href="route('director.dashboard')" :active="request()->routeIs('director.*')">
-                            Direccion
+                            Dirección
                         </x-nav-link>
                     @endrole
                     @role('Estudiante')
@@ -113,7 +113,7 @@
             @endrole
             @role('Director')
                 <x-responsive-nav-link :href="route('director.dashboard')" :active="request()->routeIs('director.*')">
-                    Direccion
+                    Dirección
                 </x-responsive-nav-link>
             @endrole
             @role('Estudiante')

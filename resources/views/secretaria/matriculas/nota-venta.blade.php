@@ -508,7 +508,7 @@
             </div>
             <div class="doc__empresa-block">
                 <div class="doc__empresa-row"><span class="lbl">Fecha:</span><span class="val">{{ $fechaEmision }}</span></div>
-                <div class="doc__empresa-row"><span class="lbl">Periodo:</span><span class="val">{{ $periodoLabel }}</span></div>
+                <div class="doc__empresa-row"><span class="lbl">Período:</span><span class="val">{{ $periodoLabel }}</span></div>
                 <div class="doc__empresa-row"><span class="lbl">Estado:</span><span class="val">{{ $matricula->estado ?? '—' }}</span></div>
             </div>
         </div>

@@ -293,7 +293,7 @@
 
                     <div class="col-md-4 jp-edit-field">
                         <label>
-                            <i data-feather="calendar"></i> Fecha de Nacimiento
+                            <i data-feather="calendar"></i> Fecha de nacimiento
                         </label>
                         <input type="date" name="fecha_nacimiento" class="form-control"
                                value="{{ old('fecha_nacimiento', $estudiante->fecha_nacimiento) }}">
@@ -450,7 +450,7 @@
 
                     <div class="col-md-4 jp-edit-field">
                         <label>
-                            <i data-feather="calendar"></i> Fecha de Nacimiento
+                            <i data-feather="calendar"></i> Fecha de nacimiento
                         </label>
                         <input type="date" name="apoderado_fecha_nacimiento" class="form-control"
                                value="{{ old('apoderado_fecha_nacimiento', $apoderadoPrincipal?->fecha_nacimiento) }}">

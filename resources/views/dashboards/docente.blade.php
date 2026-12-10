@@ -68,7 +68,7 @@
         @if ($docente?->codigo)<span class="dd-chip">Código {{ $docente->codigo }}</span>@endif
     </div>
     @if ($asignaciones->isEmpty())
-        <p class="text-muted mb-0">Todavía no tienes grados ni cursos asignados en el periodo vigente. El Director los asigna desde “Asignar docentes”.</p>
+        <p class="text-muted mb-0">Todavía no tienes grados ni cursos asignados en el período vigente. El Director los asigna desde “Asignar docentes”.</p>
     @else
         <div class="dd-grid">
             @foreach ($asignaciones as $a)

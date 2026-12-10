@@ -55,7 +55,7 @@
                     </select>
                 </div>
                 <div class="col-md-5">
-                    <label for="titulo_r">Titulo</label>
+                    <label for="titulo_r">Título</label>
                     <input id="titulo_r" type="text" name="titulo" class="form-control" required maxlength="180">
                 </div>
                 <div class="col-md-3">
@@ -137,7 +137,7 @@
         <div class="mod-table-wrap">
             <table class="mod-table">
                 <thead>
-                    <tr><th>Fecha</th><th>Tipo</th><th>Titulo</th><th>Alcance</th><th>Estado</th><th>Acta</th><th></th></tr>
+                    <tr><th>Fecha</th><th>Tipo</th><th>Título</th><th>Alcance</th><th>Estado</th><th>Acta</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($reuniones as $r)

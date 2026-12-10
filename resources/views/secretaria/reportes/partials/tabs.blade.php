@@ -5,7 +5,7 @@
 <div class="jp-product-tabs rep-tabs">
     <a class="jp-product-tab {{ $activeTab === 'pagos-dia' ? 'is-active' : '' }}" href="{{ route('secretaria.reportes.pagos-dia') }}">
         <i data-feather="calendar"></i>
-        Pagos del dia
+        Pagos del día
     </a>
     <a class="jp-product-tab {{ $activeTab === 'morosos' ? 'is-active' : '' }}" href="{{ route('secretaria.reportes.morosos') }}">
         <i data-feather="alert-circle"></i>

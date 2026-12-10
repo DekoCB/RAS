@@ -64,7 +64,7 @@
                 </div>
             </div>
             <div class="col-lg-2">
-                <label class="form-label">Accion</label>
+                <label class="form-label">Acción</label>
                 <select name="accion" class="form-select">
                     <option value="">Todas</option>
                     @foreach ($acciones as $accion)
@@ -118,7 +118,7 @@
                         <tr>
                             <th>Fecha</th>
                             <th>Usuario</th>
-                            <th>Accion</th>
+                            <th>Acción</th>
                             <th>Tabla</th>
                             <th>Registro</th>
                             <th>IP</th>

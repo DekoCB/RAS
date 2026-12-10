@@ -462,7 +462,7 @@
                 <div class="fc-card__header-left">
                     <div class="fc-card__ico kc-orange"><i data-feather="activity"></i></div>
                     <div>
-                        <p class="fc-card__title">Resumen financiero del periodo</p>
+                        <p class="fc-card__title">Resumen financiero del período</p>
                         <p class="fc-card__sub">Ingresos, egresos y balance consolidado</p>
                     </div>
                 </div>
@@ -698,7 +698,7 @@
             <div class="fc-card__ico kc-green"><i data-feather="list"></i></div>
             <div>
                 <p class="fc-card__title">Movimientos del mes &mdash; {{ $mesNombre }} {{ $anioNum }}</p>
-                <p class="fc-card__sub">Últimos pagos confirmados en el periodo seleccionado</p>
+                <p class="fc-card__sub">Últimos pagos confirmados en el período seleccionado</p>
             </div>
         </div>
         <a href="{{ route('admin-sistema.finanzas.ingresos') }}"

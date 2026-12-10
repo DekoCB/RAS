@@ -27,7 +27,7 @@
 
         <div class="rep-header">
             <div>
-                <h5 class="rep-header__title">Control de pensiones por periodo</h5>
+                <h5 class="rep-header__title">Control de pensiones por período</h5>
                 <p class="rep-header__sub">Visualiza cobertura de cobranza, saldos y avance por cada periodo.</p>
             </div>
             <div class="rep-header__meta">
@@ -79,7 +79,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="form-label small text-muted">Periodo</label>
+                    <label class="form-label small text-muted">Período</label>
                     <input type="text" name="periodo" class="form-control" value="{{ $filters['periodo'] ?? '' }}" placeholder="Ej: MARZO 2026">
                 </div>
                 <div>
@@ -110,8 +110,8 @@
                 <div>
                     <label class="form-label small text-muted">Orden</label>
                     <select name="orden" class="form-select">
-                        <option value="periodo_desc" @selected(($filters['orden'] ?? 'periodo_desc') === 'periodo_desc')>Periodo reciente</option>
-                        <option value="periodo_asc" @selected(($filters['orden'] ?? '') === 'periodo_asc')>Periodo antiguo</option>
+                        <option value="periodo_desc" @selected(($filters['orden'] ?? 'periodo_desc') === 'periodo_desc')>Período reciente</option>
+                        <option value="periodo_asc" @selected(($filters['orden'] ?? '') === 'periodo_asc')>Período antiguo</option>
                         <option value="saldo_desc" @selected(($filters['orden'] ?? '') === 'saldo_desc')>Saldo mayor</option>
                         <option value="saldo_asc" @selected(($filters['orden'] ?? '') === 'saldo_asc')>Saldo menor</option>
                         <option value="cobertura_desc" @selected(($filters['orden'] ?? '') === 'cobertura_desc')>Cobertura alta</option>
@@ -142,7 +142,7 @@
                 <table class="table rep-table jp-table">
                     <thead>
                         <tr>
-                            <th>Periodo</th>
+                            <th>Período</th>
                             <th>Estudiantes</th>
                             <th>Monto</th>
                             <th>Cobrado</th>
@@ -190,7 +190,7 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <th colspan="2">Totales de la pagina</th>
+                            <th colspan="2">Totales de la página</th>
                             <th>S/ {{ number_format($totalMontoPagina, 2) }}</th>
                             <th>S/ {{ number_format($totalCobradoPagina, 2) }}</th>
                             <th>S/ {{ number_format($totalSaldoPagina, 2) }}</th>

@@ -21,7 +21,7 @@
                         <i data-feather="book-open"></i>
                         Cursos
                     </div>
-                    <h5 class="mb-1 jp-role-title">Gestion de cursos</h5>
+                    <h5 class="mb-1 jp-role-title">Gestión de cursos</h5>
                     <p class="mb-0 text-muted jp-role-sub">
                         Administra el catalogo de cursos para todos los niveles.
                     </p>
@@ -59,7 +59,7 @@
                     <thead>
                         <tr>
                             <th>Curso</th>
-                            <th>Codigo</th>
+                            <th>Código</th>
                             <th>Secciones</th>
                             <th class="text-end">Acciones</th>
                         </tr>
@@ -107,7 +107,7 @@
                                                         value="{{ $curso->nombre }}" required>
                                                 </div>
                                                 <div class="mb-3">
-                                                    <label class="form-label">Codigo</label>
+                                                    <label class="form-label">Código</label>
                                                     <input type="text" name="codigo" class="form-control"
                                                         value="{{ $curso->codigo }}">
                                                 </div>
@@ -149,7 +149,7 @@
                             <input type="text" name="nombre" class="form-control" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Codigo</label>
+                            <label class="form-label">Código</label>
                             <input type="text" name="codigo" class="form-control"
                                 value="{{ old('codigo', $codigoSugerido ?? 'CUR-000001') }}">
                         </div>

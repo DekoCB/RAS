@@ -15,7 +15,7 @@
     <div class="ad-toolbar">
         <div class="ad-toolbar__lead">
             <div>
-                <div class="ad-toolbar__kicker">Evaluacion</div>
+                <div class="ad-toolbar__kicker">Evaluación</div>
                 <div class="ad-toolbar__text">
                     <strong>{{ $examenes->count() }}</strong> examen(es) configurados por nivel y año escolar.
                 </div>
@@ -23,7 +23,7 @@
         </div>
         <div class="ad-toolbar__actions">
             <a href="{{ route('admision.index') }}" class="ad-btn ad-btn--ghost">
-                <i data-feather="arrow-left"></i> Volver a admision
+                <i data-feather="arrow-left"></i> Volver a admisión
             </a>
         </div>
     </div>
@@ -61,7 +61,7 @@
                     </select>
                 </div>
                 <div class="ad-field c-7">
-                    <label for="titulo">Titulo</label>
+                    <label for="titulo">Título</label>
                     <input id="titulo" type="text" name="titulo" class="ad-input" required maxlength="180"
                            value="{{ old('titulo') }}" placeholder="Ej. Examen de admision Primaria 2026">
                 </div>
@@ -76,7 +76,7 @@
                            class="ad-input" required value="{{ old('puntaje_minimo', 11) }}">
                 </div>
                 <div class="ad-field c-8">
-                    <label for="descripcion">Descripcion</label>
+                    <label for="descripcion">Descripción</label>
                     <textarea id="descripcion" name="descripcion" class="ad-textarea" rows="2"
                               placeholder="Opcional">{{ old('descripcion') }}</textarea>
                 </div>
@@ -104,7 +104,7 @@
         <div class="ad-table-wrap">
             <table class="ad-table">
                 <thead>
-                    <tr><th>Año</th><th>Nivel</th><th>Titulo</th><th>Puntajes</th><th>Aplicaciones</th><th></th></tr>
+                    <tr><th>Año</th><th>Nivel</th><th>Título</th><th>Puntajes</th><th>Aplicaciones</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($examenes as $ex)

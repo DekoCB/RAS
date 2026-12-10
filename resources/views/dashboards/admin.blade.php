@@ -419,7 +419,7 @@
             <div class="ger-kpi__icon kc-amber"><i data-feather="clipboard"></i></div>
             <div>
                 <div class="ger-kpi__num">{{ number_format($matriculasTotal) }}</div>
-                <div class="ger-kpi__label">Matriculas</div>
+                <div class="ger-kpi__label">Matrículas</div>
                 <span class="ger-kpi__sub"><i data-feather="check"></i> Registradas: {{ number_format($matriculasRegistradas) }}</span>
             </div>
         </div>
@@ -477,7 +477,7 @@
                         <div class="ger-card__ico kc-green"><i data-feather="activity"></i></div>
                         <div>
                             <p class="ger-card__title">Balance financiero</p>
-                            <p class="ger-card__sub">Ingresos vs Deudas vs Ventas del periodo</p>
+                            <p class="ger-card__sub">Ingresos vs Deudas vs Ventas del período</p>
                         </div>
                     </div>
                     <span class="ger-chart-badge {{ $balanceNeto >= 0 ? 'green' : 'red' }}">
@@ -516,7 +516,7 @@
                         <div class="ger-card__ico kc-purple"><i data-feather="edit-3"></i></div>
                         <div>
                             <p class="ger-card__title">Rendimiento academico</p>
-                            <p class="ger-card__sub">Promedio de notas por periodo</p>
+                            <p class="ger-card__sub">Promedio de notas por período</p>
                         </div>
                     </div>
                 </div>
@@ -532,7 +532,7 @@
                         <div class="ger-card__ico kc-teal"><i data-feather="calendar"></i></div>
                         <div>
                             <p class="ger-card__title">Asistencia diaria</p>
-                            <p class="ger-card__sub">Registros de los ultimos 7 dias</p>
+                            <p class="ger-card__sub">Registros de los ultimos 7 días</p>
                         </div>
                     </div>
                     <span class="ger-chart-badge green">Total: {{ number_format($asistenciasTotal) }}</span>
@@ -610,7 +610,7 @@
             <div class="d-flex align-items-center gap-2">
                 <div class="ger-card__ico kc-green" style="width:32px;height:32px;"><i data-feather="activity"></i></div>
                 <div>
-                    <p style="font-weight:800;font-size:.92rem;color:#111427;margin:0;">Resumen financiero del periodo</p>
+                    <p style="font-weight:800;font-size:.92rem;color:#111427;margin:0;">Resumen financiero del período</p>
                     <p style="font-size:.73rem;color:#9ca3af;margin:0;">Ingresos, deudas y ventas consolidadas</p>
                 </div>
             </div>
@@ -693,7 +693,7 @@
                         <div class="ger-card__ico kc-blue"><i data-feather="package"></i></div>
                         <div>
                             <p class="ger-card__title">Top productos</p>
-                            <p class="ger-card__sub">Mas vendidos del periodo</p>
+                            <p class="ger-card__sub">Mas vendidos del período</p>
                         </div>
                     </div>
                 </div>
@@ -745,7 +745,7 @@
                     <div class="ger-card__header-left">
                         <div class="ger-card__ico kc-purple"><i data-feather="edit-3"></i></div>
                         <div>
-                            <p class="ger-card__title">Notas por periodo</p>
+                            <p class="ger-card__title">Notas por período</p>
                             <p class="ger-card__sub">Promedio academico y aprobados</p>
                         </div>
                     </div>

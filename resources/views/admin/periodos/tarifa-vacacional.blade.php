@@ -29,7 +29,7 @@
             <div class="card-body">
 
                 <p class="text-muted small mb-4">
-                    Configura el monto que se cobra al matricular a un alumno en el <strong>Periodo Vacacional</strong>.
+                    Configura el monto que se cobra al matricular a un alumno en el <strong>Período Vacacional</strong>.
                     Se genera una sola deuda (no pensiones mensuales).
                 </p>
 

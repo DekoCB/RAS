@@ -52,7 +52,7 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label for="titulo">Titulo</label>
+                    <label for="titulo">Título</label>
                     <input id="titulo" type="text" name="titulo" class="form-control" required maxlength="180">
                 </div>
                 <div class="col-md-2">
@@ -94,7 +94,7 @@
         <div class="mod-table-wrap">
             <table class="mod-table">
                 <thead>
-                    <tr><th>Anio</th><th>Tipo</th><th>Titulo</th><th>Nivel</th><th>Estado</th><th></th></tr>
+                    <tr><th>Anio</th><th>Tipo</th><th>Título</th><th>Nivel</th><th>Estado</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($documentos as $doc)

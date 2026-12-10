@@ -707,7 +707,7 @@
                     {{-- Pills de modo --}}
                     <div class="p3-mode-pills mb-1" id="pillsGenModo">
                         <button type="button" class="p3-mode-pill {{ in_array($genModoSeleccionado, ['todo','n_meses']) ? 'active' : '' }}" data-modo="todo">
-                            Todo el periodo
+                            Todo el período
                             <small>({{ $nombresMeses[$mesInicioGenerable] }}–{{ $nombresMeses[$mesFinGenerable] }})</small>
                         </button>
                         <button type="button" class="p3-mode-pill {{ $genModoSeleccionado === 'rango' ? 'active' : '' }}" data-modo="rango">

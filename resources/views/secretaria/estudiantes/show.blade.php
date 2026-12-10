@@ -36,7 +36,7 @@
         <div class="card-body">
             <p><strong>Alumno:</strong> {{ $estudiante->apellidos }} {{ $estudiante->nombres }}</p>
             <p><strong>DNI:</strong> {{ $estudiante->dni ?? '-' }}</p>
-            <p><strong>Codigo:</strong> {{ $codigoEstudiante }}</p>
+            <p><strong>Código:</strong> {{ $codigoEstudiante }}</p>
             <p><strong>Estado:</strong> {{ ucfirst($estudiante->estado ?? 'activo') }}</p>
         </div>
     </div>

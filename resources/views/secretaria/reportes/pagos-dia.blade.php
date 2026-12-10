@@ -52,7 +52,7 @@
                 <div class="rep-kpi">
                     <div class="rep-kpi__label">Pendientes</div>
                     <div class="rep-kpi__value">{{ number_format((int) ($kpis['pendientes'] ?? 0)) }}</div>
-                    <div class="rep-kpi__hint">Requieren revision</div>
+                    <div class="rep-kpi__hint">Requieren revisión</div>
                 </div>
 
             </div>

@@ -40,7 +40,7 @@
                     <input id="puntaje" type="number" step="0.01" min="0" name="puntaje" class="form-control" required>
                 </div>
                 <div class="col-md-3">
-                    <label for="observacion">Observacion</label>
+                    <label for="observacion">Observación</label>
                     <input id="observacion" type="text" name="observacion" class="form-control" maxlength="200">
                 </div>
                 <div class="col-12 mod-form__pie">
@@ -58,7 +58,7 @@
         </div>
         <div class="mod-table-wrap">
             <table class="mod-table">
-                <thead><tr><th>Puesto</th><th>Estudiante</th><th>Puntaje</th><th>Observacion</th></tr></thead>
+                <thead><tr><th>Puesto</th><th>Estudiante</th><th>Puntaje</th><th>Observación</th></tr></thead>
                 <tbody>
                     @forelse ($ranking as $i => $r)
                         <tr>

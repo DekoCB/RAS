@@ -39,7 +39,7 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label for="titulo">Titulo</label>
+                    <label for="titulo">Título</label>
                     <input id="titulo" type="text" name="titulo" class="form-control" required maxlength="180">
                 </div>
                 <div class="col-md-3">
@@ -52,16 +52,16 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label for="seccion_id">Seccion</label>
+                    <label for="seccion_id">Sección</label>
                     <select id="seccion_id" name="seccion_id" class="form-select">
-                        <option value="">Sin seccion</option>
+                        <option value="">Sin sección</option>
                         @foreach ($secciones as $s)
                             <option value="{{ $s->id }}">{{ $s->grado?->nombre }} &mdash; {{ $s->nombre ?? $s->id }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label for="periodo">Periodo</label>
+                    <label for="periodo">Período</label>
                     <input id="periodo" type="text" name="periodo" class="form-control" maxlength="60">
                 </div>
                 <div class="col-md-2">
@@ -99,7 +99,7 @@
         <div class="mod-table-wrap">
             <table class="mod-table">
                 <thead>
-                    <tr><th>Fecha</th><th>Tipo</th><th>Titulo</th><th>Curso</th><th>Seccion</th><th>Resultados</th><th></th></tr>
+                    <tr><th>Fecha</th><th>Tipo</th><th>Título</th><th>Curso</th><th>Sección</th><th>Resultados</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($evaluaciones as $e)

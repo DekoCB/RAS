@@ -40,7 +40,7 @@
     <div class="mod-card">
         <div class="mod-card__head">
             <div>
-                <h5>Areas de trabajo</h5>
+                <h5>Áreas de trabajo</h5>
                 <small>Filtra las atenciones por area.</small>
             </div>
         </div>
@@ -63,7 +63,7 @@
             <form method="POST" action="{{ route('psicologia.store') }}" class="mod-form row g-3">
                 @csrf
                 <div class="col-md-4">
-                    <label for="area_f">Area</label>
+                    <label for="area_f">Área</label>
                     <select id="area_f" name="area" class="form-select" required>
                         @foreach ($areas as $clave => $etiqueta)
                             <option value="{{ $clave }}" @selected($area === $clave)>{{ $etiqueta }}</option>
@@ -101,11 +101,11 @@
                     <input id="responsable" type="text" name="responsable" class="form-control">
                 </div>
                 <div class="col-md-3">
-                    <label for="proxima_cita">Proxima cita</label>
+                    <label for="proxima_cita">Próxima cita</label>
                     <input id="proxima_cita" type="date" name="proxima_cita" class="form-control">
                 </div>
                 <div class="col-md-6">
-                    <label for="observacion">Observacion</label>
+                    <label for="observacion">Observación</label>
                     <textarea id="observacion" name="observacion" class="form-control" rows="3"></textarea>
                 </div>
                 <div class="col-md-6">
@@ -117,7 +117,7 @@
                         <input type="checkbox" name="confidencial" value="1" checked> Confidencial
                     </label>
                     <button type="button" class="mod-btn-cancelar" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="mod-btn">Registrar atencion</button>
+                    <button type="submit" class="mod-btn">Registrar atención</button>
                 </div>
             </form>
         </x-mod-modal>
@@ -144,7 +144,7 @@
         <div class="mod-table-wrap">
             <table class="mod-table">
                 <thead>
-                    <tr><th>Fecha</th><th>Area</th><th>Estudiante</th><th>Motivo</th><th>Estado</th><th>Proxima cita</th><th></th></tr>
+                    <tr><th>Fecha</th><th>Área</th><th>Estudiante</th><th>Motivo</th><th>Estado</th><th>Próxima cita</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($atenciones as $a)
@@ -195,14 +195,14 @@
             <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <div><h5 id="editar-atencion-titulo">Editar atencion</h5><small>Cambia los datos o el estado: abierta, en seguimiento o cerrada.</small></div>
+                        <div><h5 id="editar-atencion-titulo">Editar atención</h5><small>Cambia los datos o el estado: abierta, en seguimiento o cerrada.</small></div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                     </div>
                     <div class="modal-body">
                         <form method="POST" action="#" id="form-editar-atencion" class="mod-form row g-3">
                             @csrf
                             @method('PUT')
-                            <div class="col-md-4"><label>Area</label>
+                            <div class="col-md-4"><label>Área</label>
                                 <select name="area" class="form-select" required>@foreach ($areas as $clave => $etiqueta)<option value="{{ $clave }}">{{ $etiqueta }}</option>@endforeach</select></div>
                             <div class="col-md-4"><label>Estudiante (opcional)</label>
                                 <select name="estudiante_id" class="form-select"><option value="">No aplica</option>@foreach ($estudiantes as $e)<option value="{{ $e->id }}">{{ $e->apellidos }}, {{ $e->nombres }}</option>@endforeach</select></div>
@@ -211,8 +211,8 @@
                                 <select name="estado" class="form-select" required>@foreach ($estados as $clave => $etiqueta)<option value="{{ $clave }}">{{ $etiqueta }}</option>@endforeach</select></div>
                             <div class="col-md-6"><label>Motivo</label><input type="text" name="motivo" class="form-control" required maxlength="200"></div>
                             <div class="col-md-3"><label>Responsable</label><input type="text" name="responsable" class="form-control"></div>
-                            <div class="col-md-3"><label>Proxima cita</label><input type="date" name="proxima_cita" class="form-control"></div>
-                            <div class="col-md-6"><label>Observacion</label><textarea name="observacion" class="form-control" rows="3"></textarea></div>
+                            <div class="col-md-3"><label>Próxima cita</label><input type="date" name="proxima_cita" class="form-control"></div>
+                            <div class="col-md-6"><label>Observación</label><textarea name="observacion" class="form-control" rows="3"></textarea></div>
                             <div class="col-md-6"><label>Acuerdos</label><textarea name="acuerdos" class="form-control" rows="3"></textarea></div>
                             <div class="col-12 mod-form__pie">
                                 <label class="d-inline-flex align-items-center gap-2 mod-form__extra"><input type="checkbox" name="confidencial" value="1"> Confidencial</label>

@@ -58,7 +58,7 @@ class ReunionController extends Controller
             'registrado_por' => Auth::id(),
         ]);
 
-        return back()->with('status', 'Reunion registrada.');
+        return back()->with('status', 'Reunión registrada.');
     }
 
     public function update(Request $request, Reunion $reunion)
@@ -72,7 +72,7 @@ class ReunionController extends Controller
 
         $reunion->update($data);
 
-        return back()->with('status', 'Reunion actualizada.');
+        return back()->with('status', 'Reunión actualizada.');
     }
 
     public function destroy(Reunion $reunion)
@@ -80,7 +80,7 @@ class ReunionController extends Controller
         $this->borrarArchivo($reunion->acta_archivo);
         $reunion->delete();
 
-        return back()->with('status', 'Reunion eliminada.');
+        return back()->with('status', 'Reunión eliminada.');
     }
 
     /** RF-44: deja constancia de que la reunion fue notificada. */
@@ -88,7 +88,7 @@ class ReunionController extends Controller
     {
         $reunion->update(['notificada' => true]);
 
-        return back()->with('status', 'Reunion marcada como notificada.');
+        return back()->with('status', 'Reunión marcada como notificada.');
     }
 
     // ── Capacitaciones (RF-60, RF-66) ─────────────────────────────────

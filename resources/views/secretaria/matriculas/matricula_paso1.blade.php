@@ -38,7 +38,7 @@
                     <div class="wizard-step__circle">2</div><span>Datos del Estudiante</span>
                 </div>
                 <div class="wizard-step">
-                    <div class="wizard-step__circle">3</div><span>Pago de Matricula</span>
+                    <div class="wizard-step__circle">3</div><span>Pago de Matrícula</span>
                 </div>
                 <div class="wizard-step">
                     <div class="wizard-step__circle">4</div><span>Asignaci&oacute;n de Cursos</span>
@@ -108,7 +108,7 @@
                     @endforelse
                 </div>
                 <div class="text-muted small mt-2">
-                    El periodo vacacional es opcional y no promueve de grado.
+                    El período vacacional es opcional y no promueve de grado.
                 </div>
                 @error('periodo_academico_id')
                     <div class="text-danger mt-2">{{ $message }}</div>

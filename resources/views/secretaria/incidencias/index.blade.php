@@ -137,7 +137,7 @@
                                     <th>Gravedad</th>
                                     <th>Estado</th>
                                     <th>Reportado por</th>
-                                    <th>Descripcion</th>
+                                    <th>Descripción</th>
                                 </tr>
                             </thead>
                             <tbody>

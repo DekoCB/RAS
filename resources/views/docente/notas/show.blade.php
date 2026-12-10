@@ -8,7 +8,7 @@
             <div class="bg-white shadow-sm sm:rounded-lg p-6 space-y-2">
                 <p><strong>Estudiante:</strong> {{ $nota->estudiante->apellidos }}</p>
                 <p><strong>Curso:</strong> {{ $nota->curso->nombre }}</p>
-                <p><strong>Periodo:</strong> {{ $nota->periodo }}</p>
+                <p><strong>Período:</strong> {{ $nota->periodo }}</p>
                 <p><strong>Valor:</strong> {{ $nota->valor }}</p>
                 <p><strong>Estado:</strong> {{ ucfirst($nota->estado) }}</p>
             </div>

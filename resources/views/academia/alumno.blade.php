@@ -53,7 +53,7 @@
                         <option value="{{ $clave }}">{{ $etiqueta }}</option>
                     @endforeach
                 </select>
-                <label for="obs_a">Observacion</label>
+                <label for="obs_a">Observación</label>
                 <input id="obs_a" type="text" name="observacion" class="form-control" maxlength="200">
                 <div class="mod-form__pie">
                     <button type="button" class="mod-btn-cancelar" data-bs-dismiss="modal">Cancelar</button>
@@ -66,7 +66,7 @@
                      boton="Registrar evaluacion">
             <form method="POST" action="{{ route('academia.evaluacion', $alumno) }}" class="mod-form">
                 @csrf
-                <label for="titulo_e">Titulo</label>
+                <label for="titulo_e">Título</label>
                 <input id="titulo_e" type="text" name="titulo" class="form-control mb-2" required maxlength="180">
                 <label for="curso_e">Curso</label>
                 <input id="curso_e" type="text" name="curso" class="form-control mb-2">
@@ -128,7 +128,7 @@
         </div>
         <div class="mod-table-wrap">
             <table class="mod-table">
-                <thead><tr><th>Fecha</th><th>Estado</th><th>Observacion</th></tr></thead>
+                <thead><tr><th>Fecha</th><th>Estado</th><th>Observación</th></tr></thead>
                 <tbody>
                     @forelse ($asistencias as $a)
                         <tr>
@@ -154,7 +154,7 @@
                 <div class="mod-card__head"><h5>Evaluaciones</h5></div>
                 <div class="mod-table-wrap">
                     <table class="mod-table">
-                        <thead><tr><th>Fecha</th><th>Titulo</th><th>Curso</th><th>Puntaje</th></tr></thead>
+                        <thead><tr><th>Fecha</th><th>Título</th><th>Curso</th><th>Puntaje</th></tr></thead>
                         <tbody>
                             @forelse ($alumno->evaluaciones->sortByDesc('fecha') as $e)
                                 <tr>

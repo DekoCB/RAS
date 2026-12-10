@@ -239,12 +239,29 @@ class UsuarioController extends Controller
                 ->withErrors(['dni' => 'El DNI es obligatorio.']);
         }
 
+        // Si la persona ingresa con un usuario de texto (p. ej. "vanessa.mamani") ese usuario no se reemplaza por el DNI.
+        $loginActual = (string) $user->dni;
+        $loginEsNumerico = $loginActual === '' || ctype_digit($loginActual);
         $payload = [
             'name' => $data['name'],
             'email' => $data['email'],
-            'dni' => $dni,
-            'password' => $dni,
+            'dni' => $loginEsNumerico ? $dni : $loginActual,
         ];
+
+        // La clave solo cambia si se pide (nueva o generada) o si el usuario aun usaba su DNI anterior como clave.
+        // Antes se reiniciaba a DNI en cada edicion, lo que pisaba la clave elegida por el usuario.
+        $claveNueva = null;
+        if ($request->boolean('generar_password')) {
+            $claveNueva = \Illuminate\Support\Str::password(10, symbols: false);
+        } elseif ($request->filled('password')) {
+            $request->validate(['password' => ['string', 'min:8', 'confirmed']]);
+            $claveNueva = (string) $request->input('password');
+        } elseif ($loginEsNumerico && $dni !== (string) $user->dni && \Illuminate\Support\Facades\Hash::check((string) $user->dni, $user->password)) {
+            $claveNueva = $dni;
+        }
+        if ($claveNueva !== null) {
+            $payload['password'] = $claveNueva;
+        }
 
         $user->update($payload);
 
@@ -280,7 +297,7 @@ class UsuarioController extends Controller
         $rolEtiqueta = $esDocente ? 'docente' : ($esDirector ? 'director' : 'secretaria');
         return redirect()
             ->route('admin-sistema.usuarios.index', ['tab' => $data['tab'] ?? 'secretarias'])
-            ->with('status', "Datos de {$rolEtiqueta} actualizados correctamente.");
+            ->with('status', "Datos de {$rolEtiqueta} actualizados correctamente." . ($claveNueva !== null && $request->boolean('generar_password') ? " Nueva contraseña: {$claveNueva}" : ''));
     }
 
     public function toggleEstado(Request $request, User $user)

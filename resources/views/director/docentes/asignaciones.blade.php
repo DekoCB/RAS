@@ -370,7 +370,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="form-label">Periodo ac</label>
+                    <label class="form-label">Período ac</label>
                     <select name="periodo_academico_id" class="form-select">
                         @forelse ($periodos as $periodoItem)
                             <option value="{{ $periodoItem->id }}" @selected($periodo?->id === $periodoItem->id)>
@@ -403,7 +403,7 @@
     @unless ($seccion)
         <div class="alert alert-info d-flex align-items-start gap-2 mt-3 mb-0" role="alert">
             <strong>Para asignar docentes:</strong>
-            <span>elige el año, el periodo y la <strong>sección</strong> arriba y pulsa <strong>Cargar cursos</strong>.
+            <span>elige el año, el período y la <strong>sección</strong> arriba y pulsa <strong>Cargar cursos</strong>.
             Aparecerá la lista de cursos de esa sección, cada uno con su docente, y el botón para guardar.
             Lo de abajo es solo el resumen de lo ya asignado.</span>
         </div>

@@ -16,7 +16,7 @@
         <div class="ad-toolbar__lead">
             <div>
                 <div class="ad-toolbar__kicker">Paso 1 de 5</div>
-                <div class="ad-toolbar__text">Con estos datos se genera el codigo del expediente.</div>
+                <div class="ad-toolbar__text">Con estos datos se genera el código del expediente.</div>
             </div>
         </div>
         <div class="ad-toolbar__actions">
@@ -73,7 +73,7 @@
                            value="{{ old('fecha_nacimiento', optional($postulante->fecha_nacimiento)->format('Y-m-d')) }}">
                 </div>
                 <div class="ad-field c-5">
-                    <label for="direccion">Direccion</label>
+                    <label for="direccion">Dirección</label>
                     <input id="direccion" type="text" name="direccion" class="ad-input" value="{{ old('direccion', $postulante->direccion) }}">
                 </div>
                 <div class="ad-field c-4">

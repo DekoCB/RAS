@@ -352,7 +352,7 @@
                                 Modulo de Finanzas
                             </div>
                             <h4 class="ing-hero-title mb-1">Reporte de Ingresos</h4>
-                            <p class="ing-hero-sub">Visualiza ingresos confirmados: matriculas, pensiones y ventas.</p>
+                            <p class="ing-hero-sub">Visualiza ingresos confirmados: matrículas, pensiones y ventas.</p>
                         </div>
                     </div>
                     <div class="ing-hero-note">
@@ -373,9 +373,9 @@
                         <i data-feather="file-text"></i>
                     </div>
                     <div class="flex-grow-1 min-w-0">
-                        <div class="ing-kpi-label">Matriculas</div>
+                        <div class="ing-kpi-label">Matrículas</div>
                         <div class="ing-kpi-value">S/ {{ number_format((float) ($totales['matriculas'] ?? 0), 2) }}</div>
-                        <span class="ing-kpi-badge red">Ingresos por matriculas</span>
+                        <span class="ing-kpi-badge red">Ingresos por matrículas</span>
                     </div>
                 </div>
             </div>
@@ -430,7 +430,7 @@
             <div class="ing-filter-header-icon">
                 <i data-feather="filter"></i>
             </div>
-            <span class="ing-filter-title">Filtros de busqueda</span>
+            <span class="ing-filter-title">Filtros de búsqueda</span>
         </div>
         <div class="card-body">
             <form method="GET" action="{{ route('admin-sistema.finanzas.ingresos') }}" id="formFiltrosIngresos">
@@ -467,11 +467,11 @@
                     <div class="col-xl-2 col-md-6">
                         <label class="ing-filter-label">
                             <i data-feather="tag"></i>
-                            Categoria
+                            Categoría
                         </label>
                         <select name="categoria" class="form-select">
                             <option value="todas" @selected(($filtros['categoria'] ?? 'todas') === 'todas')>Todas</option>
-                            <option value="matriculas" @selected(($filtros['categoria'] ?? '') === 'matriculas')>Matriculas</option>
+                            <option value="matriculas" @selected(($filtros['categoria'] ?? '') === 'matriculas')>Matrículas</option>
                             <option value="pensiones" @selected(($filtros['categoria'] ?? '') === 'pensiones')>Pensiones</option>
                             <option value="ventas" @selected(($filtros['categoria'] ?? '') === 'ventas')>Ventas</option>
                         </select>
@@ -545,7 +545,7 @@
                     <thead>
                         <tr>
                             <th>Mes</th>
-                            <th class="text-end">Matriculas</th>
+                            <th class="text-end">Matrículas</th>
                             <th class="text-end">Pensiones</th>
                             <th class="text-end">Ventas</th>
                             <th class="text-end">Total</th>
@@ -626,7 +626,7 @@
                     <thead>
                         <tr>
                             <th>Fecha</th>
-                            <th>Categoria</th>
+                            <th>Categoría</th>
                             <th>Concepto</th>
                             <th>Alumno / Comprador</th>
                             <th>Metodo</th>

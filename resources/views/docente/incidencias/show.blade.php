@@ -9,7 +9,7 @@
                 <p><strong>Fecha:</strong> {{ $incidencia->fecha_reporte }}</p>
                 <p><strong>Estudiante:</strong> {{ $incidencia->estudiante->apellidos }}</p>
                 <p><strong>Estado:</strong> {{ ucfirst($incidencia->estado) }}</p>
-                <p><strong>Descripcion:</strong> {{ $incidencia->descripcion }}</p>
+                <p><strong>Descripción:</strong> {{ $incidencia->descripcion }}</p>
             </div>
         </div>
     </div>

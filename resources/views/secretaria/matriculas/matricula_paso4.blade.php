@@ -75,7 +75,7 @@
                     <div class="wizard-step__circle">2</div><span>Datos del Estudiante</span>
                 </div>
                 <div class="wizard-step">
-                    <div class="wizard-step__circle">3</div><span>Pago de Matricula</span>
+                    <div class="wizard-step__circle">3</div><span>Pago de Matrícula</span>
                 </div>
                 <div class="wizard-step">
                     <div class="wizard-step__circle">4</div><span>Asignaci&oacute;n de Cursos</span>
@@ -150,10 +150,10 @@
                 <div class="form-card">
                     <div class="summary-grid">
                         <div><strong>Usuario:</strong> {{ $credenciales['email'] }}</div>
-                        <div><strong>Contrasena temporal:</strong> {{ $credenciales['password'] }}</div>
+                        <div><strong>Contraseña temporal:</strong> {{ $credenciales['password'] }}</div>
                     </div>
                     <div class="form-note">
-                        Entrega estas credenciales al alumno y solicita que cambie la contrasena en su primer ingreso.
+                        Entrega estas credenciales al alumno y solicita que cambie la contraseña en su primer ingreso.
                     </div>
                 </div>
             @endif
@@ -184,7 +184,7 @@
                     <div><strong>Repitente:</strong> {{ $matricula->repitente ? 'Si' : 'No' }}</div>
                     <div><strong>Grado:</strong> {{ $matricula->grado?->nombre ?? '-' }}</div>
                     <div><strong>Secci&oacute;n:</strong> {{ $matricula->seccion?->nombre ?? '-' }}</div>
-                    <div><strong>Periodo:</strong>
+                    <div><strong>Período:</strong>
                         {{ $matricula->periodoAcademico?->codigo ?? '-' }}
                         @if ($matricula->periodoAcademico?->nombre)
                             - {{ $matricula->periodoAcademico->nombre }}

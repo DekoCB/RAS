@@ -315,7 +315,7 @@
                         <p class="fw-700 mb-0">{{ $matricula->anioEscolar?->nombre }}</p>
                     </div>
                     <div class="col-sm-4">
-                        <label class="form-label small text-muted fw-600">Periodo</label>
+                        <label class="form-label small text-muted fw-600">Período</label>
                         <p class="fw-700 mb-0">{{ $matricula->periodoAcademico?->nombre }}</p>
                     </div>
                     <div class="col-sm-4">

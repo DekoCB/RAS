@@ -551,8 +551,8 @@
                                 <i data-feather="layers"></i>
                                 Modulo de Finanzas
                             </div>
-                            <h4 class="eg-hero-title mb-1">Gestion de Egresos</h4>
-                            <p class="eg-hero-sub">Administra gastos y salidas de caja del periodo seleccionado.</p>
+                            <h4 class="eg-hero-title mb-1">Gestión de Egresos</h4>
+                            <p class="eg-hero-sub">Administra gastos y salidas de caja del período seleccionado.</p>
                         </div>
                     </div>
                     <div class="d-flex gap-2 flex-wrap">
@@ -579,7 +579,7 @@
                         <i data-feather="credit-card"></i>
                     </div>
                     <div class="flex-grow-1 min-w-0">
-                        <div class="eg-kpi-label">Total del periodo</div>
+                        <div class="eg-kpi-label">Total del período</div>
                         <div class="eg-kpi-value danger">S/ {{ number_format((float) ($kpis['total_periodo'] ?? 0), 2) }}</div>
                         <div class="eg-kpi-sub">
                             {{ ($filtros['fecha_inicio_input'] ?? '-') ?: 'Inicio' }}
@@ -640,7 +640,7 @@
             <div class="eg-filter-header-icon">
                 <i data-feather="filter"></i>
             </div>
-            <span class="eg-filter-title">Filtros de busqueda</span>
+            <span class="eg-filter-title">Filtros de búsqueda</span>
         </div>
         <div class="card-body">
             <form method="GET" action="{{ route('admin-sistema.finanzas.egresos') }}">
@@ -677,7 +677,7 @@
                     <div class="col-xl-2 col-md-6">
                         <label class="eg-filter-label">
                             <i data-feather="tag"></i>
-                            Categoria
+                            Categoría
                         </label>
                         <select name="categoria" class="form-select">
                             <option value="todas" @selected(($filtros['categoria'] ?? 'todas') === 'todas')>Todas</option>
@@ -736,14 +736,14 @@
                         <tr>
                             <th>Fecha</th>
                             <th>Concepto</th>
-                            <th>Categoria</th>
+                            <th>Categoría</th>
                             <th>Tipo</th>
                             <th>Docente / Curso</th>
                             <th class="text-end">Monto</th>
                             <th>Metodo</th>
                             <th>Comprobante</th>
                             <th>Estado</th>
-                            <th class="text-center">Accion</th>
+                            <th class="text-center">Acción</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -932,11 +932,11 @@
                         <div class="eg-form-section">
                             <div class="eg-form-section-title">
                                 <i data-feather="file-text"></i>
-                                Informacion principal
+                                Información principal
                             </div>
                             <div class="row g-3">
                                 <div class="col-12">
-                                    <label class="form-label">Concepto / Descripcion <span class="text-danger">*</span></label>
+                                    <label class="form-label">Concepto / Descripción <span class="text-danger">*</span></label>
                                     <input
                                         type="text"
                                         name="concepto"
@@ -950,7 +950,7 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Categoria</label>
+                                    <label class="form-label">Categoría</label>
                                     <select name="categoria" id="egresoCategoriaInput" class="form-select @error('categoria') is-invalid @enderror">
                                         @foreach ($categoriasEgreso as $valor => $label)
                                             <option value="{{ $valor }}" @selected(old('categoria', 'sin_categoria') === $valor)>{{ $label }}</option>
@@ -1145,7 +1145,7 @@
                         <textarea name="motivo_anulacion" class="form-control" rows="3" required minlength="6" maxlength="255" placeholder="Describe el motivo de la anulacion..."></textarea>
                         <div class="text-muted mt-2" style="font-size:0.76rem;">
                             <i data-feather="info" style="width:12px;height:12px;"></i>
-                            Esta accion no se puede deshacer. El registro quedara marcado como anulado.
+                            Esta acción no se puede deshacer. El registro quedara marcado como anulado.
                         </div>
                     </div>
                     <div class="modal-footer gap-2">

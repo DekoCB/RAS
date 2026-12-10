@@ -80,7 +80,7 @@
             </a>
             @if ($postulante->matricula_id)
                 <a href="{{ route($prefijoMat . 'matriculas.resumen', $postulante->matricula_id) }}" class="ad-btn ad-btn--ghost">
-                    <i data-feather="book-open"></i> Ver matricula
+                    <i data-feather="book-open"></i> Ver matrícula
                 </a>
             @elseif ($puedeMatricular)
                 <form method="POST" action="{{ route('admision.matricular', $postulante) }}" class="ad-inline">
@@ -239,7 +239,7 @@
                 <div class="ad-card__title">
                     <span class="ad-card__icon"><i data-feather="award"></i></span>
                     <div>
-                        <h2>Examen de admision</h2>
+                        <h2>Examen de admisión</h2>
                         <p>Solo se ofrecen los examenes activos del nivel {{ $postulante->nivel }}.</p>
                     </div>
                 </div>
@@ -281,7 +281,7 @@
                             </button>
                         </div>
                         <div class="ad-field c-12">
-                            <label for="observacion_examen">Observacion</label>
+                            <label for="observacion_examen">Observación</label>
                             <input id="observacion_examen" type="text" name="observacion" class="ad-input" maxlength="500"
                                    placeholder="Opcional">
                         </div>
@@ -291,7 +291,7 @@
                 <div class="ad-table-wrap" style="border:1px solid var(--ad-line);border-radius:14px">
                     <table class="ad-table">
                         <thead>
-                            <tr><th>Examen</th><th>Fecha</th><th>Puntaje</th><th>Resultado</th><th>Observacion</th></tr>
+                            <tr><th>Examen</th><th>Fecha</th><th>Puntaje</th><th>Resultado</th><th>Observación</th></tr>
                         </thead>
                         <tbody>
                             @forelse ($postulante->examenes as $ap)
@@ -328,7 +328,7 @@
                 <div class="ad-card__title">
                     <span class="ad-card__icon ad-card__icon--gold"><i data-feather="send"></i></span>
                     <div>
-                        <h2>Resultado de admision</h2>
+                        <h2>Resultado de admisión</h2>
                         <p>Se comunica al apoderado y cierra el expediente.</p>
                     </div>
                 </div>
@@ -365,12 +365,12 @@
                             </select>
                         </div>
                         <div class="ad-field c-4">
-                            <label for="canal">Canal de comunicacion</label>
+                            <label for="canal">Canal de comunicación</label>
                             <input id="canal" type="text" name="canal" class="ad-input" maxlength="120"
                                    placeholder="Opcional: WhatsApp, correo, llamada..." value="{{ $postulante->resultado_canal }}">
                         </div>
                         <div class="ad-field c-5">
-                            <label for="observacion_resultado">Observacion</label>
+                            <label for="observacion_resultado">Observación</label>
                             <input id="observacion_resultado" type="text" name="observacion" class="ad-input" maxlength="1000"
                                    placeholder="Opcional">
                         </div>

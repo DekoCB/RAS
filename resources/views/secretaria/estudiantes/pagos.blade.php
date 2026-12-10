@@ -74,7 +74,7 @@
             <table class="table jp-table mb-0">
                 <thead>
                     <tr>
-                        <th>Periodo</th>
+                        <th>Período</th>
                         <th>Concepto</th>
                         <th>Vence</th>
                         <th>Monto</th>
@@ -149,7 +149,7 @@
                 <strong>S/ {{ number_format($totalPagado ?? 0, 2) }}</strong>
             </div>
             <div class="jp-info-item">
-                <span>Ultimo pago</span>
+                <span>Último pago</span>
                 <strong>{{ $ultimoPago?->fecha_pago?->format('d/m/Y') ?? '-' }}</strong>
             </div>
             <div class="jp-info-item">

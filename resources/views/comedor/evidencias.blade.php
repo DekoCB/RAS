@@ -48,7 +48,7 @@
                            value="{{ now()->toDateString() }}" required>
                 </div>
                 <div class="col-md-5">
-                    <label for="descripcion">Descripcion</label>
+                    <label for="descripcion">Descripción</label>
                     <input id="descripcion" type="text" name="descripcion" class="form-control" maxlength="255">
                 </div>
                 <div class="col-md-4">

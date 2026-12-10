@@ -33,6 +33,7 @@ class ImprimirQrController extends Controller
         $estudiantes = Estudiante::with(['matriculas' => function ($m) use ($vigente) {
             $vigente($m)->with(['grado', 'seccion'])->latest();
         }])
+            ->habilitados()
             ->whereHas('matriculas', $vigente)
             ->when($q !== '', fn ($x) => $x->where(fn ($w) => $w->where('nombres', 'like', "%{$q}%")->orWhere('apellidos', 'like', "%{$q}%")->orWhere('dni', 'like', "%{$q}%")))
             ->orderBy('apellidos')

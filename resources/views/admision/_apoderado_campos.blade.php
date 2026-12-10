@@ -8,7 +8,7 @@
     $nac = old("{$p}_fecha_nacimiento", $postulante->{"{$p}_fecha_nacimiento"}?->toDateString());
 @endphp
 <div class="ad-field c-4">
-    <label for="{{ $p }}_parentesco">Tipo de relacion</label>
+    <label for="{{ $p }}_parentesco">Tipo de relación</label>
     <select id="{{ $p }}_parentesco" name="{{ $p }}_parentesco" class="ad-select" {{ $req }}>
         <option value="">Seleccione...</option>
         @foreach (['Madre', 'Padre', 'Tutor'] as $op)
@@ -60,13 +60,13 @@
            placeholder="Ciudad de residencia" value="{{ $v('ciudad') }}">
 </div>
 <div class="ad-field c-4">
-    <label for="{{ $p }}_telefono">Telefono / celular</label>
+    <label for="{{ $p }}_telefono">Teléfono / celular</label>
     <input id="{{ $p }}_telefono" type="text" name="{{ $p }}_telefono" class="ad-input" maxlength="40"
            placeholder="Ingrese numero de telefono" value="{{ $v('telefono') }}">
 </div>
 
 <div class="ad-field c-8">
-    <label for="{{ $p }}_direccion">Direccion</label>
+    <label for="{{ $p }}_direccion">Dirección</label>
     <input id="{{ $p }}_direccion" type="text" name="{{ $p }}_direccion" class="ad-input" maxlength="255"
            placeholder="Direccion completa" value="{{ $v('direccion') }}">
 </div>

@@ -198,7 +198,7 @@ class AcademicoController extends Controller
 
         Evaluacion::create($data);
 
-        return back()->with('status', 'Evaluacion registrada.');
+        return back()->with('status', 'Evaluación registrada.');
     }
 
     /** Ranking de una evaluacion y carga de puntajes. */
@@ -248,7 +248,7 @@ class AcademicoController extends Controller
     {
         $evaluacion->delete();
 
-        return redirect()->route('academico.evaluaciones')->with('status', 'Evaluacion eliminada.');
+        return redirect()->route('academico.evaluaciones')->with('status', 'Evaluación eliminada.');
     }
 
     // ── RF-38: recuperacion, refuerzo y nivelacion ────────────────────

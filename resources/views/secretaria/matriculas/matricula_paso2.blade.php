@@ -52,7 +52,7 @@
                     <div class="wizard-step__circle">2</div><span>Datos del Estudiante</span>
                 </div>
                 <div class="wizard-step">
-                    <div class="wizard-step__circle">3</div><span>Pago de Matricula</span>
+                    <div class="wizard-step__circle">3</div><span>Pago de Matrícula</span>
                 </div>
                 <div class="wizard-step">
                     <div class="wizard-step__circle">4</div><span>Asignaci&oacute;n de Cursos</span>
@@ -208,7 +208,7 @@
                             value="{{ old('alumno_apellidos', $paso2['alumno_apellidos'] ?? '') }}">
                     </div>
                     <div>
-                        <label class="form-label">Fecha de Nacimiento</label>
+                        <label class="form-label">Fecha de nacimiento</label>
                         <input type="date" class="form-control jp-critical-field" name="alumno_nacimiento" required
                             value="{{ old('alumno_nacimiento', $paso2['alumno_nacimiento'] ?? '') }}">
                     </div>
@@ -281,7 +281,7 @@
                             value="{{ old('apoderado_apellidos', $paso2['apoderado_apellidos'] ?? '') }}">
                     </div>
                     <div>
-                        <label class="form-label">Fecha de Nacimiento</label>
+                        <label class="form-label">Fecha de nacimiento</label>
                         <input type="date" class="form-control jp-critical-field" name="apoderado_nacimiento" required
                             value="{{ old('apoderado_nacimiento', $paso2['apoderado_nacimiento'] ?? '') }}">
                         @error('apoderado_nacimiento')
@@ -387,7 +387,7 @@
                                 value="{{ old('apoderado2_apellidos', $paso2['apoderado2_apellidos'] ?? '') }}">
                         </div>
                         <div>
-                            <label class="form-label">Fecha de Nacimiento</label>
+                            <label class="form-label">Fecha de nacimiento</label>
                             <input type="date" class="form-control" name="apoderado2_nacimiento"
                                 value="{{ old('apoderado2_nacimiento', $paso2['apoderado2_nacimiento'] ?? '') }}">
                             @error('apoderado2_nacimiento')

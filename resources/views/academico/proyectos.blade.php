@@ -39,7 +39,7 @@
                     </select>
                 </div>
                 <div class="col-md-5">
-                    <label for="titulo">Titulo</label>
+                    <label for="titulo">Título</label>
                     <input id="titulo" type="text" name="titulo" class="form-control" required maxlength="180">
                 </div>
                 <div class="col-md-2">
@@ -80,7 +80,7 @@
                     <input id="responsable" type="text" name="responsable" class="form-control">
                 </div>
                 <div class="col-12">
-                    <label for="descripcion">Descripcion</label>
+                    <label for="descripcion">Descripción</label>
                     <textarea id="descripcion" name="descripcion" class="form-control" rows="3"></textarea>
                 </div>
                 <div class="col-12 mod-form__pie">
@@ -96,7 +96,7 @@
         <div class="mod-table-wrap">
             <table class="mod-table">
                 <thead>
-                    <tr><th>Titulo</th><th>Tipo</th><th>Nivel / curso</th><th>Periodo</th><th>Responsable</th><th>Estado</th><th></th></tr>
+                    <tr><th>Título</th><th>Tipo</th><th>Nivel / curso</th><th>Período</th><th>Responsable</th><th>Estado</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($proyectos as $p)

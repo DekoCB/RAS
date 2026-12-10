@@ -390,8 +390,8 @@
             <i data-feather="settings"></i>
         </div>
         <div>
-            <h6 class="fw-800 mb-1" style="color:#1e293b;font-size:.9rem;">Tarifa del Periodo Vacacional</h6>
-            <p class="mb-0" style="font-size:.78rem;color:#94a3b8;">Configura el monto que se cobra por el periodo vacacional para cada nivel educativo.</p>
+            <h6 class="fw-800 mb-1" style="color:#1e293b;font-size:.9rem;">Tarifa del Período Vacacional</h6>
+            <p class="mb-0" style="font-size:.78rem;color:#94a3b8;">Configura el monto que se cobra por el período vacacional para cada nivel educativo.</p>
         </div>
     </div>
     <a href="{{ route('admin-sistema.periodos.tarifa-vacacional') }}" class="per-bottom-btn">

@@ -125,7 +125,7 @@
             <table class="ad-table">
                 <thead>
                     <tr>
-                        <th>Codigo</th>
+                        <th>Código</th>
                         <th>Postulante</th>
                         <th>Nivel / grado</th>
                         <th>Sede</th>

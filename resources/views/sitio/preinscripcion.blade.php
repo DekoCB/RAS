@@ -15,7 +15,7 @@
 
             <div class="sw-wizard__head">
                 <p class="sw-wizard__kicker">Admisiones {{ $anio ?? '' }}</p>
-                <h1 class="sw-wizard__title">Inscripcion</h1>
+                <h1 class="sw-wizard__title">Inscripción</h1>
 
                 @if ($campana)
                     <div class="sw-progress">
@@ -36,7 +36,7 @@
                         <div class="sw-alert sw-alert--warn">
                             <strong>Las inscripciones estan cerradas por el momento.</strong>
                             <p style="margin:6px 0 0;">
-                                Aun no hay una campana de admision publicada. Escribenos y te avisamos apenas se abra.
+                                Aun no hay una campana de admisión publicada. Escribenos y te avisamos apenas se abra.
                             </p>
                         </div>
                         <a class="sw-btn sw-btn--dark" style="width:100%;justify-content:center;"
@@ -237,7 +237,7 @@
                                     </div>
 
                                     <div class="sw-field sw-col-12">
-                                        <label for="direccion">Direccion del domicilio</label>
+                                        <label for="direccion">Dirección del domicilio</label>
                                         <input id="direccion" type="text" name="direccion"
                                             value="{{ old('direccion') }}" maxlength="255">
                                     </div>
@@ -301,7 +301,7 @@
                                     </div>
 
                                     <div class="sw-field sw-col-6">
-                                        <label for="apoderado_telefono">Telefono / WhatsApp <span class="req">*</span></label>
+                                        <label for="apoderado_telefono">Teléfono / WhatsApp <span class="req">*</span></label>
                                         <input id="apoderado_telefono" type="tel" name="apoderado_telefono"
                                             value="{{ old('apoderado_telefono') }}" maxlength="40" required
                                             placeholder="9XX XXX XXX" data-paso-campo="4"
@@ -319,7 +319,7 @@
                                     </div>
 
                                     <div class="sw-field sw-col-12">
-                                        <label for="apoderado_direccion">Direccion del apoderado</label>
+                                        <label for="apoderado_direccion">Dirección del apoderado</label>
                                         <input id="apoderado_direccion" type="text" name="apoderado_direccion"
                                             value="{{ old('apoderado_direccion') }}" maxlength="255">
                                     </div>
@@ -364,7 +364,7 @@
                                 </button>
                                 <button type="button" class="sw-btn sw-btn--dark" id="btnSiguiente">Siguiente</button>
                                 <button type="submit" class="sw-btn sw-btn--gold" id="btnEnviar" hidden>
-                                    Enviar inscripcion
+                                    Enviar inscripción
                                 </button>
                             </div>
                         </form>

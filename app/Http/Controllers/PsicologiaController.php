@@ -60,21 +60,21 @@ class PsicologiaController extends Controller
 
         PsicologiaAtencion::create($data + ['registrado_por' => Auth::id()]);
 
-        return back()->with('status', 'Atencion registrada.');
+        return back()->with('status', 'Atención registrada.');
     }
 
     public function update(Request $request, PsicologiaAtencion $atencion)
     {
         $atencion->update($this->validar($request));
 
-        return back()->with('status', 'Atencion actualizada.');
+        return back()->with('status', 'Atención actualizada.');
     }
 
     public function destroy(PsicologiaAtencion $atencion)
     {
         $atencion->delete();
 
-        return back()->with('status', 'Atencion eliminada.');
+        return back()->with('status', 'Atención eliminada.');
     }
 
     private function validar(Request $request): array

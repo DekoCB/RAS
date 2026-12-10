@@ -496,7 +496,7 @@ $rolLabel = match(true) {
                                                                 class="sec-btn-course"
                                                                 title="No hay periodo acad&eacute;mico activo para esta seccion."
                                                                 disabled>
-                                                                <i data-feather="book-open"></i> Sin periodo
+                                                                <i data-feather="book-open"></i> Sin período
                                                             </button>
                                                         @endif
 
@@ -725,7 +725,7 @@ $rolLabel = match(true) {
                                 <div class="sec-info-chip">
                                     <div class="label">
                                         <i data-feather="calendar" style="width:12px;height:12px;"></i>
-                                        Periodo Académico
+                                        Período Académico
                                     </div>
                                     <div class="value" id="assigningPeriodoLabel">—</div>
                                 </div>

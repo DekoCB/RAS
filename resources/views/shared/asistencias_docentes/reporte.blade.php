@@ -348,7 +348,7 @@
                             <th>Fecha</th>
                             <th>Docente</th>
                             <th>DNI</th>
-                            <th>Codigo</th>
+                            <th>Código</th>
                             <th>Entrada</th>
                             <th>Salida</th>
                             <th>Estado</th>

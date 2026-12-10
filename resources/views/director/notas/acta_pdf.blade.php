@@ -64,7 +64,7 @@
 
     <div class="info-grid">
         <div class="info-item"><span class="info-label">Año escolar:</span> {{ $anio?->nombre }}</div>
-        <div class="info-item"><span class="info-label">Periodo académico:</span> {{ $periodo?->nombre }}</div>
+        <div class="info-item"><span class="info-label">Período académico:</span> {{ $periodo?->nombre }}</div>
         <div class="info-item"><span class="info-label">Evaluación:</span> {{ $data['periodo'] }}</div>
         <div class="info-item"><span class="info-label">Alcance:</span> {{ ucfirst($data['alcance']) }}</div>
     </div>

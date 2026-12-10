@@ -25,7 +25,7 @@
             <form method="POST" action="{{ route('academia.horarios.guardar') }}" class="mod-form row g-3">
                 @csrf
                 <div class="col-md-3">
-                    <label for="area">Area</label>
+                    <label for="area">Área</label>
                     <input id="area" type="text" name="area" class="form-control" required maxlength="120"
                            placeholder="Ciencias, Letras...">
                 </div>
@@ -34,7 +34,7 @@
                     <input id="curso" type="text" name="curso" class="form-control" required maxlength="120">
                 </div>
                 <div class="col-md-2">
-                    <label for="dia">Dia</label>
+                    <label for="dia">Día</label>
                     <select id="dia" name="dia" class="form-select" required>
                         @foreach ($dias as $numero => $nombre)
                             <option value="{{ $numero }}">{{ $nombre }}</option>
@@ -68,7 +68,7 @@
         </div>
         <div class="mod-table-wrap">
             <table class="mod-table">
-                <thead><tr><th>Area</th><th>Curso</th><th>Dia</th><th>Horario</th><th>Docente</th><th></th></tr></thead>
+                <thead><tr><th>Área</th><th>Curso</th><th>Día</th><th>Horario</th><th>Docente</th><th></th></tr></thead>
                 <tbody>
                     @forelse ($horarios as $h)
                         <tr>

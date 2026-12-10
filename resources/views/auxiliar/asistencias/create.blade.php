@@ -98,7 +98,7 @@
                         <input type="text" class="form-control" value="{{ $anio?->nombre ?? date('Y') }}" disabled>
                     </div>
                     <div class="col-lg-2">
-                        <label class="form-label">Periodo</label>
+                        <label class="form-label">Período</label>
                         <input type="text" class="form-control"
                             value="{{ $periodoAcademico?->codigo ?? '-' }}{{ $periodoAcademico?->nombre ? ' - ' . $periodoAcademico->nombre : '' }}"
                             disabled>

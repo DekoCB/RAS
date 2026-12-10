@@ -31,7 +31,7 @@
                 </div>
                 <div class="wizard-step" data-step="3">
                     <div class="wizard-step__circle">3</div>
-                    <span>Pago de Matricula</span>
+                    <span>Pago de Matrícula</span>
                 </div>
                 <div class="wizard-step" data-step="4">
                     <div class="wizard-step__circle">4</div>
@@ -49,7 +49,7 @@
             <div class="matricula-title">
                 <span class="matricula-icon"><i data-feather="book-open"></i></span>
                 <div>
-                    <h4>Nueva Matricula</h4>
+                    <h4>Nueva Matrícula</h4>
                     <p>Seleccione el nivel academico y grado para iniciar el proceso de matricula.</p>
                 </div>
             </div>
@@ -149,11 +149,11 @@
                         <input class="form-control" type="date">
                     </div>
                     <div>
-                        <label class="form-label">Telefono apoderado</label>
+                        <label class="form-label">Teléfono apoderado</label>
                         <input class="form-control" type="text" placeholder="Celular">
                     </div>
                     <div>
-                        <label class="form-label">Direccion</label>
+                        <label class="form-label">Dirección</label>
                         <input class="form-control" type="text" placeholder="Direccion">
                     </div>
                 </div>
@@ -183,7 +183,7 @@
                             <input class="form-control" type="text" placeholder="Operacion / Voucher">
                         </div>
                         <div>
-                            <label class="form-label">Observacion</label>
+                            <label class="form-label">Observación</label>
                             <input class="form-control" type="text" placeholder="Opcional">
                         </div>
                     </div>

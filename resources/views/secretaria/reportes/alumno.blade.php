@@ -121,10 +121,10 @@
 
                 <div class="rep-filter-card">
                     <div class="rep-kpi__label mb-2">Seguimiento</div>
-                    <div class="small text-muted mb-1">Ultima gestion: <strong>{{ $resumen['ultima_gestion'] ?? '-' }}</strong></div>
+                    <div class="small text-muted mb-1">Última gestión: <strong>{{ $resumen['ultima_gestion'] ?? '-' }}</strong></div>
                     <div class="small text-muted mb-1">Responsable: <strong>{{ $resumen['responsable'] ?? '-' }}</strong></div>
-                    <div class="small text-muted mb-1">Proxima fecha: <strong>{{ $resumen['proxima_fecha'] ?? '-' }}</strong></div>
-                    <div class="small text-muted mb-2">Accion sugerida:</div>
+                    <div class="small text-muted mb-1">Próxima fecha: <strong>{{ $resumen['proxima_fecha'] ?? '-' }}</strong></div>
+                    <div class="small text-muted mb-2">Acción sugerida:</div>
                     <div class="small">{{ $resumen['proxima_accion'] ?? '-' }}</div>
                     <div class="mt-2">
                         <span class="rep-badge {{ $riesgoClass }}">{{ $resumen['riesgo_label'] ?? 'Sin riesgo' }}</span>
@@ -212,7 +212,7 @@
                         <thead>
                             <tr>
                                 <th>Concepto</th>
-                                <th>Periodo</th>
+                                <th>Período</th>
                                 <th>Monto</th>
                                 <th>Saldo</th>
                                 <th>Vencimiento</th>

@@ -18,7 +18,7 @@
             <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
                 <div>
                     <div class="jp-pill">Permisos</div>
-                    <h5 class="mb-1">Gestion de permisos</h5>
+                    <h5 class="mb-1">Gestión de permisos</h5>
                     <p class="mb-0 opacity-75">
                         Crea permisos y asigna accesos por rol en el sistema.
                     </p>

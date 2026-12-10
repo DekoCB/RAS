@@ -76,7 +76,7 @@
                 </div>
 
                 <div class="bib-c6">
-                    <label class="bib-etiqueta" for="titulo">Titulo leido</label>
+                    <label class="bib-etiqueta" for="titulo">Título leído</label>
                     <input id="titulo" type="text" name="titulo" class="bib-input" required maxlength="200"
                            value="{{ old('titulo', $lectura->titulo) }}">
                 </div>

@@ -67,17 +67,17 @@
                 </div>
 
                 <div class="col-md-3">
-                    <label for="telefono_central">Telefono oficina central</label>
+                    <label for="telefono_central">Teléfono oficina central</label>
                     <input id="telefono_central" type="text" name="telefono_central" class="form-control"
                            value="{{ old('telefono_central', $institucion->telefono_central) }}">
                 </div>
                 <div class="col-md-3">
-                    <label for="telefono_secundaria">Telefono oficina secundaria</label>
+                    <label for="telefono_secundaria">Teléfono oficina secundaria</label>
                     <input id="telefono_secundaria" type="text" name="telefono_secundaria" class="form-control"
                            value="{{ old('telefono_secundaria', $institucion->telefono_secundaria) }}">
                 </div>
                 <div class="col-md-3">
-                    <label for="telefono_adicional">Telefono adicional</label>
+                    <label for="telefono_adicional">Teléfono adicional</label>
                     <input id="telefono_adicional" type="text" name="telefono_adicional" class="form-control"
                            value="{{ old('telefono_adicional', $institucion->telefono_adicional) }}">
                 </div>
@@ -92,7 +92,7 @@
                            value="{{ old('whatsapp', $institucion->whatsapp) }}">
                 </div>
                 <div class="col-md-6">
-                    <label for="direccion">Direccion</label>
+                    <label for="direccion">Dirección</label>
                     <input id="direccion" type="text" name="direccion" class="form-control"
                            value="{{ old('direccion', $institucion->direccion) }}">
                 </div>
@@ -102,7 +102,7 @@
                            value="{{ old('referencia_direccion', $institucion->referencia_direccion) }}">
                 </div>
                 <div class="col-md-12">
-                    <label for="horario_atencion">Horario de atencion</label>
+                    <label for="horario_atencion">Horario de atención</label>
                     <input id="horario_atencion" type="text" name="horario_atencion" class="form-control"
                            value="{{ old('horario_atencion', $institucion->horario_atencion) }}">
                 </div>
@@ -192,7 +192,7 @@
                     <input id="valor_nombre" type="text" name="nombre" class="form-control" required maxlength="120">
                 </div>
                 <div class="col-md-7">
-                    <label for="valor_descripcion">Descripcion</label>
+                    <label for="valor_descripcion">Descripción</label>
                     <input id="valor_descripcion" type="text" name="descripcion" class="form-control">
                 </div>
                 <div class="col-md-2 d-flex align-items-end">
@@ -203,7 +203,7 @@
             <div class="mod-table-wrap">
                 <table class="mod-table">
                     <thead>
-                        <tr><th>#</th><th>Valor</th><th>Descripcion</th><th></th></tr>
+                        <tr><th>#</th><th>Valor</th><th>Descripción</th><th></th></tr>
                     </thead>
                     <tbody>
                         @forelse ($valores as $v)
@@ -256,7 +256,7 @@
             <div class="mod-table-wrap">
                 <table class="mod-table">
                     <thead>
-                        <tr><th>#</th><th>Frase</th><th>Area</th><th></th></tr>
+                        <tr><th>#</th><th>Frase</th><th>Área</th><th></th></tr>
                     </thead>
                     <tbody>
                         @forelse ($frases as $f)

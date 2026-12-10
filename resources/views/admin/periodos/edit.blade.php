@@ -126,7 +126,7 @@
                         <div class="col-12">
                             <div class="form-check form-switch">
                                 <input class="form-check-input" type="checkbox" name="activo" id="activoSwitch" value="1" {{ old('activo', $periodo->activo) ? 'checked' : '' }}>
-                                <label class="form-check-label fw-700" for="activoSwitch">Periodo Activo</label>
+                                <label class="form-check-label fw-700" for="activoSwitch">Período Activo</label>
                             </div>
                             <small class="text-muted">Se usa por defecto cuando no hay fechas especificas.</small>
                         </div>

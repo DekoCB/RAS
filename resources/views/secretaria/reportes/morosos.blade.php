@@ -105,7 +105,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="form-label small text-muted">Seccion</label>
+                    <label class="form-label small text-muted">Sección</label>
                     <select name="seccion_id" class="form-select">
                         <option value="">Todas</option>
                         @foreach ($secciones as $seccion)
@@ -165,7 +165,7 @@
                     <label class="form-label small text-muted">Orden</label>
                     <select name="orden" class="form-select">
                         <option value="vencimiento_asc" @selected(($filters['orden'] ?? 'vencimiento_asc') === 'vencimiento_asc')>Vence primero</option>
-                        <option value="vencimiento_desc" @selected(($filters['orden'] ?? '') === 'vencimiento_desc')>Vence ultimo</option>
+                        <option value="vencimiento_desc" @selected(($filters['orden'] ?? '') === 'vencimiento_desc')>Vence último</option>
                         <option value="saldo_desc" @selected(($filters['orden'] ?? '') === 'saldo_desc')>Saldo mayor</option>
                         <option value="saldo_asc" @selected(($filters['orden'] ?? '') === 'saldo_asc')>Saldo menor</option>
                         <option value="reciente" @selected(($filters['orden'] ?? '') === 'reciente')>Mas recientes</option>
@@ -206,7 +206,7 @@
                         <tr>
                             <th>Alumno</th>
                             <th>Concepto</th>
-                            <th>Periodo</th>
+                            <th>Período</th>
                             <th>Monto</th>
                             <th>Saldo</th>
                             <th>Vencimiento</th>

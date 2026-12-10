@@ -71,7 +71,7 @@ class IncidenciaController extends Controller
 
         $grados = \App\Models\Grado::orderBy('orden')->get();
         $anios = AnioEscolar::orderByDesc('fecha_inicio')->get();
-        $estudiantes = Estudiante::orderBy('apellidos')->orderBy('nombres')->get();
+        $estudiantes = Estudiante::habilitados()->orderBy('apellidos')->orderBy('nombres')->get();
         $anioActivoId = $anios->first()?->id;
 
         return view('secretaria.incidencias.index', compact(
@@ -89,7 +89,7 @@ class IncidenciaController extends Controller
     public function create()
     {
         $anios = AnioEscolar::orderByDesc('fecha_inicio')->get();
-        $estudiantes = Estudiante::orderBy('apellidos')->orderBy('nombres')->get();
+        $estudiantes = Estudiante::habilitados()->orderBy('apellidos')->orderBy('nombres')->get();
 
         return view('secretaria.incidencias.create', compact('anios', 'estudiantes'));
     }

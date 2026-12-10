@@ -57,7 +57,7 @@
             <div>
                 <h5 class="jp-docente-filter-title">Secciones asignadas</h5>
                 <p class="jp-docente-filter-sub">
-                    Estas secciones corresponden al periodo academico avigente.
+                    Estas secciones corresponden al período academico avigente.
                 </p>
                 <div class="jp-docente-filter-meta">
                     <span class="jp-docente-filter-pill">

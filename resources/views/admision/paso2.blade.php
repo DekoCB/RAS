@@ -38,7 +38,7 @@
                     <span class="ad-card__icon"><i data-feather="users"></i></span>
                     <div>
                         <h2>Apoderado principal</h2>
-                        <p>A este contacto se le comunica el resultado. Son los mismos datos que pide la matricula, asi no se vuelven a digitar.</p>
+                        <p>A este contacto se le comunica el resultado. Son los mismos datos que pide la matrícula, asi no se vuelven a digitar.</p>
                     </div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                     <span class="ad-card__icon ad-card__icon--gold"><i data-feather="user-plus"></i></span>
                     <div>
                         <h2>Segundo apoderado</h2>
-                        <p>Opcional: el otro padre, madre o tutor que tambien responde por el postulante.</p>
+                        <p>Opcional: el otro padre, madre o tutor que también responde por el postulante.</p>
                     </div>
                 </div>
                 <div class="ad-card__aside">

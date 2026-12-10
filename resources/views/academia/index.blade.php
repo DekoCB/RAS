@@ -16,7 +16,7 @@
 
 @section('content')
     @include('partials.modulo', [
-        'acciones' => '<a href="' . route('academia.horarios') . '" class="mod-btn-ghost">Horarios por area</a>',
+        'acciones' => '<a href="' . route('academia.horarios') . '" class="mod-btn-ghost">Horarios por área</a>',
     ])
 
     <div class="mod-stats">
@@ -89,11 +89,11 @@
                     <input id="dni" type="text" name="dni" class="form-control" maxlength="20">
                 </div>
                 <div class="col-md-3">
-                    <label for="telefono">Telefono</label>
+                    <label for="telefono">Teléfono</label>
                     <input id="telefono" type="text" name="telefono" class="form-control">
                 </div>
                 <div class="col-md-3">
-                    <label for="area">Area</label>
+                    <label for="area">Área</label>
                     <input id="area" type="text" name="area" class="form-control" placeholder="Ciencias, Letras...">
                 </div>
                 <div class="col-md-2">
@@ -126,7 +126,7 @@
         <div class="mod-table-wrap">
             <table class="mod-table">
                 <thead>
-                    <tr><th>Alumno</th><th>Tipo</th><th>Area</th><th>Pension</th><th>Universidad</th><th>Estado</th><th></th></tr>
+                    <tr><th>Alumno</th><th>Tipo</th><th>Área</th><th>Pension</th><th>Universidad</th><th>Estado</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($alumnos as $al)

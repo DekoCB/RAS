@@ -19,7 +19,7 @@
                 <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3">
                     <div>
                         <h4 class="mb-1">Registrar incidencia</h4>
-                        <p class="mb-0 text-muted">Completa la informacion para registrar la incidencia.</p>
+                        <p class="mb-0 text-muted">Completa la información para registrar la incidencia.</p>
                     </div>
                     <a href="{{ route('secretaria.incidencias.index') }}" class="btn btn-outline-secondary">
                         Volver
@@ -94,7 +94,7 @@
                                     value="{{ date('Y-m-d') }}" required>
                             </div>
                             <div class="col-12">
-                                <label class="form-label">Descripcion</label>
+                                <label class="form-label">Descripción</label>
                                 <textarea name="descripcion" class="form-control" rows="4" required></textarea>
                             </div>
                         </div>

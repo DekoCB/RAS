@@ -177,7 +177,7 @@
             <div id="logWrap" style="display:none; margin-top:1rem;">
                 <div style="font-size:.78rem;font-weight:700;color:#374151;margin-bottom:.4rem;display:flex;align-items:center;gap:.35rem;">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:14px;height:14px;stroke:#7c3aed"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
-                    Ultimos registros de esta sesion
+                    Ultimos registros de esta sesión
                 </div>
                 <ul class="qr-log" id="logList"></ul>
             </div>
@@ -193,7 +193,7 @@
         <ul>
             <li>No se permiten registros duplicados del mismo tipo (ENTRADA/SALIDA) en el mismo dia.</li>
             <li>El docente debe estar en estado <strong>activo</strong> para registrar asistencia.</li>
-            <li>Tambien se registra asistencia de Auxiliares, Secretarias y Directores por este lector.</li>
+            <li>También se registra asistencia de Auxiliares, Secretarias y Directores por este lector.</li>
         </ul>
     </div>
 

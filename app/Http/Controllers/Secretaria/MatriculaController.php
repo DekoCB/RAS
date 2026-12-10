@@ -821,7 +821,7 @@ class MatriculaController extends Controller
         if ((int) $data['assigning_seccion_id'] !== (int) $seccion->id) {
             return redirect()
                 ->route($this->seccionesIndexRoute())
-                ->with('error', 'No se pudo identificar la seccion para asignar cursos.')
+                ->with('error', 'No se pudo identificar la sección para asignar cursos.')
                 ->withInput();
         }
 
@@ -901,7 +901,7 @@ class MatriculaController extends Controller
         if ((int) $request->input('editing_seccion_id') !== (int) $seccion->id) {
             return redirect()
                 ->route($this->seccionesIndexRoute())
-                ->with('error', 'No se pudo identificar la seccion a editar.')
+                ->with('error', 'No se pudo identificar la sección a editar.')
                 ->withInput();
         }
 
@@ -954,7 +954,7 @@ class MatriculaController extends Controller
 
         return redirect()
             ->route($this->seccionesIndexRoute())
-            ->with('status', 'Seccion actualizada correctamente.');
+            ->with('status', 'Sección actualizada correctamente.');
     }
 
     public function eliminarSeccionDirector(Seccion $seccion)
@@ -986,7 +986,7 @@ class MatriculaController extends Controller
 
         return redirect()
             ->route($this->seccionesIndexRoute())
-            ->with('status', 'Seccion eliminada correctamente.');
+            ->with('status', 'Sección eliminada correctamente.');
     }
 
     public function guardarPaso2(Request $request)
@@ -1168,14 +1168,14 @@ class MatriculaController extends Controller
         if ($periodoId <= 0) {
             return redirect()
                 ->route($this->routePrefix() . 'matriculas.paso1')
-                ->with('error', 'Selecciona un periodo academico antes de continuar.');
+                ->with('error', 'Selecciona un período academico antes de continuar.');
         }
 
         $periodo = PeriodoAcademico::find($periodoId);
         if (!$periodo) {
             return redirect()
                 ->route($this->routePrefix() . 'matriculas.paso1')
-                ->with('error', 'El periodo academico seleccionado ya no existe. Vuelve a seleccionarlo.');
+                ->with('error', 'El período academico seleccionado ya no existe. Vuelve a seleccionarlo.');
         }
 
         if ((int) ($anio->id ?? 0) !== (int) $periodo->anio_escolar_id) {
@@ -2175,7 +2175,7 @@ class MatriculaController extends Controller
 
         if (!$seccion) {
             return redirect()->route($this->routePrefix() . 'matriculas.paso1')
-                ->with('error', 'No se encontro la seccion de la matricula.');
+                ->with('error', 'No se encontro la sección de la matricula.');
         }
 
         $yaAsignados = $seccion->cursos()
