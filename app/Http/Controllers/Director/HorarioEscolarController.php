@@ -464,6 +464,7 @@ class HorarioEscolarController extends Controller
             $hojas[] = [
                 'titulo' => 'HORARIO DE ' . HorarioModelo::nombreNivel($nivelSec),
                 'subtitulo' => trim(($seccion?->grado?->nombre ?? '') . ' - Sección ' . ($seccion?->nombre ?? '')),
+                'hoja' => trim(($seccion?->grado?->nombre ?? 'Horario') . ' ' . ($seccion?->nombre ?? '')),
                 'detalle' => 'Año ' . $anio->nombre . ($periodo ? ' · ' . $periodo->nombre : ''),
                 'tema' => 'colegio',
                 'filas' => HorarioModelo::filas($items, $niveles->get($nivelSec), fn ($h) => [

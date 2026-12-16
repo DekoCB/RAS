@@ -89,7 +89,7 @@ class HorarioModelo
 
         foreach ($hojas ?: [['titulo' => 'HORARIO', 'subtitulo' => 'Sin horarios para los filtros elegidos', 'detalle' => '', 'tema' => 'colegio', 'filas' => []]] as $i => $h) {
             $docente = ($h['tema'] ?? 'colegio') === 'docente';
-            $nombre = preg_replace('/[\\\\\/\?\*\[\]:]/', ' ', mb_substr(trim($h['subtitulo'] ?: $h['titulo']), 0, 28));
+            $nombre = preg_replace('/[\\\\\/\?\*\[\]:]/', ' ', mb_substr(trim($h['hoja'] ?? ($h['subtitulo'] ?: $h['titulo'])), 0, 30));
             $nombre = trim($nombre) ?: 'Horario';
             while (in_array(mb_strtolower($nombre), $usados, true)) {
                 $nombre = mb_substr($nombre, 0, 25) . ' ' . ($i + 1);

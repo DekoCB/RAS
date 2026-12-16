@@ -51,6 +51,7 @@ class HorarioController extends Controller
             'titulo' => 'HORARIO DOCENTE',
             'subtitulo' => 'Prof. ' . ($request->user()->name ?? ''),
             'detalle' => ($anio ? 'Año ' . $anio->nombre : '') . ($periodo ? ' · ' . $periodo->nombre : '') . ' · ' . $items->count() . ' horas semanales',
+            'hoja' => 'Mi horario',
             'tema' => 'docente',
             'filas' => HorarioModelo::filas($items, $nivel, fn ($h) => [
                 'texto' => trim(($h->seccion?->grado?->nombre ?? '') . ' ' . ($h->seccion?->nombre ?? '')),
