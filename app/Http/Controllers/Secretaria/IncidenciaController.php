@@ -67,7 +67,7 @@ class IncidenciaController extends Controller
 
         $tipos = ['Fisico', 'Verbal', 'Bullying', 'Ciberbullying', 'Sexual', 'Disciplinaria', 'Conducta', 'Academica', 'Otro'];
         $gravedades = ['Leve', 'Moderada', 'Grave', 'Critica'];
-        $estados = ['abierta', 'cerrada'];
+        $estados = Incidencia::ESTADOS;
 
         $grados = \App\Models\Grado::orderBy('orden')->get();
         $anios = AnioEscolar::orderByDesc('fecha_inicio')->get();
@@ -131,8 +131,13 @@ class IncidenciaController extends Controller
 
     public function update(Request $request, Incidencia $incidencia)
     {
+        $this->soloAdministrador($request);
+
         $data = $request->validate([
-            'estado' => ['required', 'string', 'max:30'],
+            'estado' => ['sometimes', 'required', 'string', 'in:' . implode(',', Incidencia::ESTADOS)],
+            'tipo' => ['sometimes', 'required', 'string', 'max:50'],
+            'gravedad' => ['sometimes', 'required', 'string', 'max:30'],
+            'descripcion' => ['sometimes', 'required', 'string'],
             'seguimiento' => ['nullable', 'string'],
         ]);
 
@@ -145,10 +150,18 @@ class IncidenciaController extends Controller
 
     public function destroy(Request $request, Incidencia $incidencia)
     {
+        $this->soloAdministrador($request);
+
         $incidencia->delete();
 
         AuditoriaService::log($request->user()?->id, 'eliminar', 'incidencias', $incidencia->id, null, $request);
 
         return redirect()->route($this->routePrefix() . 'incidencias.index')->with('status', 'Incidencia eliminada.');
+    }
+
+    /** Modificar o eliminar incidencias queda reservado al administrador del sistema. */
+    private function soloAdministrador(Request $request): void
+    {
+        abort_unless($request->user()?->hasRole('SuperAdmin'), 403, 'Solo el administrador puede modificar o eliminar incidencias.');
     }
 }

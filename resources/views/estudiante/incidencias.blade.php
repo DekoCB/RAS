@@ -49,7 +49,7 @@
                 <div class="in-top">
                     @if ($i->gravedad)<span class="in-tag">{{ ucfirst($i->gravedad) }}</span>@endif
                     @if ($i->tipo)<span class="in-tag" style="--c:#1d2a7a">{{ ucfirst($i->tipo) }}</span>@endif
-                    <span class="in-tag" style="--c: {{ $i->estado === 'cerrada' ? '#16a34a' : '#6b7194' }}">{{ ucfirst($i->estado) }}</span>
+                    <span class="in-tag" style="--c: {{ $i->estado === 'cerrada' ? '#16a34a' : '#6b7194' }}">{{ ucfirst(str_replace('_', ' ', $i->estado)) }}</span>
                     <span class="in-meta">{{ \Illuminate\Support\Carbon::parse($i->fecha_reporte)->translatedFormat('d \d\e F \d\e Y') }}
                         @if ($i->curso) · {{ $i->curso->nombre }}@endif
                         @if ($i->reportadoPor) · Reportado por {{ $i->reportadoPor->name }}@endif</span>

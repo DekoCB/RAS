@@ -10,15 +10,11 @@ use App\Models\HorarioEscolar;
 use App\Models\PeriodoAcademico;
 use App\Models\Seccion;
 use App\Models\User;
+use App\Services\HorarioModelo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Carbon;
-use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Style\Alignment;
-use PhpOffice\PhpSpreadsheet\Style\Fill;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class HorarioEscolarController extends Controller
 {
@@ -428,153 +424,57 @@ class HorarioEscolarController extends Controller
 
     public function listaExcel(Request $request)
     {
-        $anios = AnioEscolar::orderBy('nombre', 'desc')->get();
-
-        $anioSeleccionado = $request->input('anio_escolar_id');
-        $anio = $anios->firstWhere('id', (int) $anioSeleccionado)
-            ?? AnioEscolar::where('activo', true)->first()
-            ?? $anios->first();
-
-        $periodos = collect();
-        $periodo = null;
-        $nivel = $request->input('nivel');
-        $seccion = null;
-
-        if ($anio) {
-            $periodos = $anio->periodosAcademicos()->orderBy('orden')->get();
-            $periodoId = (int) $request->input('periodo_academico_id');
-            $periodo = $periodos->firstWhere('id', $periodoId)
-                ?? PeriodoAcademico::actualParaAnio($anio->id);
-        }
-
-        $seccionId = (int) $request->input('seccion_id');
-        if ($seccionId && $anio) {
-            $seccion = Seccion::with('grado')
-                ->where('anio_escolar_id', $anio->id)
-                ->where('id', $seccionId)
-                ->first();
-        }
-
-        $horarios = Horario::with(['seccion.grado', 'curso', 'docente', 'periodoAcademico'])
-            ->when($anio, function ($query) use ($anio) {
-                $query->where('anio_escolar_id', $anio->id);
-            })
-            ->when($periodo, function ($query) use ($periodo) {
-                $query->where('periodo_academico_id', $periodo->id);
-            })
-            ->when($seccion, function ($query) use ($seccion) {
-                $query->where('seccion_id', $seccion->id);
-            })
-            ->when($nivel, function ($query) use ($nivel) {
-                $query->whereHas('seccion.grado', function ($sub) use ($nivel) {
-                    $sub->where('nivel', $nivel);
-                });
-            })
-            ->orderBy('seccion_id')
-            ->orderByRaw("FIELD(dia_semana, 'Lunes','Martes','Miercoles','Jueves','Viernes','Sabado','Domingo')")
-            ->orderBy('hora_inicio')
-            ->get();
-        $horarios = Horario::fusionar($horarios);
-
-        $titulo = 'Horarios';
-        if ($anio) {
-            $titulo .= ' ' . $anio->nombre;
-        }
-        if ($periodo) {
-            $titulo .= ' - ' . $periodo->codigo . ' ' . $periodo->nombre;
-        }
-        if ($seccion) {
-            $titulo .= ' - ' . ($seccion->grado?->nombre ?? '') . ' ' . $seccion->nombre;
-        }
-
-        $headers = ['Anio', 'Periodo', 'Seccion', 'Dia', 'Hora inicio', 'Hora fin', 'Curso', 'Docente'];
-        $rows = [];
-
-        foreach ($horarios as $item) {
-            $seccionLabel = trim(
-                ($item->seccion?->grado?->nivel ?? '-') . ' ' .
-                ($item->seccion?->grado?->nombre ?? '-') . ' - ' .
-                ($item->seccion?->nombre ?? '-')
-            );
-            $periodoLabel = $item->periodoAcademico
-                ? ($item->periodoAcademico->codigo . ' - ' . $item->periodoAcademico->nombre)
-                : ($periodo ? $periodo->codigo . ' - ' . $periodo->nombre : '-');
-
-            $rows[] = [
-                $anio?->nombre ?? '-',
-                $periodoLabel,
-                $seccionLabel,
-                $item->dia_semana ?? '-',
-                $item->hora_inicio ?? '-',
-                $item->hora_fin ?? '-',
-                $item->curso?->nombre ?? '-',
-                $item->docente?->name ?? 'Sin asignar',
-            ];
-        }
-
-        $filename = 'HORARIOS_ESCOLARES_' . now()->format('d-m-Y') . '.xlsx';
-
-        return $this->exportXlsx($titulo, $headers, $rows, $filename);
+        return HorarioModelo::excel($this->hojasModelo($request), 'HORARIOS_' . now()->format('d-m-Y') . '.xlsx');
     }
 
-    private function exportXlsx(string $titulo, array $headers, array $rows, string $filename)
+    /** Vista para imprimir con el formato de los cuadros del colegio (una seccion por hoja). */
+    public function listaImprimir(Request $request)
     {
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
+        return view('horarios.modelo', ['hojas' => $this->hojasModelo($request), 'dias' => HorarioModelo::DIAS_LABEL]);
+    }
 
-        $columnCount = count($headers);
-        $lastColumn = Coordinate::stringFromColumnIndex($columnCount);
-
-        $sheet->setCellValue('A1', $titulo);
-        $sheet->mergeCells("A1:{$lastColumn}1");
-        $sheet->getStyle("A1:{$lastColumn}1")->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'size' => 14,
-                'color' => ['rgb' => '00FF00'],
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-                'vertical' => Alignment::VERTICAL_CENTER,
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'color' => ['rgb' => '000000'],
-            ],
-        ]);
-        $sheet->getRowDimension(1)->setRowHeight(28);
-
-        $sheet->fromArray($headers, null, 'A3');
-        if (!empty($rows)) {
-            $sheet->fromArray($rows, null, 'A4');
+    /** Un cuadro por seccion segun los filtros de la lista (anio, periodo, nivel, seccion). */
+    private function hojasModelo(Request $request): array
+    {
+        $anio = AnioEscolar::find((int) $request->input('anio_escolar_id'))
+            ?? AnioEscolar::where('activo', true)->first()
+            ?? AnioEscolar::orderBy('nombre', 'desc')->first();
+        if (! $anio) {
+            return [];
         }
+        $periodo = $anio->periodosAcademicos()->where('id', (int) $request->input('periodo_academico_id'))->first()
+            ?? PeriodoAcademico::actualParaAnio($anio->id);
+        $nivel = $request->input('nivel');
+        $seccionId = (int) $request->input('seccion_id');
 
-        $sheet->getStyle("A3:{$lastColumn}3")->applyFromArray([
-            'font' => ['bold' => true],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-                'vertical' => Alignment::VERTICAL_CENTER,
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'color' => ['rgb' => 'F2F2F2'],
-            ],
-        ]);
+        $horarios = Horario::with(['seccion.grado', 'curso', 'docente'])
+            ->where('anio_escolar_id', $anio->id)
+            ->when($periodo, fn ($q) => $q->where('periodo_academico_id', $periodo->id))
+            ->when($seccionId, fn ($q) => $q->where('seccion_id', $seccionId))
+            ->when($nivel, fn ($q) => $q->whereHas('seccion.grado', fn ($g) => $g->where('nivel', $nivel)))
+            ->orderBy('hora_inicio')
+            ->get();
 
-        $sheet->setAutoFilter("A3:{$lastColumn}3");
-        $sheet->freezePane('A4');
-
-        for ($i = 1; $i <= $columnCount; $i++) {
-            $sheet->getColumnDimension(Coordinate::stringFromColumnIndex($i))->setAutoSize(true);
+        $niveles = HorarioEscolar::all()->keyBy('nivel');
+        $hojas = [];
+        foreach ($horarios->groupBy('seccion_id') as $items) {
+            $seccion = $items->first()->seccion;
+            $nivelSec = $seccion?->grado?->nivel;
+            $conDocente = $nivelSec === 'Secundaria';
+            $hojas[] = [
+                'titulo' => 'HORARIO DE ' . HorarioModelo::nombreNivel($nivelSec),
+                'subtitulo' => trim(($seccion?->grado?->nombre ?? '') . ' - Sección ' . ($seccion?->nombre ?? '')),
+                'detalle' => 'Año ' . $anio->nombre . ($periodo ? ' · ' . $periodo->nombre : ''),
+                'tema' => 'colegio',
+                'filas' => HorarioModelo::filas($items, $niveles->get($nivelSec), fn ($h) => [
+                    'texto' => mb_strtoupper($h->curso?->nombre ?? '-'),
+                    'sub' => $conDocente ? ($h->docente?->name ?? '') : '',
+                ]),
+            ];
         }
+        usort($hojas, fn ($x, $y) => strnatcasecmp($x['subtitulo'], $y['subtitulo']));
 
-        $writer = new Xlsx($spreadsheet);
-
-        return response()->streamDownload(function () use ($writer) {
-            $writer->save('php://output');
-        }, $filename, [
-            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        ]);
+        return $hojas;
     }
 
     private function routePrefix(): string

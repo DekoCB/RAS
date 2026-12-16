@@ -15,6 +15,8 @@
         .cm-date { font-size: .78rem; color: #6b7194; }
         .cm-item h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; color: #0f1742; }
         .cm-item p { margin: 0; color: #3b4163; white-space: pre-line; }
+        .cm-fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+        .cm-fotos img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); display: block; }
         .cm-event { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; background: #eef0fa; color: #1d2a7a; padding: 4px 12px; border-radius: 10px; font-weight: 700; font-size: .8rem; }
     </style>
 @endpush
@@ -46,6 +48,13 @@
                 </div>
                 <h3>{{ $c->titulo }}</h3>
                 @if ($c->contenido)<p>{{ $c->contenido }}</p>@endif
+                @if (! empty($c->imagenes))
+                    <div class="cm-fotos">
+                        @foreach ($c->imagenesUrl() as $url)
+                            <a href="{{ $url }}" target="_blank" rel="noopener"><img src="{{ $url }}" alt="Imagen del comunicado" loading="lazy"></a>
+                        @endforeach
+                    </div>
+                @endif
                 @if ($c->fecha_evento)
                     <span class="cm-event"><i data-feather="calendar" style="width:14px;height:14px;"></i>
                         {{ $c->fecha_evento->translatedFormat('l j \d\e F') }}@if ($c->fecha_fin && !$c->fecha_fin->isSameDay($c->fecha_evento)) al {{ $c->fecha_fin->translatedFormat('j \d\e F') }}@endif

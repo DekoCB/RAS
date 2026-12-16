@@ -17,6 +17,7 @@ class Comunicado extends Model
         'publicar_hasta' => 'date',
         'importante'     => 'boolean',
         'activo'         => 'boolean',
+        'imagenes'       => 'array',
     ];
 
     public const TIPOS = [
@@ -59,6 +60,12 @@ class Comunicado extends Model
             ->whereIn('destinatarios', ['todos', $publico])
             ->where(fn ($w) => $w->whereNull('publicar_desde')->orWhere('publicar_desde', '<=', $hoy))
             ->where(fn ($w) => $w->whereNull('publicar_hasta')->orWhere('publicar_hasta', '>=', $hoy));
+    }
+
+    /** URLs publicas de las imagenes adjuntas. */
+    public function imagenesUrl(): array
+    {
+        return array_map(fn ($ruta) => url('storage/' . $ruta), $this->imagenes ?? []);
     }
 
     public function colorTipo(): string

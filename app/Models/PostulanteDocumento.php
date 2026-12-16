@@ -17,6 +17,8 @@ class PostulanteDocumento extends Model
         'dni_postulante'       => 'Copia de DNI del postulante',
         'boleta_notas'         => 'Boleta de calificaciones',
         'constancia_no_adeudo' => 'Constancia de no adeudo',
+        'partida_nacimiento'   => 'Partida o acta de nacimiento',
+        'constancia_conducta'  => 'Constancia de buena conducta',
     ];
 
     public const OPCIONALES = [

@@ -197,6 +197,7 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         Route::get('horarios', [HorarioEscolarController::class, 'index'])->name('horarios.index');
         Route::get('horarios/lista', [HorarioEscolarController::class, 'lista'])->name('horarios.lista');
         Route::get('horarios/lista/excel', [HorarioEscolarController::class, 'listaExcel'])->name('horarios.lista.excel');
+        Route::get('horarios/lista/imprimir', [HorarioEscolarController::class, 'listaImprimir'])->name('horarios.lista.imprimir');
         Route::post('horarios/programar', [HorarioEscolarController::class, 'programar'])->name('horarios.programar');
         Route::post('horarios/cursos', [HorarioEscolarController::class, 'agregarCurso'])->name('horarios.cursos.agregar');
         Route::post('horarios/cursos/quitar', [HorarioEscolarController::class, 'quitarCurso'])->name('horarios.cursos.quitar');
@@ -352,6 +353,7 @@ Route::middleware(['auth', 'role:Director|SuperAdmin'])
         Route::get('horarios/lista', [HorarioEscolarController::class, 'lista'])->name('horarios.lista');
         Route::get('horarios/lista/excel', [HorarioEscolarController::class, 'listaExcel'])
             ->name('horarios.lista.excel');
+        Route::get('horarios/lista/imprimir', [HorarioEscolarController::class, 'listaImprimir'])->name('horarios.lista.imprimir');
         Route::post('horarios/programar', [HorarioEscolarController::class, 'programar'])->name('horarios.programar');
         Route::post('horarios/cursos', [HorarioEscolarController::class, 'agregarCurso'])->name('horarios.cursos.agregar');
         Route::post('horarios/cursos/quitar', [HorarioEscolarController::class, 'quitarCurso'])->name('horarios.cursos.quitar');
@@ -556,6 +558,7 @@ Route::middleware(['auth', 'role:Docente'])
         // ✅ Horarios
         Route::get('horarios', [DocenteHorarioController::class, 'index'])->name('horarios.index');
         Route::get('horarios/excel', [DocenteHorarioController::class, 'excel'])->name('horarios.excel');
+        Route::get('horarios/imprimir', [DocenteHorarioController::class, 'imprimir'])->name('horarios.imprimir');
 
         Route::get('asistencias/qr', [AsistenciaController::class, 'qr'])->name('asistencias.qr');
         Route::post('asistencias/scan', [AsistenciaController::class, 'scan'])->name('asistencias.scan');

@@ -13,6 +13,8 @@
                     'Solicitud de admisión (Secretaría).',
                     'Boleta de calificaciones.',
                     'Copia del DNI del estudiante.',
+                    'Partida o acta de nacimiento.',
+                    'Constancia de buena conducta.',
                     'Cuota de ingreso (Caja).',
                 ]],
                 ['titulo' => 'Entrevistas', 'icono' => '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>', 'items' => [
@@ -67,6 +69,7 @@
                         'Constancia de no adeudar del colegio de origen.',
                         'Copia de DNI del estudiante y copia simple de los padres.',
                         'Partida de nacimiento original del estudiante.',
+                        'Constancia de buena conducta.',
                         'Fotografía tamaño carnet a color.',
                     ]],
                     'Pago de matrícula (Caja).',

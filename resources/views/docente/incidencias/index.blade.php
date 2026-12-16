@@ -49,7 +49,7 @@
                             <th>Tipo</th>
                             <th>Gravedad</th>
                             <th>Estado</th>
-                            <th class="text-end">Acciones</th>
+                            @role('SuperAdmin')<th class="text-end">Acciones</th>@endrole
                         </tr>
                     </thead>
                     <tbody>
@@ -87,6 +87,7 @@
                                         {{ ucfirst($estado) }}
                                     </span>
                                 </td>
+                                @role('SuperAdmin')
                                 <td class="text-end">
                                     <a href="{{ route('docente.incidencias.edit', $incidencia) }}" class="text-primary me-2">Editar</a>
                                     <form method="POST" action="{{ route('docente.incidencias.destroy', $incidencia) }}" class="d-inline">
@@ -97,6 +98,7 @@
                                         </button>
                                     </form>
                                 </td>
+                                @endrole
                             </tr>
                         @empty
                             <tr>

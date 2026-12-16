@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Incidencia extends Model
 {
+    /** Estados de seguimiento; superado y reincidente los marca el administrador. */
+    public const ESTADOS = ['abierta', 'en_proceso', 'cerrada', 'superado', 'reincidente'];
+
     protected $guarded = [];
 
     public function anioEscolar(): BelongsTo

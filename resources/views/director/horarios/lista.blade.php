@@ -194,11 +194,11 @@
             </div>
             @if ($anio && $periodo)
                 <div class="d-flex gap-2 flex-wrap no-print">
-                    <button type="button" class="jp-docente-history-btn"
-                        onclick="window.print()">
+                    <a class="jp-docente-history-btn" target="_blank"
+                        href="{{ route($rp . 'horarios.lista.imprimir', request()->query() + ['auto' => 1]) }}">
                         <i data-feather="printer"></i>
                         Imprimir horario
-                    </button>
+                    </a>
                     <a class="jp-docente-history-btn is-success"
                         href="{{ route($rp . 'horarios.lista.excel', request()->query()) }}">
                         <i data-feather="download"></i>

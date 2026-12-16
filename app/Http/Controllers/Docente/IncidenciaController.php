@@ -167,6 +167,7 @@ class IncidenciaController extends Controller
 
     public function edit(Incidencia $incidencia)
     {
+        abort_unless(auth()->user()?->hasRole('SuperAdmin'), 403, 'Solo el administrador puede modificar o eliminar incidencias.');
         $this->autorizarIncidencia($incidencia);
 
         return view('docente.incidencias.edit', compact('incidencia'));
@@ -174,6 +175,7 @@ class IncidenciaController extends Controller
 
     public function update(Request $request, Incidencia $incidencia)
     {
+        abort_unless(auth()->user()?->hasRole('SuperAdmin'), 403, 'Solo el administrador puede modificar o eliminar incidencias.');
         $this->autorizarIncidencia($incidencia);
 
         $data = $request->validate([
@@ -190,6 +192,7 @@ class IncidenciaController extends Controller
 
     public function destroy(Request $request, Incidencia $incidencia)
     {
+        abort_unless(auth()->user()?->hasRole('SuperAdmin'), 403, 'Solo el administrador puede modificar o eliminar incidencias.');
         $this->autorizarIncidencia($incidencia);
 
         $incidencia->delete();

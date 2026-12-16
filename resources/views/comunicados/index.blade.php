@@ -74,6 +74,7 @@
                                 <strong>{{ $c->titulo }}</strong>
                                 @if ($c->importante)<i data-feather="star" style="width:13px;height:13px;color:#f59e0b;" title="Importante"></i>@endif
                                 @if ($c->contenido)<div class="small text-muted">{{ \Illuminate\Support\Str::limit($c->contenido, 90) }}</div>@endif
+                                @if (! empty($c->imagenes))<div class="small text-muted"><i data-feather="image" style="width:12px;height:12px;"></i> {{ count($c->imagenes) }} imagen(es)</div>@endif
                             </td>
                             <td>
                                 @if ($c->fecha_evento)
@@ -95,7 +96,8 @@
                                         'fecha_evento' => $c->fecha_evento?->format('Y-m-d'), 'fecha_fin' => $c->fecha_fin?->format('Y-m-d'),
                                         'publicar_desde' => $c->publicar_desde?->format('Y-m-d'), 'publicar_hasta' => $c->publicar_hasta?->format('Y-m-d'),
                                         'destinatarios' => $c->destinatarios, 'importante' => $c->importante, 'activo' => $c->activo,
-                                    ]) }}">Editar</button>
+                                        'imagenes' => collect($c->imagenes ?? [])->map(fn ($r) => ['ruta' => $r, 'url' => url('storage/' . $r)])->all(),
+                                    ], JSON_UNESCAPED_UNICODE) }}">Editar</button>
                                 <form method="POST" action="{{ route('comunicados.destroy', $c) }}" class="d-inline" onsubmit="return confirm('¿Eliminar este comunicado?')">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-sm btn-outline-danger">Eliminar</button>
@@ -114,7 +116,7 @@
     {{-- Modal crear/editar --}}
     <div class="modal fade" id="modalCom" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
-            <form method="POST" id="formCom" class="modal-content">
+            <form method="POST" id="formCom" class="modal-content" enctype="multipart/form-data">
                 @csrf
                 <span id="metodoCom"></span>
                 <div class="modal-header">
@@ -159,6 +161,12 @@
                             <label class="form-label fw-semibold">Mostrar hasta</label>
                             <input type="date" name="publicar_hasta" id="cmHasta" class="form-control">
                         </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Imágenes <small class="text-muted">(opcional · JPG, PNG o WEBP · hasta 6 de 4 MB)</small></label>
+                            <input type="file" name="imagenes[]" id="cmImagenes" class="form-control" accept="image/jpeg,image/png,image/webp" multiple>
+                            <div id="cmImagenesActuales" class="d-flex flex-wrap gap-2 mt-2"></div>
+                            <div id="cmImagenesNuevas" class="d-flex flex-wrap gap-2 mt-2"></div>
+                        </div>
                         <div class="col-md-6 form-check ms-2">
                             <input class="form-check-input" type="checkbox" name="importante" id="cmImp" value="1">
                             <label class="form-check-label" for="cmImp">Marcar como importante (se destaca en las alertas)</label>
@@ -195,7 +203,31 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('cmHasta').value = d.publicar_hasta || '';
         document.getElementById('cmImp').checked = !!d.importante;
         document.getElementById('cmActivo').checked = d.activo !== false;
+        document.getElementById('cmImagenes').value = '';
+        document.getElementById('cmImagenesNuevas').innerHTML = '';
+        var cont = document.getElementById('cmImagenesActuales');
+        cont.innerHTML = '';
+        (d.imagenes || []).forEach(function (im) {
+            var l = document.createElement('label');
+            l.style.cssText = 'position:relative;display:block;width:96px;font-size:.7rem;text-align:center;';
+            var img = document.createElement('img');
+            img.src = im.url; img.style.cssText = 'width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #ddd;';
+            var c = document.createElement('input');
+            c.type = 'checkbox'; c.name = 'quitar[]'; c.value = im.ruta;
+            l.appendChild(img); l.appendChild(document.createElement('br')); l.appendChild(c); l.appendChild(document.createTextNode(' Quitar'));
+            cont.appendChild(l);
+        });
     }
+    document.getElementById('cmImagenes').addEventListener('change', function () {
+        var cont = document.getElementById('cmImagenesNuevas');
+        cont.innerHTML = '';
+        Array.prototype.forEach.call(this.files, function (f) {
+            var img = document.createElement('img');
+            img.src = URL.createObjectURL(f);
+            img.style.cssText = 'width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #1d2a7a;';
+            cont.appendChild(img);
+        });
+    });
     document.getElementById('btnNuevoCom').addEventListener('click', function () {
         form.action = @json(route('comunicados.store'));
         document.getElementById('metodoCom').innerHTML = '';

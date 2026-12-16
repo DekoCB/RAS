@@ -1,6 +1,6 @@
 @extends('layouts.mantis')
 
-@php $rp = auth()->user()->hasRole('SuperAdmin') ? 'admin-sistema.' : 'secretaria.'; @endphp
+@php $esAdmin = auth()->user()->hasRole('SuperAdmin'); $rp = $esAdmin ? 'admin-sistema.' : 'secretaria.'; @endphp
 
 @section('title', 'Incidencias | Secretaria')
 @section('page-title', 'Incidencias')
@@ -138,6 +138,7 @@
                                     <th>Estado</th>
                                     <th>Reportado por</th>
                                     <th>Descripción</th>
+                                    @if ($esAdmin)<th class="text-end">Acciones</th>@endif
                                 </tr>
                             </thead>
                             <tbody>
@@ -167,20 +168,41 @@
                                                 $estado = strtolower($incidencia->estado ?? 'abierta');
                                                 $estadoClass = match ($estado) {
                                                     'abierta' => 'jp-incidencia-pill--abierta',
-                                                    'cerrada', 'resuelta' => 'jp-incidencia-pill--cerrada',
+                                                    'cerrada', 'resuelta', 'superado' => 'jp-incidencia-pill--cerrada',
+                                                    'reincidente' => 'jp-incidencia-pill--critica',
                                                     default => 'jp-incidencia-pill--neutral',
                                                 };
                                             @endphp
                                             <span class="jp-incidencia-pill {{ $estadoClass }}">
-                                                {{ ucfirst($estado) }}
+                                                {{ ucfirst(str_replace('_', ' ', $estado)) }}
                                             </span>
                                         </td>
                                         <td>{{ data_get($incidencia, 'reportadoPor.name', '-') }}</td>
                                         <td>{{ \Illuminate\Support\Str::limit($incidencia->descripcion, 60) }}</td>
+                                        @if ($esAdmin)
+                                            <td class="text-end text-nowrap">
+                                                @foreach (['superado' => ['Superado', 'success'], 'reincidente' => ['Reincidente', 'danger']] as $valor => [$etq, $color])
+                                                    @if ($estado !== $valor)
+                                                        <form method="POST" action="{{ route($rp . 'incidencias.update', $incidencia) }}" class="d-inline">
+                                                            @csrf @method('PUT')
+                                                            <input type="hidden" name="estado" value="{{ $valor }}">
+                                                            <button class="btn btn-sm btn-outline-{{ $color }}" type="submit" title="Marcar como {{ strtolower($etq) }}">{{ $etq }}</button>
+                                                        </form>
+                                                    @endif
+                                                @endforeach
+                                                <button type="button" class="btn btn-sm btn-outline-primary jp-inc-editar"
+                                                    data-url="{{ route($rp . 'incidencias.update', $incidencia) }}"
+                                                    data-inc="{{ json_encode(['tipo' => $incidencia->tipo, 'gravedad' => $incidencia->gravedad, 'estado' => $estado, 'descripcion' => $incidencia->descripcion, 'seguimiento' => $incidencia->seguimiento, 'alumno' => $incidencia->estudiante->apellidos . ', ' . $incidencia->estudiante->nombres], JSON_UNESCAPED_UNICODE) }}">Editar</button>
+                                                <form method="POST" action="{{ route($rp . 'incidencias.destroy', $incidencia) }}" class="d-inline" onsubmit="return confirm('¿Eliminar esta incidencia? No se puede deshacer.')">
+                                                    @csrf @method('DELETE')
+                                                    <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                                                </form>
+                                            </td>
+                                        @endif
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="text-center text-muted">No hay incidencias registradas.</td>
+                                        <td colspan="{{ $esAdmin ? 10 : 9 }}" class="text-center text-muted">No hay incidencias registradas.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -206,7 +228,7 @@
                     </div>
                     <div class="jp-inc-header-text">
                         <h5>Registrar Incidencia</h5>
-                        <small>Ingrese el DNI del alumno para continuar</small>
+                        <small>Busque al alumno por nombre, apellido o DNI</small>
                     </div>
                     <button type="button" class="jp-inc-close" data-bs-dismiss="modal" aria-label="Cerrar">
                         <i data-feather="x"></i>
@@ -245,14 +267,15 @@
                                     <div class="jp-inc-dni-input-wrap">
                                         <i data-feather="credit-card" class="jp-inc-input-icon"></i>
                                         <input type="text" id="jpDniInput" class="jp-inc-dni-input"
-                                            placeholder="N&uacute;mero de DNI (8 d&iacute;gitos)"
-                                            maxlength="8" inputmode="numeric" autocomplete="off">
+                                            placeholder="Nombre, apellido o DNI del alumno"
+                                            maxlength="80" autocomplete="off">
                                     </div>
                                     <button type="button" id="jpBuscarDniBtn" class="jp-inc-search-btn">
                                         <i data-feather="search"></i>
                                         Buscar
                                     </button>
                                 </div>
+                                <div id="jpResultados" class="jp-inc-resultados d-none"></div>
                                 <div id="jpDniError" class="jp-inc-feedback jp-inc-feedback--error d-none">
                                     <i data-feather="alert-circle"></i>
                                     <span id="jpDniErrorMsg"></span>
@@ -356,6 +379,31 @@
             </div>
         </div>
     </div>
+
+    @if ($esAdmin)
+    <div class="modal fade" id="jpEditarIncidencia" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" id="jpEditarForm" class="modal-content">
+                @csrf @method('PUT')
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar incidencia <small class="text-muted d-block fs-6" id="jpEditAlumno"></small></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body row g-3">
+                    <div class="col-md-6"><label class="form-label">Tipo</label>
+                        <select name="tipo" id="jpEditTipo" class="form-select">@foreach ($tipos as $t)<option value="{{ $t }}">{{ $t === 'Academica' ? 'Académica' : $t }}</option>@endforeach</select></div>
+                    <div class="col-md-6"><label class="form-label">Gravedad</label>
+                        <select name="gravedad" id="jpEditGravedad" class="form-select">@foreach ($gravedades as $g)<option value="{{ $g }}">{{ $g === 'Critica' ? 'Crítica' : $g }}</option>@endforeach</select></div>
+                    <div class="col-12"><label class="form-label">Estado</label>
+                        <select name="estado" id="jpEditEstado" class="form-select">@foreach ($estados as $e)<option value="{{ $e }}">{{ ucfirst(str_replace('_', ' ', $e)) }}</option>@endforeach</select></div>
+                    <div class="col-12"><label class="form-label">Descripción</label><textarea name="descripcion" id="jpEditDescripcion" class="form-control" rows="3" required></textarea></div>
+                    <div class="col-12"><label class="form-label">Seguimiento</label><textarea name="seguimiento" id="jpEditSeguimiento" class="form-control" rows="3" placeholder="Acciones tomadas, compromisos, evolución..."></textarea></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar cambios</button></div>
+            </form>
+        </div>
+    </div>
+    @endif
 @endsection
 
 @push('styles')
@@ -488,6 +536,13 @@
     box-shadow: 0 2px 6px rgba(29, 41, 116,.4);
 }
 
+/* ── Resultados de busqueda por nombre ── */
+.jp-inc-resultados { margin-top: .6rem; border: 1px solid #dfe4f5; border-radius: 12px; max-height: 220px; overflow: auto; background: #fff; }
+.jp-inc-resultados button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; padding: 9px 14px; border-bottom: 1px solid #eef1fb; font-size: .88rem; }
+.jp-inc-resultados button:hover { background: #eef1fb; }
+.jp-inc-resultados button span { color: #6b7280; }
+html[data-bs-theme="dark"] .jp-inc-resultados { background: #141b4a; border-color: #2a3380; }
+html[data-bs-theme="dark"] .jp-inc-resultados button { color: #e8ecff; border-color: #2a3380; }
 /* ── DNI Search ── */
 .jp-inc-dni-row { display: flex; gap: .6rem; flex-wrap: wrap; }
 .jp-inc-dni-row .jp-inc-dni-input-wrap { min-width: 0; }
@@ -774,29 +829,81 @@
                 feather.replace();
             }
 
+            const lista = document.getElementById('jpResultados');
+            const norm = t => (t || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+            function coincidencias(texto) {
+                const q = norm(texto).trim();
+                if (!q) return [];
+                const palabras = q.split(/\s+/);
+                return estudiantes.filter(e => {
+                    const base = norm(e.apellidos + ' ' + e.nombres + ' ' + e.nombres + ' ' + e.apellidos + ' ' + e.dni);
+                    return palabras.every(p => base.includes(p));
+                });
+            }
+
+            function mostrarLista(res) {
+                lista.innerHTML = '';
+                res.slice(0, 8).forEach(e => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.innerHTML = '<b></b><span></span>';
+                    b.firstChild.textContent = e.apellidos + ', ' + e.nombres;
+                    b.lastChild.textContent = e.dni || '';
+                    b.addEventListener('click', () => { lista.classList.add('d-none'); showStudent(e); });
+                    lista.appendChild(b);
+                });
+                lista.classList.toggle('d-none', res.length === 0);
+            }
+
             function buscar() {
-                const dni = dniInput.value.trim();
-                if (!/^\d{8}$/.test(dni)) {
-                    showError('Ingrese exactamente 8 d\u00edgitos num\u00e9ricos.');
+                const texto = dniInput.value.trim();
+                if (texto.length < 2) {
+                    showError('Escriba al menos 2 letras del nombre o apellido, o el DNI.');
                     return;
                 }
-                const found = estudiantes.find(e => e.dni === dni);
-                if (!found) {
-                    showError('No se encontr\u00f3 ning\u00fan alumno con DNI ' + dni + '.');
+                const res = coincidencias(texto);
+                if (!res.length) {
+                    showError('No se encontr\u00f3 ning\u00fan alumno con "' + texto + '".');
                     return;
                 }
-                showStudent(found);
+                const exacto = res.find(e => e.dni === texto);
+                if (exacto || res.length === 1) {
+                    lista.classList.add('d-none');
+                    showStudent(exacto || res[0]);
+                    return;
+                }
+                errorBox.classList.add('d-none');
+                mostrarLista(res);
             }
 
             buscarBtn.addEventListener('click', buscar);
             dniInput.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); buscar(); }
             });
-            dniInput.addEventListener('input', resetLookup);
+            dniInput.addEventListener('input', function () {
+                resetLookup();
+                mostrarLista(dniInput.value.trim().length >= 2 ? coincidencias(dniInput.value) : []);
+            });
+
+            document.querySelectorAll('.jp-inc-editar').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const d = JSON.parse(btn.dataset.inc);
+                    document.getElementById('jpEditarForm').action = btn.dataset.url;
+                    document.getElementById('jpEditAlumno').textContent = d.alumno;
+                    document.getElementById('jpEditTipo').value = d.tipo || '';
+                    document.getElementById('jpEditGravedad').value = d.gravedad || '';
+                    document.getElementById('jpEditEstado').value = d.estado || 'abierta';
+                    document.getElementById('jpEditDescripcion').value = d.descripcion || '';
+                    document.getElementById('jpEditSeguimiento').value = d.seguimiento || '';
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('jpEditarIncidencia')).show();
+                });
+            });
 
             // Reset modal on close
             document.getElementById('jpIncidenciaModal').addEventListener('hidden.bs.modal', function () {
                 dniInput.value = '';
+                lista.classList.add('d-none');
                 resetLookup();
                 document.getElementById('jpIncidenciaForm').reset();
             });
