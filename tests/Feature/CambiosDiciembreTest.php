@@ -91,4 +91,39 @@ class CambiosDiciembreTest extends TestCase
         $this->assertSame('01:10pm – 01:55pm', $filas[0]['hora']);
         $this->assertSame('ALGEBRA', $filas[0]['celdas']['Lunes'][0]['texto']);
     }
+
+    public function test_se_puede_editar_un_anio_escolar_conservando_sus_periodos(): void
+    {
+        $admin = $this->usuario('SuperAdmin');
+        $datos = [
+            'nombre' => '2030', 'tipo_periodo' => 'bimestre', 'fecha_inicio' => '2030-01-01', 'fecha_fin' => '2030-12-31',
+            'periodo_0_inicio' => '2030-01-01', 'periodo_0_fin' => '2030-02-28',
+            'periodo_1_inicio' => '2030-03-01', 'periodo_1_fin' => '2030-06-30',
+            'periodo_2_inicio' => '2030-08-01', 'periodo_2_fin' => '2030-12-31',
+            'bimestre_1_inicio' => '2030-03-01', 'bimestre_1_fin' => '2030-05-31',
+            'bimestre_2_inicio' => '2030-06-01', 'bimestre_2_fin' => '2030-08-31',
+            'bimestre_3_inicio' => '2030-09-01', 'bimestre_3_fin' => '2030-10-31',
+            'bimestre_4_inicio' => '2030-11-01', 'bimestre_4_fin' => '2030-12-31',
+        ];
+        $this->actingAs($admin)->post('/admin-sistema/anios-escolares', $datos)->assertSessionHasNoErrors();
+        $anio = AnioEscolar::where('nombre', '2030')->firstOrFail();
+        $idPeriodo1 = $anio->periodosAcademicos()->where('orden', 1)->value('id');
+
+        $this->actingAs($admin)->get('/admin-sistema/anios-escolares')->assertOk()->assertSee('Editar');
+
+        $cambios = ['nombre' => '2030-B', 'periodo_1_fin' => '2030-07-15', 'bimestre_2_inicio' => '2030-06-01'] + $datos;
+        $this->actingAs($admin)->put("/admin-sistema/anios-escolares/{$anio->id}", $cambios)->assertSessionHasNoErrors();
+
+        $anio->refresh();
+        $this->assertSame('2030-B', $anio->nombre);
+        $periodo = $anio->periodosAcademicos()->where('orden', 1)->first();
+        $this->assertSame($idPeriodo1, $periodo->id);
+        $this->assertStringStartsWith('2030-07-15', (string) $periodo->fecha_fin);
+        $this->assertSame('2030-B-1', $periodo->codigo);
+        $this->assertCount(4, $anio->bimestres);
+
+        $trimestres = ['tipo_periodo' => 'trimestre', 'bimestre_4_inicio' => null, 'bimestre_4_fin' => null] + $cambios;
+        $this->actingAs($admin)->put("/admin-sistema/anios-escolares/{$anio->id}", $trimestres)->assertSessionHasNoErrors();
+        $this->assertCount(3, $anio->fresh()->bimestres);
+    }
 }

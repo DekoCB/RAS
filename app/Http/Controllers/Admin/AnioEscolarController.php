@@ -7,6 +7,7 @@ use App\Models\AnioEscolar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class AnioEscolarController extends Controller
 {
@@ -120,6 +121,87 @@ class AnioEscolarController extends Controller
         return redirect()
             ->route('admin-sistema.anios-escolares.index')
             ->with('status', 'Ano escolar creado.');
+    }
+
+    /** Edita nombre, fechas, periodos y etapas de un año ya creado, sin perder lo que depende de él. */
+    public function update(Request $request, AnioEscolar $anioEscolar)
+    {
+        $data = $request->validate([
+            'nombre' => ['required', 'string', 'max:50', Rule::unique('anios_escolares', 'nombre')->ignore($anioEscolar->id)],
+            'fecha_inicio' => ['required', 'date'],
+            'fecha_fin' => ['required', 'date', 'after_or_equal:fecha_inicio'],
+            'periodo_0_inicio' => ['required', 'date'],
+            'periodo_0_fin' => ['required', 'date', 'after_or_equal:periodo_0_inicio'],
+            'periodo_1_inicio' => ['required', 'date'],
+            'periodo_1_fin' => ['required', 'date', 'after_or_equal:periodo_1_inicio'],
+            'periodo_2_inicio' => ['required', 'date'],
+            'periodo_2_fin' => ['required', 'date', 'after_or_equal:periodo_2_inicio'],
+            'bimestre_1_inicio' => ['required', 'date'],
+            'bimestre_1_fin' => ['required', 'date', 'after_or_equal:bimestre_1_inicio'],
+            'bimestre_2_inicio' => ['required', 'date'],
+            'bimestre_2_fin' => ['required', 'date', 'after_or_equal:bimestre_2_inicio'],
+            'bimestre_3_inicio' => ['required', 'date'],
+            'bimestre_3_fin' => ['required', 'date', 'after_or_equal:bimestre_3_inicio'],
+            'tipo_periodo' => ['required', 'in:bimestre,trimestre'],
+            'bimestre_4_inicio' => ['required_if:tipo_periodo,bimestre', 'nullable', 'date'],
+            'bimestre_4_fin' => ['required_if:tipo_periodo,bimestre', 'nullable', 'date', 'after_or_equal:bimestre_4_inicio'],
+        ]);
+
+        $errores = $this->validarRangosPeriodos($data);
+        if (!empty($errores)) {
+            return back()->withInput()->withErrors($errores)->with('editar_anio', $anioEscolar->id);
+        }
+
+        $cantidad = $data['tipo_periodo'] === 'trimestre' ? 3 : 4;
+        $tieneNotas = DB::table('registro_notas')->where('anio_escolar_id', $anioEscolar->id)->exists();
+        if ($tieneNotas && $data['tipo_periodo'] !== $anioEscolar->tipo_periodo && $anioEscolar->bimestres()->count() > $cantidad) {
+            return back()->withInput()->with('editar_anio', $anioEscolar->id)
+                ->withErrors(['tipo_periodo' => 'Este año ya tiene notas registradas: no se puede reducir el número de etapas.']);
+        }
+
+        DB::transaction(function () use ($data, $anioEscolar, $cantidad) {
+            $anioEscolar->update([
+                'nombre' => $data['nombre'],
+                'tipo_periodo' => $data['tipo_periodo'],
+                'fecha_inicio' => $data['fecha_inicio'],
+                'fecha_fin' => $data['fecha_fin'],
+            ]);
+
+            // Los periodos se actualizan en su sitio (conservan su id) porque horarios, notas y asistencias dependen de ellos.
+            $nombres = [0 => 'Vacacional', 1 => 'Periodo 1', 2 => 'Periodo 2'];
+            $codigoBase = trim((string) $anioEscolar->nombre);
+            $activo = $anioEscolar->periodosAcademicos()->where('activo', true)->exists();
+            foreach ($nombres as $orden => $nombre) {
+                $periodo = $anioEscolar->periodosAcademicos()->where('orden', $orden)->first()
+                    ?? $anioEscolar->periodosAcademicos()->make(['orden' => $orden, 'activo' => !$activo && $orden === 1]);
+                $periodo->fill([
+                    'codigo' => $codigoBase . '-' . $orden,
+                    'nombre' => $nombre,
+                    'fecha_inicio' => $data["periodo_{$orden}_inicio"],
+                    'fecha_fin' => $data["periodo_{$orden}_fin"],
+                    'es_vacacional' => $orden === 0,
+                ])->save();
+            }
+
+            $etapa = $data['tipo_periodo'] === 'trimestre' ? 'Trimestre' : 'Bimestre';
+            $existentes = $anioEscolar->bimestres()->orderBy('id')->get();
+            for ($i = 1; $i <= $cantidad; $i++) {
+                $valores = [
+                    'nombre' => $etapa . ' ' . $i,
+                    'fecha_inicio' => $data["bimestre_{$i}_inicio"],
+                    'fecha_fin' => $data["bimestre_{$i}_fin"],
+                ];
+                $actual = $existentes->get($i - 1);
+                $actual ? $actual->update($valores) : $anioEscolar->bimestres()->create($valores);
+            }
+            foreach ($existentes->slice($cantidad) as $sobrante) {
+                $sobrante->delete();
+            }
+        });
+
+        return redirect()
+            ->route('admin-sistema.anios-escolares.index')
+            ->with('status', "Año escolar {$anioEscolar->nombre} actualizado.");
     }
 
     public function activar(AnioEscolar $anioEscolar)

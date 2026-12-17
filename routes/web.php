@@ -156,6 +156,7 @@ Route::middleware(['auth', 'role:SuperAdmin'])
         Route::post('permisos/{permission}/roles', [AdminPermisoController::class, 'roles'])->name('permisos.roles');
         Route::get('anios-escolares', [AdminAnioEscolarController::class, 'index'])->name('anios-escolares.index');
         Route::post('anios-escolares', [AdminAnioEscolarController::class, 'store'])->name('anios-escolares.store');
+        Route::put('anios-escolares/{anioEscolar}', [AdminAnioEscolarController::class, 'update'])->name('anios-escolares.update');
         Route::post('anios-escolares/{anioEscolar}/activar', [AdminAnioEscolarController::class, 'activar'])
             ->name('anios-escolares.activar');
         Route::get('anios-escolares/{anioEscolar}/promocion', [\App\Http\Controllers\Admin\PromocionController::class, 'index'])->name('anios-escolares.promocion');

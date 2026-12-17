@@ -141,7 +141,7 @@
         </ul>
 
         <div class="aux-sb-footer">
-            <span>R.A.S &mdash; {{ date('Y') }}</span>
+            <span>R.A.S &mdash; {{ \App\Models\AnioEscolar::where('activo', true)->value('nombre') ?? date('Y') }}</span>
         </div>
 
     </div>

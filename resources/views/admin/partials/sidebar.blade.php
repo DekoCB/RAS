@@ -724,7 +724,7 @@
         </div>
 
         <div class="sa-sb-footer">
-            <span>R.A.S &mdash; {{ now()->year }}</span>
+            <span>R.A.S &mdash; {{ \App\Models\AnioEscolar::where('activo', true)->value('nombre') ?? now()->year }}</span>
         </div>
 
     </div>

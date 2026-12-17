@@ -26,12 +26,19 @@
                         Administra los periodos academicos y define los bimestres del ciclo.
                     </p>
                 </div>
-                <button class="btn jp-btn-search" data-bs-toggle="modal" data-bs-target="#modalAnio">
+                <button class="btn jp-btn-search" id="btnNuevoAnio" data-bs-toggle="modal" data-bs-target="#modalAnio">
                     Nuevo año
                 </button>
             </div>
         </div>
     </div>
+
+    @if ($errors->any())
+        <div class="alert alert-danger mt-3">
+            <strong>No se pudo guardar el año escolar:</strong>
+            <ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+        </div>
+    @endif
 
     @if (session('status'))
         <div class="alert alert-success mt-3">
@@ -126,6 +133,16 @@
                                     </form>
                                 </td>
                                 <td class="text-end">
+                                    <button type="button" class="btn btn-sm btn-outline-primary mb-1 btn-editar-anio"
+                                        data-url="{{ route('admin-sistema.anios-escolares.update', $anio) }}"
+                                        data-anio="{{ json_encode([
+                                            'nombre' => $anio->nombre,
+                                            'tipo_periodo' => $anio->tipo_periodo ?: 'bimestre',
+                                            'fecha_inicio' => substr((string) $anio->fecha_inicio, 0, 10),
+                                            'fecha_fin' => substr((string) $anio->fecha_fin, 0, 10),
+                                            'periodos' => $anio->periodosAcademicos->sortBy('orden')->mapWithKeys(fn ($p) => [$p->orden => ['inicio' => substr((string) $p->fecha_inicio, 0, 10), 'fin' => substr((string) $p->fecha_fin, 0, 10)]])->all(),
+                                            'etapas' => $anio->bimestres->sortBy('id')->values()->map(fn ($b) => ['inicio' => substr((string) $b->fecha_inicio, 0, 10), 'fin' => substr((string) $b->fecha_fin, 0, 10)])->all(),
+                                        ], JSON_UNESCAPED_UNICODE) }}">Editar</button>
                                     <a href="{{ route('admin-sistema.anios-escolares.promocion', $anio) }}" class="btn btn-sm btn-outline-secondary mb-1" title="Matricular en este año a los alumnos de otro año, pasando al siguiente grado">Promover alumnos</a>
                                     @if (!$anio->activo)
                                         <form method="POST"
@@ -158,12 +175,13 @@
         <div class="modal-dialog modal-xl modal-dialog-centered">
             <div class="modal-content jp-ano-modal">
                 <div class="modal-header jp-ano-modal__header">
-                    <h5 class="modal-title">Nuevo año escolar</h5>
+                    <h5 class="modal-title" id="tituloModalAnio">Nuevo año escolar</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Close"></button>
                 </div>
-                <form method="POST" action="{{ route('admin-sistema.anios-escolares.store') }}">
+                <form method="POST" id="formAnio" action="{{ route('admin-sistema.anios-escolares.store') }}">
                     @csrf
+                    <span id="metodoAnio"></span>
                     <div class="modal-body jp-ano-modal__body">
                         <div class="row g-3">
                             <div class="col-md-4">
@@ -274,7 +292,7 @@
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
                             Cancelar
                         </button>
-                        <button type="submit" class="btn jp-btn-search">Guardar ano</button>
+                        <button type="submit" class="btn jp-btn-search" id="btnGuardarAnio">Guardar año</button>
                     </div>
                 </form>
             </div>
@@ -349,8 +367,37 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     document.querySelectorAll('input[name=\"tipo_periodo\"]').forEach(r => r.addEventListener('change', aplicarTipo));
 
+    // El mismo formulario sirve para crear y para editar un año ya creado.
+    const formAnio = document.getElementById('formAnio');
+    const modoCrear = () => {
+        formAnio.reset();
+        formAnio.action = @json(route('admin-sistema.anios-escolares.store'));
+        document.getElementById('metodoAnio').innerHTML = '';
+        document.getElementById('tituloModalAnio').textContent = 'Nuevo año escolar';
+        document.getElementById('btnGuardarAnio').textContent = 'Guardar año';
+        btnPreset.style.display = '';
+        aplicarTipo();
+    };
+    document.getElementById('btnNuevoAnio')?.addEventListener('click', modoCrear);
+    document.querySelectorAll('.btn-editar-anio').forEach(btn => btn.addEventListener('click', () => {
+        const d = JSON.parse(btn.dataset.anio);
+        modoCrear();
+        formAnio.action = btn.dataset.url;
+        document.getElementById('metodoAnio').innerHTML = '<input type="hidden" name="_method" value="PUT">';
+        document.getElementById('tituloModalAnio').textContent = 'Editar año escolar ' + d.nombre;
+        document.getElementById('btnGuardarAnio').textContent = 'Guardar cambios';
+        btnPreset.style.display = 'none';
+        const poner = (name, v) => { const i = get(name); if (i) i.value = v || ''; };
+        poner('nombre', d.nombre); poner('fecha_inicio', d.fecha_inicio); poner('fecha_fin', d.fecha_fin);
+        [0, 1, 2].forEach(n => { poner(`periodo_${n}_inicio`, d.periodos?.[n]?.inicio); poner(`periodo_${n}_fin`, d.periodos?.[n]?.fin); });
+        document.getElementById(d.tipo_periodo === 'trimestre' ? 'tipoTrimestre' : 'tipoBimestre').checked = true;
+        [1, 2, 3, 4].forEach(n => { poner(`bimestre_${n}_inicio`, d.etapas?.[n - 1]?.inicio); poner(`bimestre_${n}_fin`, d.etapas?.[n - 1]?.fin); });
+        aplicarTipo();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('modalAnio')).show();
+    }));
+
     btnPreset?.addEventListener('click', () => { aplicarPreset(true); aplicarTipo(); });
-    get('nombre')?.addEventListener('blur', () => aplicarPreset(false));
+    get('nombre')?.addEventListener('blur', () => { if (!formAnio.querySelector('[name=_method]')) aplicarPreset(false); });
 });
 </script>
 @endpush
