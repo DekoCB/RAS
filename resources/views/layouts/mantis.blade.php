@@ -251,7 +251,7 @@ $dashboardUrl = match(true) {
 
     <footer class="pc-footer">
         <div class="footer-wrapper">
-            <span>© {{ date('Y') }} Plataforma Educativa – R.A.S</span>
+            <span>© {{ \App\Models\AnioEscolar::where('activo', true)->value('nombre') ?? date('Y') }} Plataforma Educativa – R.A.S</span>
         </div>
     </footer>
 

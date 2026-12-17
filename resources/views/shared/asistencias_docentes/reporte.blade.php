@@ -265,10 +265,24 @@
                     <h5 class="jp-att-title">Asistencias de docentes</h5>
                     <p class="jp-att-sub">Panel {{ $panelLabel }}. Visualiza entradas y salidas registradas por QR.</p>
                 </div>
-                <a href="{{ route($exportRoute, request()->except('page')) }}" class="btn jp-btn-export">
-                    <i data-feather="download"></i> Exportar Excel
-                </a>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route($consolidadoRoute) }}" class="btn btn-outline-primary">
+                        <i data-feather="bar-chart-2"></i> Consolidado mensual
+                    </a>
+                    <a href="{{ route($exportRoute, request()->except('page')) }}" class="btn jp-btn-export">
+                        <i data-feather="download"></i> Exportar Excel
+                    </a>
+                </div>
             </div>
+            <form method="POST" action="{{ route($limiteRoute) }}" class="d-flex flex-wrap align-items-end gap-2 mt-3 p-3 rounded-3" style="background:#f4f6fd;">
+                @csrf
+                <div>
+                    <label class="form-label mb-1 fw-semibold">Hora límite de llegada</label>
+                    <input type="time" name="hora_limite_entrada" value="{{ $horaLimite }}" class="form-control" required style="width:140px;">
+                </div>
+                <button type="submit" class="btn btn-primary">Guardar límite</button>
+                <span class="text-muted small">Solo se mide la entrada: pasada esta hora, se cuentan los minutos de tardanza de cada día.</span>
+            </form>
 
             <form method="GET" action="{{ route($indexRoute) }}" class="jp-att-filter mt-3">
                 <div>
@@ -339,6 +353,14 @@
                     <span>Sin entrada</span>
                     <strong>{{ number_format($resumen['sin_entrada']) }}</strong>
                 </div>
+                <div class="jp-att-chip is-warn">
+                    <span>Con tardanza (después de {{ $horaLimite }})</span>
+                    <strong>{{ number_format($resumen['con_tardanza']) }}</strong>
+                </div>
+                <div class="jp-att-chip is-danger">
+                    <span>Minutos tarde (total)</span>
+                    <strong>{{ number_format($resumen['minutos_tarde']) }}</strong>
+                </div>
             </div>
 
             <div class="table-responsive">
@@ -350,6 +372,7 @@
                             <th>DNI</th>
                             <th>Código</th>
                             <th>Entrada</th>
+                            <th>Tardanza</th>
                             <th>Salida</th>
                             <th>Estado</th>
                         </tr>
@@ -377,6 +400,15 @@
                                     @endif
                                 </td>
                                 <td>
+                                    @if (! $a->entrada_label)
+                                        <span class="text-muted">-</span>
+                                    @elseif ($a->tardanza_min > 0)
+                                        <span class="badge bg-danger">+{{ $a->tardanza_min }} min</span>
+                                    @else
+                                        <span class="badge bg-success-subtle text-success">A tiempo</span>
+                                    @endif
+                                </td>
+                                <td>
                                     @if ($a->salida_label)
                                         <span class="badge bg-primary">{{ $a->salida_label }}</span>
                                     @else
@@ -392,7 +424,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-4">
+                                <td colspan="8" class="text-center text-muted py-4">
                                     No hay asistencias docentes con los filtros aplicados.
                                 </td>
                             </tr>

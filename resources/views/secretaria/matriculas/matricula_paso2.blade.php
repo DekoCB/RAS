@@ -129,12 +129,16 @@
             <div class="form-card">
                 <div class="form-grid">
                     <div>
-                        <label class="form-label">Nombre</label>
+                        <label class="form-label">Situaci&oacute;n del alumno</label>
                         <select class="form-select" name="situacion_alumno">
                             <option value="">Seleccione...</option>
                             <option value="Nuevo ingreso"
                                 @selected(old('situacion_alumno', $paso2['situacion_alumno'] ?? '') === 'Nuevo ingreso')>
                                 Nuevo ingreso
+                            </option>
+                            <option value="Promovido"
+                                @selected(old('situacion_alumno', $paso2['situacion_alumno'] ?? '') === 'Promovido')>
+                                Promovido
                             </option>
                             <option value="Traslado"
                                 @selected(old('situacion_alumno', $paso2['situacion_alumno'] ?? '') === 'Traslado')>
@@ -156,7 +160,7 @@
             <div class="form-card">
                 <div class="form-grid form-grid-3">
                     <div>
-                        <label class="form-label">Instituci&oacute;n de Procedencia</label>
+                        <label class="form-label">I.E. de procedencia</label>
                         <input type="text" class="form-control" name="institucion_procedencia"
                             placeholder="Nombre del instituto anterior"
                             value="{{ old('institucion_procedencia', $paso2['institucion_procedencia'] ?? '') }}">

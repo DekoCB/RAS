@@ -326,6 +326,9 @@ class ImportarAlumnosController extends Controller
             }
 
             $sit = $f['situacion'] ? ucfirst(mb_strtolower($f['situacion'])) : 'Nuevo ingreso';
+            if ($sit === 'Continuador') {
+                $sit = 'Promovido';
+            }
             $rep = $f['repitente'] && in_array(mb_strtolower($f['repitente']), ['si', 'sí', 's', '1', 'true'], true);
 
             $parentescos = ['padre' => 'Padre', 'madre' => 'Madre', 'apoderado' => 'Apoderado', 'apoderada' => 'Apoderado', 'tutor' => 'Apoderado'];

@@ -41,6 +41,7 @@ class AsistenciaDocenteReporteController extends Controller
         [$filters, $anios] = $this->resolveFilters($request);
         $baseQuery = $this->buildGroupedQuery($filters);
 
+        $limite = $this->horaLimite();
         $asistencias = (clone $baseQuery)
             ->orderByDesc('fecha')
             ->orderBy('apellidos')
@@ -48,13 +49,14 @@ class AsistenciaDocenteReporteController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        $asistencias->getCollection()->transform(function ($row) {
+        $asistencias->getCollection()->transform(function ($row) use ($limite) {
             $estado = $this->resolveEstado($row);
 
             $row->fecha_label = $this->formatDate($row->fecha);
             $row->entrada_label = $this->formatTime($row->entrada_at);
             $row->salida_label = $this->formatTime($row->salida_at);
             $row->estado = $estado;
+            $row->tardanza_min = $this->minutosTarde($row->entrada_at, $row->fecha, $limite);
             $row->estado_label = $this->estadoLabel($estado);
             $row->codigo_label = trim((string) ($row->codigo ?? '')) !== ''
                 ? $row->codigo
@@ -64,6 +66,9 @@ class AsistenciaDocenteReporteController extends Controller
         });
 
         $resumen = $this->buildResumen($baseQuery);
+        $tardanzas = (clone $baseQuery)->get()->map(fn ($r) => $this->minutosTarde($r->entrada_at, $r->fecha, $limite))->filter(fn ($m) => $m > 0);
+        $resumen['con_tardanza'] = $tardanzas->count();
+        $resumen['minutos_tarde'] = (int) $tardanzas->sum();
         $config = $this->panelConfig($panel);
 
         return view('shared.asistencias_docentes.reporte', [
@@ -76,6 +81,164 @@ class AsistenciaDocenteReporteController extends Controller
             'filters' => $filters,
             'anios' => $anios,
             'resumen' => $resumen,
+            'horaLimite' => $limite,
+            'limiteRoute' => $config['limite_route'],
+            'consolidadoRoute' => $config['consolidado_route'],
+        ]);
+    }
+
+    /** Hora limite de llegada configurada (HH:MM). */
+    private function horaLimite(): string
+    {
+        return substr((string) (DB::table('personal_config')->value('hora_limite_entrada') ?? '07:30'), 0, 5);
+    }
+
+    /** Minutos de atraso de la entrada respecto a la hora limite (0 si llego a tiempo o no marco entrada). */
+    private function minutosTarde($entradaAt, $fecha, string $limite): int
+    {
+        if (empty($entradaAt) || empty($fecha)) {
+            return 0;
+        }
+
+        try {
+            $dia = Carbon::parse($fecha)->toDateString();
+            $entrada = Carbon::parse($entradaAt, 'UTC')->setTimezone('America/Lima');
+            $tope = Carbon::parse($dia . ' ' . $limite, 'America/Lima');
+
+            return $entrada->gt($tope) ? (int) $tope->diffInMinutes($entrada) : 0;
+        } catch (\Throwable $e) {
+            return 0;
+        }
+    }
+
+    public function guardarLimite(Request $request, string $panel = 'admin')
+    {
+        $data = $request->validate(['hora_limite_entrada' => ['required', 'date_format:H:i']]);
+        DB::table('personal_config')->update(['hora_limite_entrada' => $data['hora_limite_entrada'] . ':00', 'updated_at' => now()]);
+
+        return back()->with('status', 'Hora límite de llegada actualizada a las ' . $data['hora_limite_entrada'] . '.');
+    }
+
+    public function consolidadoAdmin(Request $request)
+    {
+        return $this->renderConsolidado($request, 'admin');
+    }
+
+    public function consolidadoDirector(Request $request)
+    {
+        return $this->renderConsolidado($request, 'director');
+    }
+
+    public function consolidadoExcelAdmin(Request $request)
+    {
+        return $this->excelConsolidado($request, 'admin');
+    }
+
+    public function consolidadoExcelDirector(Request $request)
+    {
+        return $this->excelConsolidado($request, 'director');
+    }
+
+    /** Consolidado del mes: por docente, dias asistidos, tardanzas y minutos de atraso en la entrada. */
+    private function consolidado(Request $request): array
+    {
+        $mes = preg_match('/^\d{4}-\d{2}$/', (string) $request->input('mes')) ? $request->input('mes') : now('America/Lima')->format('Y-m');
+        $inicio = Carbon::parse($mes . '-01', 'America/Lima')->startOfMonth();
+        $limite = $this->horaLimite();
+        $q = trim((string) $request->input('q', ''));
+
+        $filas = $this->buildGroupedQuery([
+            'anio_escolar_id' => null,
+            'desde' => $inicio->toDateString(),
+            'hasta' => $inicio->copy()->endOfMonth()->toDateString(),
+            'q' => $q,
+        ])->get()->filter(fn ($r) => !empty($r->entrada_at))->groupBy('docente_id')->map(function ($dias) use ($limite) {
+            $primero = $dias->first();
+            $minutos = $dias->map(fn ($r) => $this->minutosTarde($r->entrada_at, $r->fecha, $limite));
+            $tarde = $minutos->filter(fn ($m) => $m > 0);
+
+            return (object) [
+                'docente' => trim($primero->apellidos . ' ' . $primero->nombres),
+                'dni' => $primero->dni,
+                'dias' => $dias->count(),
+                'a_tiempo' => $dias->count() - $tarde->count(),
+                'tardanzas' => $tarde->count(),
+                'minutos' => (int) $tarde->sum(),
+                'promedio' => $tarde->count() ? (int) round($tarde->avg()) : 0,
+                'maximo' => (int) ($tarde->max() ?? 0),
+            ];
+        })->sortBy([['minutos', 'desc'], ['docente', 'asc']])->values();
+
+        return [$mes, $inicio, $limite, $q, $filas];
+    }
+
+    private function renderConsolidado(Request $request, string $panel)
+    {
+        [$mes, $inicio, $limite, $q, $filas] = $this->consolidado($request);
+        $config = $this->panelConfig($panel);
+
+        return view('shared.asistencias_docentes.consolidado', [
+            'panelLabel' => $config['label'],
+            'sidebarPartial' => $config['sidebar'],
+            'indexRoute' => $config['index_route'],
+            'consolidadoRoute' => $config['consolidado_route'],
+            'excelRoute' => $config['consolidado_excel_route'],
+            'mes' => $mes,
+            'mesLabel' => ucfirst($inicio->locale('es')->translatedFormat('F Y')),
+            'horaLimite' => $limite,
+            'q' => $q,
+            'filas' => $filas,
+        ]);
+    }
+
+    private function excelConsolidado(Request $request, string $panel)
+    {
+        [$mes, $inicio, $limite, , $filas] = $this->consolidado($request);
+
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Consolidado ' . $mes);
+        $sheet->setCellValue('A1', 'CONSOLIDADO MENSUAL DE TARDANZAS DOCENTES — ' . mb_strtoupper($inicio->locale('es')->translatedFormat('F Y')));
+        $sheet->mergeCells('A1:G1');
+        $sheet->setCellValue('A2', 'Hora límite de llegada: ' . $limite . ' · Solo se mide la hora de entrada · Generado: ' . now()->format('d/m/Y H:i'));
+        $sheet->mergeCells('A2:G2');
+        $sheet->fromArray(['Docente', 'DNI', 'Días asistidos', 'A tiempo', 'Días con tardanza', 'Minutos tarde (total)', 'Promedio por tardanza (min)'], null, 'A4');
+
+        $r = 5;
+        foreach ($filas as $f) {
+            $sheet->fromArray([$f->docente, $f->dni ?: '-', $f->dias, $f->a_tiempo, $f->tardanzas, $f->minutos, $f->promedio], null, "A{$r}");
+            $r++;
+        }
+        if ($filas->isEmpty()) {
+            $sheet->setCellValue('A5', 'Sin entradas registradas en el mes.');
+            $sheet->mergeCells('A5:G5');
+            $r = 6;
+        } else {
+            $sheet->setCellValue("A{$r}", 'TOTAL');
+            foreach (['C', 'D', 'E', 'F'] as $c) {
+                $sheet->setCellValue("{$c}{$r}", "=SUM({$c}5:{$c}" . ($r - 1) . ')');
+            }
+            $sheet->getStyle("A{$r}:G{$r}")->getFont()->setBold(true);
+            $r++;
+        }
+
+        $sheet->getStyle('A1:G1')->applyFromArray(['font' => ['bold' => true, 'size' => 14, 'color' => ['rgb' => 'FFFFFF']], 'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER], 'fill' => ['fillType' => Fill::FILL_SOLID, 'color' => ['rgb' => '002060']]]);
+        $sheet->getStyle('A2:G2')->applyFromArray(['font' => ['italic' => true, 'color' => ['rgb' => '4B5563']], 'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER]]);
+        $sheet->getStyle('A4:G4')->applyFromArray(['font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']], 'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER, 'wrapText' => true], 'fill' => ['fillType' => Fill::FILL_SOLID, 'color' => ['rgb' => 'B91C1C']]]);
+        $sheet->getRowDimension(1)->setRowHeight(28);
+        $sheet->getRowDimension(4)->setRowHeight(32);
+        $sheet->getStyle('A4:G' . ($r - 1))->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->getColor()->setRGB('D1D5DB');
+        $sheet->getStyle('B5:G' . ($r - 1))->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getColumnDimension('A')->setWidth(38);
+        foreach (['B' => 14, 'C' => 14, 'D' => 12, 'E' => 16, 'F' => 18, 'G' => 22] as $c => $w) {
+            $sheet->getColumnDimension($c)->setWidth($w);
+        }
+        $sheet->freezePane('A5');
+
+        $writer = new Xlsx($spreadsheet);
+
+        return response()->streamDownload(fn () => $writer->save('php://output'), 'CONSOLIDADO_TARDANZAS_DOCENTES_' . $mes . '.xlsx', [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         ]);
     }
 
@@ -467,6 +630,9 @@ class AsistenciaDocenteReporteController extends Controller
                 'sidebar' => 'director.partials.sidebar',
                 'index_route' => 'director.asistencias-docentes.index',
                 'export_route' => 'director.asistencias-docentes.excel',
+                'limite_route' => 'director.asistencias-docentes.limite',
+                'consolidado_route' => 'director.asistencias-docentes.consolidado',
+                'consolidado_excel_route' => 'director.asistencias-docentes.consolidado.excel',
                 'filename_prefix' => 'director',
             ];
         }
@@ -476,6 +642,9 @@ class AsistenciaDocenteReporteController extends Controller
             'sidebar' => 'admin.partials.sidebar',
             'index_route' => 'admin-sistema.asistencias-docentes.index',
             'export_route' => 'admin-sistema.asistencias-docentes.excel',
+            'limite_route' => 'admin-sistema.asistencias-docentes.limite',
+            'consolidado_route' => 'admin-sistema.asistencias-docentes.consolidado',
+            'consolidado_excel_route' => 'admin-sistema.asistencias-docentes.consolidado.excel',
             'filename_prefix' => 'superadmin',
         ];
     }

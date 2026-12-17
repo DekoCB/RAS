@@ -80,7 +80,8 @@ class PromocionController extends Controller
                 );
                 Matricula::create([
                     'anio_escolar_id' => $anioEscolar->id, 'periodo_academico_id' => $periodo?->id, 'estudiante_id' => $estudianteId,
-                    'grado_id' => $destino->id, 'seccion_id' => $seccion->id, 'situacion_alumno' => 'Continuador',
+                    'grado_id' => $destino->id, 'seccion_id' => $seccion->id, 'situacion_alumno' => $accion === 'repetir' ? 'Repitente' : 'Promovido',
+                    'institucion_procedencia' => 'Real American School',
                     'repitente' => $accion === 'repetir', 'fecha_matricula' => now()->toDateString(), 'estado' => Matricula::ESTADO_ACTIVA,
                     'registrado_por_id' => $request->user()->id,
                 ]);

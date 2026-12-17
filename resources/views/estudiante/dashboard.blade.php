@@ -545,7 +545,7 @@
                         <div><dt>Sección</dt><dd>{{ $matricula->seccion?->nombre ?? '—' }}@if ($matricula->seccion?->aula) · Aula {{ $matricula->seccion->aula->nombre }}@endif @if ($matricula->seccion?->turno) · Turno {{ $matricula->seccion->turno }}@endif</dd></div>
                         <div><dt>Situación</dt><dd>{{ ucfirst($matricula->situacion_alumno ?? '—') }}@if ($matricula->repitente) · Repitente @endif</dd></div>
                         <div><dt>Fecha de matrícula</dt><dd>{{ $matricula->fecha_matricula ? \Illuminate\Support\Carbon::parse($matricula->fecha_matricula)->format('d/m/Y') : '—' }}</dd></div>
-                        <div><dt>Procedencia</dt><dd>{{ $matricula->institucion_procedencia ?: '—' }}</dd></div>
+                        <div><dt>I.E. de procedencia</dt><dd>{{ $matricula->institucion_procedencia ?: '—' }}</dd></div>
                     </dl>
                 @else
                     <p class="est-muted">Aún no tienes una matrícula registrada.</p>

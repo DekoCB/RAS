@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\AnioEscolar;
+use App\Models\AsistenciaDocente;
 use App\Models\Comunicado;
+use App\Models\Docente;
 use App\Models\Estudiante;
 use App\Models\Incidencia;
 use App\Models\PostulanteDocumento;
@@ -125,5 +127,25 @@ class CambiosDiciembreTest extends TestCase
         $trimestres = ['tipo_periodo' => 'trimestre', 'bimestre_4_inicio' => null, 'bimestre_4_fin' => null] + $cambios;
         $this->actingAs($admin)->put("/admin-sistema/anios-escolares/{$anio->id}", $trimestres)->assertSessionHasNoErrors();
         $this->assertCount(3, $anio->fresh()->bimestres);
+    }
+
+    public function test_asistencia_docente_calcula_minutos_de_tardanza_y_consolidado(): void
+    {
+        $admin = $this->usuario('SuperAdmin');
+        $anio = AnioEscolar::create(['nombre' => '2031', 'fecha_inicio' => '2031-03-01', 'fecha_fin' => '2031-12-20', 'activo' => true]);
+        $docente = Docente::create(['nombres' => 'Luis', 'apellidos' => 'Mamani', 'dni' => '11112222']);
+        $hoy = now('America/Lima')->toDateString();
+        // 12:45 UTC = 07:45 en Lima: 15 minutos despues del limite de 07:30.
+        $entrada = AsistenciaDocente::create(['anio_escolar_id' => $anio->id, 'docente_id' => $docente->id, 'fecha' => $hoy, 'tipo' => 'ENTRADA']);
+        $entrada->forceFill(['created_at' => now('UTC')->setTimeFromTimeString('12:45:00')])->save();
+
+        $this->actingAs($admin)->post('/admin-sistema/asistencias-docentes/limite', ['hora_limite_entrada' => '07:30'])->assertSessionHasNoErrors();
+
+        $this->actingAs($admin)->get('/admin-sistema/asistencias-docentes')->assertOk()->assertSee('+15 min');
+        $this->actingAs($admin)->get('/admin-sistema/asistencias-docentes/consolidado')->assertOk()->assertSee('Mamani')->assertSee('15');
+        $this->actingAs($admin)->get('/admin-sistema/asistencias-docentes/consolidado/excel')->assertOk();
+
+        $this->actingAs($admin)->post('/admin-sistema/asistencias-docentes/limite', ['hora_limite_entrada' => '08:00']);
+        $this->actingAs($admin)->get('/admin-sistema/asistencias-docentes')->assertSee('A tiempo');
     }
 }

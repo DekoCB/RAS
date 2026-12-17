@@ -3,6 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AnioEscolar;
+use App\Models\Grado;
+use App\Models\Matricula;
+use App\Models\Seccion;
 use App\Models\User;
 use App\Services\AuditoriaService;
 use Illuminate\Http\Request;
@@ -32,8 +36,22 @@ class CredencialController extends Controller
             $conteos[$clave] = $this->consulta($roles)->count();
         }
 
+        // Solo estudiantes: ubicar por nivel, grado y seccion segun la matricula activa del año en curso.
+        $anio = AnioEscolar::where('activo', true)->first();
+        $nivel = in_array($request->input('nivel'), ['Inicial', 'Primaria', 'Secundaria'], true) ? $request->input('nivel') : '';
+        $gradoId = (int) $request->input('grado_id');
+        $seccionId = (int) $request->input('seccion_id');
+        $filtraAlumnos = $tab === 'estudiantes' && ($nivel !== '' || $gradoId || $seccionId);
+
         $usuarios = $this->consulta(self::TABS[$tab][2])
             ->with('roles')
+            ->when($filtraAlumnos, fn ($query) => $query->whereHas('estudiante.matriculas', function ($m) use ($anio, $nivel, $gradoId, $seccionId) {
+                $m->where('estado', Matricula::ESTADO_ACTIVA)
+                    ->when($anio, fn ($x) => $x->where('anio_escolar_id', $anio->id))
+                    ->when($nivel !== '', fn ($x) => $x->whereHas('grado', fn ($g) => $g->where('nivel', $nivel)))
+                    ->when($gradoId, fn ($x) => $x->where('grado_id', $gradoId))
+                    ->when($seccionId, fn ($x) => $x->where('seccion_id', $seccionId));
+            }))
             ->when($q !== '', fn ($query) => $query->where(fn ($s) => $s->where('name', 'like', "%{$q}%")->orWhere('dni', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%")))
             ->ordenApellidos()
             ->paginate(12)
@@ -45,6 +63,11 @@ class CredencialController extends Controller
             'conteos' => $conteos,
             'usuarios' => $usuarios,
             'q' => $q,
+            'nivel' => $nivel,
+            'gradoId' => $gradoId,
+            'seccionId' => $seccionId,
+            'grados' => Grado::orderByRaw("FIELD(nivel, 'Inicial', 'Primaria', 'Secundaria')")->orderBy('orden')->get(['id', 'nombre', 'nivel']),
+            'secciones' => $anio ? Seccion::where('anio_escolar_id', $anio->id)->orderBy('nombre')->get(['id', 'nombre', 'grado_id']) : collect(),
         ]);
     }
 

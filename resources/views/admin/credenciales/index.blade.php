@@ -58,12 +58,26 @@
             <h6 class="usr-card-title"><i data-feather="{{ $tabs[$tab][1] }}"></i> {{ $tabs[$tab][0] }}</h6>
             <form method="GET" action="{{ route('admin-sistema.credenciales.index') }}" class="usr-search-form">
                 <input type="hidden" name="tab" value="{{ $tab }}">
+                @if ($tab === 'estudiantes')
+                    <select name="nivel" id="crNivel" class="form-select form-select-sm" style="width:auto;" title="Nivel">
+                        <option value="">Todos los niveles</option>
+                        @foreach (['Inicial', 'Primaria', 'Secundaria'] as $n)<option value="{{ $n }}" @selected($nivel === $n)>{{ $n }}</option>@endforeach
+                    </select>
+                    <select name="grado_id" id="crGrado" class="form-select form-select-sm" style="width:auto;" title="Grado">
+                        <option value="">Todos los grados</option>
+                        @foreach ($grados as $g)<option value="{{ $g->id }}" data-nivel="{{ $g->nivel }}" @selected($gradoId === $g->id)>{{ $g->nombre }}</option>@endforeach
+                    </select>
+                    <select name="seccion_id" id="crSeccion" class="form-select form-select-sm" style="width:auto;" title="Sección">
+                        <option value="">Todas las secciones</option>
+                        @foreach ($secciones as $s)<option value="{{ $s->id }}" data-grado="{{ $s->grado_id }}" @selected($seccionId === $s->id)>{{ $s->nombre }}</option>@endforeach
+                    </select>
+                @endif
                 <div class="usr-search-wrap">
                     <span class="usr-search-icon"><i data-feather="search"></i></span>
                     <input type="text" name="q" placeholder="Buscar por nombre, usuario o correo..." value="{{ $q }}">
                 </div>
                 <button type="submit" class="usr-search-btn"><i data-feather="search"></i> Buscar</button>
-                @if ($q)
+                @if ($q || $nivel || $gradoId || $seccionId)
                     <a href="{{ route('admin-sistema.credenciales.index', ['tab' => $tab]) }}" class="usr-search-btn" style="background:linear-gradient(135deg,#64748b,#94a3b8);"><i data-feather="x"></i></a>
                 @endif
             </form>
@@ -121,6 +135,20 @@
 </div>
 
 <script>
+    (function () {
+        var nivel = document.getElementById('crNivel'), grado = document.getElementById('crGrado'), seccion = document.getElementById('crSeccion');
+        if (!nivel) return;
+        function filtrar() {
+            Array.prototype.forEach.call(grado.options, function (o) { o.hidden = !!(o.value && nivel.value && o.dataset.nivel !== nivel.value); });
+            if (grado.selectedOptions[0] && grado.selectedOptions[0].hidden) grado.value = '';
+            Array.prototype.forEach.call(seccion.options, function (o) { o.hidden = !!(o.value && grado.value && o.dataset.grado !== grado.value); });
+            if (seccion.selectedOptions[0] && seccion.selectedOptions[0].hidden) seccion.value = '';
+        }
+        filtrar();
+        [nivel, grado, seccion].forEach(function (el) {
+            el.addEventListener('change', function () { filtrar(); el.form.submit(); });
+        });
+    })();
     document.querySelectorAll('[data-ver]').forEach(function (b) {
         b.addEventListener('click', function () {
             var td = b.closest('td'), oculta = td.querySelector('[data-oculta]'), vis = td.querySelector('[data-visible]');

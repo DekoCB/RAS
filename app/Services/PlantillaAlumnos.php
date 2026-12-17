@@ -37,7 +37,7 @@ class PlantillaAlumnos
         ['grado', 'Grado', 8, 1, true, '3'],
         ['seccion', 'Sección', 9, 1, true, 'A'],
         ['situacion', 'Situación', 15, 1, false, 'Nuevo ingreso'],
-        ['procedencia', 'Colegio de procedencia', 28, 1, false, 'I.E. San Carlos'],
+        ['procedencia', 'I.E. de procedencia', 28, 1, false, 'I.E. San Carlos'],
         ['repitente', 'Repitente', 11, 1, false, 'NO'],
         ['parentesco', 'Parentesco', 14, 2, false, 'Madre'],
         ['apo_apellidos', 'Apellidos del apoderado', 26, 2, false, 'MAMANI CCALLA'],
@@ -171,7 +171,7 @@ class PlantillaAlumnos
         self::lista($h, 'nivel', 'Inicial,Primaria,Secundaria');
         self::lista($h, 'grado', '1,2,3,4,5,6');
         self::lista($h, 'seccion', 'A,B,C,D,E');
-        self::lista($h, 'situacion', 'Nuevo ingreso,Traslado,Continuador,Reingreso');
+        self::lista($h, 'situacion', 'Nuevo ingreso,Traslado,Promovido,Reingreso');
         self::lista($h, 'repitente', 'SI,NO');
         self::lista($h, 'parentesco', 'Padre,Madre,Apoderado');
 
@@ -264,7 +264,7 @@ class PlantillaAlumnos
             'nivel' => 'Inicial, Primaria o Secundaria (lista desplegable).',
             'grado' => 'Número del grado: Inicial 2, 3, 4 o 5 años; Primaria 1 a 6; Secundaria 1 a 5.',
             'seccion' => 'Letra de la sección (A, B…). Debe existir en el año escolar activo.',
-            'situacion' => 'Nuevo ingreso, Traslado, Continuador o Reingreso. Si lo dejas vacío se usa "Nuevo ingreso".',
+            'situacion' => 'Nuevo ingreso, Traslado, Promovido o Reingreso. Si lo dejas vacío se usa "Nuevo ingreso".',
             'procedencia' => 'Colegio del que viene (alumnos nuevos o de traslado).',
             'repitente' => 'SI o NO. Vacío equivale a NO.',
             'parentesco' => 'Padre, Madre o Apoderado.',

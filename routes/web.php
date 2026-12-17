@@ -184,6 +184,9 @@ Route::middleware(['auth', 'role:SuperAdmin'])
             ->name('asistencias-docentes.index');
         Route::get('asistencias-docentes/excel', [AsistenciaDocenteReporteController::class, 'exportAdmin'])
             ->name('asistencias-docentes.excel');
+        Route::get('asistencias-docentes/consolidado', [AsistenciaDocenteReporteController::class, 'consolidadoAdmin'])->name('asistencias-docentes.consolidado');
+        Route::get('asistencias-docentes/consolidado/excel', [AsistenciaDocenteReporteController::class, 'consolidadoExcelAdmin'])->name('asistencias-docentes.consolidado.excel');
+        Route::post('asistencias-docentes/limite', [AsistenciaDocenteReporteController::class, 'guardarLimite'])->name('asistencias-docentes.limite');
         Route::get('qr-docentes', [AsistenciaDocenteController::class, 'index'])
             ->name('qr-docentes.index');
         Route::post('qr-docentes/scan', [AsistenciaDocenteController::class, 'scan'])
@@ -367,6 +370,9 @@ Route::middleware(['auth', 'role:Director|SuperAdmin'])
             ->name('asistencias-docentes.index');
         Route::get('asistencias-docentes/excel', [AsistenciaDocenteReporteController::class, 'exportDirector'])
             ->name('asistencias-docentes.excel');
+        Route::get('asistencias-docentes/consolidado', [AsistenciaDocenteReporteController::class, 'consolidadoDirector'])->name('asistencias-docentes.consolidado');
+        Route::get('asistencias-docentes/consolidado/excel', [AsistenciaDocenteReporteController::class, 'consolidadoExcelDirector'])->name('asistencias-docentes.consolidado.excel');
+        Route::post('asistencias-docentes/limite', [AsistenciaDocenteReporteController::class, 'guardarLimite'])->name('asistencias-docentes.limite');
         Route::get('qr-docentes', [AsistenciaDocenteController::class, 'index'])
             ->name('qr-docentes.index');
         Route::post('qr-docentes/scan', [AsistenciaDocenteController::class, 'scan'])
