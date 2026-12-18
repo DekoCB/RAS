@@ -6,6 +6,7 @@ use App\Models\Citacion;
 use App\Models\Comunicado;
 use App\Models\Deuda;
 use App\Models\Estudiante;
+use App\Models\SolicitudPermiso;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 
@@ -21,7 +22,23 @@ class AlertasEstudiante
     /** Aviso al personal: comunicados dirigidos a el que aun no abre. */
     public static function paraPersonal(User $user): array
     {
-        return Comunicado::sinLeer($user)->latest()->limit(4)->get()->map(fn ($c) => [
+        $extra = [];
+        $tarjeta = fn (string $icono, string $color, string $titulo, string $texto, string $url, string $accion) => compact('icono', 'color', 'titulo', 'texto', 'url', 'accion') + ['tipo' => 'comunicado'];
+        if ($user->esPersonal()) {
+            foreach (Cumpleanos::deHoy()->take(3) as $p) {
+                $mio = (int) $p->user_id === (int) $user->id;
+                $extra[] = $tarjeta('gift', '#c0157a', $mio ? '¡Feliz cumpleaños!' : 'Hoy es cumpleaños de ' . $p->nombre,
+                    $mio ? 'Que tengas un gran día.' : 'No olvides saludar.', route('avisos.index'), 'Ver avisos');
+            }
+            if ($user->hasAnyRole(['SuperAdmin', 'Director']) && ($n = SolicitudPermiso::where('estado', 'pendiente')->count())) {
+                $extra[] = $tarjeta('file-text', '#b45309', "{$n} permiso(s) por responder", 'Solicitudes de docentes pendientes.', route('solicitudes.index'), 'Revisar');
+            }
+            if ($resuelto = SolicitudPermiso::where('user_id', $user->id)->where('resuelto_at', '>=', now()->subDays(3))->latest('resuelto_at')->first()) {
+                $extra[] = $tarjeta('file-text', $resuelto->estado === 'aprobado' ? '#15803d' : '#b91c1c', 'Tu permiso fue ' . $resuelto->estado, $resuelto->motivo, route('solicitudes.index'), 'Ver');
+            }
+        }
+
+        $comunicados = Comunicado::sinLeer($user)->latest()->limit(4)->get()->map(fn ($c) => [
             'tipo'   => 'comunicado',
             'icono'  => 'bell',
             'color'  => $c->colorTipo(),
@@ -30,6 +47,13 @@ class AlertasEstudiante
             'url'    => route('avisos.show', $c->id),
             'accion' => 'Abrir comunicado',
         ])->all();
+
+        $alertas = array_merge($extra, $comunicados);
+        if ($user->esPersonal() && ! $user->fecha_nacimiento && ! \DB::table('docentes')->where('user_id', $user->id)->whereNotNull('fecha_nacimiento')->exists()) {
+            $alertas[] = $tarjeta('gift', '#1d2a7a', 'Completa tu cumpleaños', 'Llena tu fecha de nacimiento en tu perfil.', route('perfil.mio'), 'Ir a mi perfil');
+        }
+
+        return array_slice($alertas, 0, 4);
     }
 
     public static function para(User $user): array

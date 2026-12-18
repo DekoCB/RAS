@@ -163,6 +163,18 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('asistencia-docente.*') ? 'active' : '' }}">
+                <a href="{{ route('asistencia-docente.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="clock"></i></span>
+                    <span class="pc-mtext">Asistencia docente</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('galeria.*') ? 'active' : '' }}">
+                <a href="{{ route('galeria.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="image"></i></span>
+                    <span class="pc-mtext">Galería</span>
+                </a>
+            </li>
             <li class="pc-item {{ request()->routeIs('comunicados.*') ? 'active' : '' }}">
                 <a href="{{ route('comunicados.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="bell"></i></span>

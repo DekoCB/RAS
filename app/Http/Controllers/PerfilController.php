@@ -19,7 +19,22 @@ class PerfilController extends Controller
         return view('perfil.mi-perfil', [
             'user'   => $user,
             'perfil' => RolLayout::para($user),
+            'nacimiento' => substr((string) (\DB::table('docentes')->where('user_id', $user->id)->value('fecha_nacimiento') ?? $user->fecha_nacimiento), 0, 10),
         ]);
+    }
+
+    /** Cada miembro del personal llena su cumpleanos; se copia a su ficha de docente si la tiene. */
+    public function cumpleanos(Request $request)
+    {
+        $user = $request->user();
+        abort_unless($user->esPersonal(), 403);
+        $data = $request->validate(['fecha_nacimiento' => ['required', 'date', 'after:1930-01-01', 'before:-15 years']], [
+            'fecha_nacimiento.*' => 'Revisa la fecha de nacimiento.',
+        ]);
+        $user->forceFill($data)->save();
+        \DB::table('docentes')->where('user_id', $user->id)->update($data);
+
+        return back()->with('status', 'cumple-guardado');
     }
 
     /** Cambia la foto de perfil: se recorta al centro en cuadrado y se guarda a 512 px. */

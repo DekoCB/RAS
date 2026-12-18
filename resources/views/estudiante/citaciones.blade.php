@@ -57,6 +57,7 @@
                         @if ($c->seccion) · {{ $c->seccion->grado?->nombre }} {{ $c->seccion->nombre }}@endif
                     </div>
                     @if ($c->detalle)<p>{{ $c->detalle }}</p>@endif
+                    @if ($c->imagen)<a href="{{ route('citaciones.imagen', $c) }}" target="_blank"><img src="{{ route('citaciones.imagen', $c) }}" alt="Imagen de la citación" style="max-width:100%;max-height:240px;border-radius:12px;margin-top:6px;"></a>@endif
                     @if ($c->resultado)<p><strong>Resultado:</strong> {{ $c->resultado }}</p>@endif
                 </div>
                 <div class="text-end">

@@ -102,6 +102,12 @@ class User extends Authenticatable
         }
     }
 
+    /** Administrativos y docentes (todo el que no es alumno ni padre de familia). */
+    public function esPersonal(): bool
+    {
+        return $this->getRoleNames()->isNotEmpty() && ! $this->hasAnyRole(['Estudiante', 'PadreFamilia']);
+    }
+
     public function docente(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(Docente::class);

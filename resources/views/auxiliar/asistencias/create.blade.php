@@ -75,10 +75,10 @@
                         <label class="form-label">Secci&oacute;n</label>
                         <select name="seccion_id" class="form-select">
                             <option value="">Selecciona una secci&oacute;n</option>
-                            @foreach ($secciones as $seccion)
-                                <option value="{{ $seccion->id }}"
-                                    @selected((string) old('seccion_id', request('seccion_id')) === (string) $seccion->id)>
-                                    {{ $seccion->grado?->nombre ?? '-' }} - {{ $seccion->nombre }}
+                            @foreach ($secciones as $opcion)
+                                <option value="{{ $opcion->id }}"
+                                    @selected((string) old('seccion_id', request('seccion_id')) === (string) $opcion->id)>
+                                    {{ $opcion->grado?->nombre ?? '-' }} - {{ $opcion->nombre }}
                                 </option>
                             @endforeach
                         </select>

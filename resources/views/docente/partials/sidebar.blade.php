@@ -112,6 +112,18 @@
 
             @endif
 
+            <li class="pc-item {{ request()->routeIs('solicitudes.*') ? 'active' : '' }}">
+                <a href="{{ route('solicitudes.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="file-text"></i></span>
+                    <span class="pc-mtext">Pedir permiso</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('galeria.*') ? 'active' : '' }}">
+                <a href="{{ route('galeria.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="image"></i></span>
+                    <span class="pc-mtext">Galería</span>
+                </a>
+            </li>
             <li class="pc-item {{ request()->routeIs('grupos-whatsapp.*') ? 'active' : '' }}">
                 <a href="{{ route('grupos-whatsapp.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="message-circle"></i></span>

@@ -137,9 +137,9 @@
                     <div class="jp-table-pagination mt-3">
                         <nav>
                             <ul class="pagination">
-                                <li class="page-item disabled"><span class="page-link">Â«</span></li>
+                                <li class="page-item disabled"><span class="page-link">«</span></li>
                                 <li class="page-item active"><span class="page-link">1</span></li>
-                                <li class="page-item disabled"><span class="page-link">Â»</span></li>
+                                <li class="page-item disabled"><span class="page-link">»</span></li>
                             </ul>
                         </nav>
                     </div>

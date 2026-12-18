@@ -61,6 +61,7 @@
                             <td>{{ trim(($c->estudiante->apellidos ?? '') . ' ' . ($c->estudiante->nombres ?? '')) }}</td>
                             <td>{{ $c->seccion?->grado?->nombre }} {{ $c->seccion?->nombre }}</td>
                             <td>{{ $c->motivo }}@if ($c->detalle)<div class="small text-muted">{{ \Illuminate\Support\Str::limit($c->detalle, 80) }}</div>@endif
+                                @if ($c->imagen)<div class="small"><a href="{{ route('citaciones.imagen', $c) }}" target="_blank">Ver imagen adjunta</a></div>@endif
                                 @if ($c->resultado)<div class="small"><strong>Resultado:</strong> {{ $c->resultado }}</div>@endif</td>
                             <td><span class="ct-pill" style="--c: {{ $colores[$c->estado] ?? '#6b7194' }}">{{ $c->etiquetaEstado() }}</span></td>
                             <td class="text-end text-nowrap">
@@ -85,7 +86,7 @@
     {{-- Nueva citación --}}
     <div class="modal fade" id="modalCita" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
-            <form method="POST" action="{{ route('docente.citaciones.store') }}" class="modal-content">
+            <form method="POST" action="{{ route('docente.citaciones.store') }}" enctype="multipart/form-data" class="modal-content">
                 @csrf
                 <div class="modal-header"><h5 class="modal-title">Nueva citación</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
                 <div class="modal-body">
@@ -116,6 +117,10 @@
                         <div class="col-12">
                             <label class="form-label fw-semibold" for="ctDetalle">Detalle <small class="text-muted">(opcional)</small></label>
                             <textarea id="ctDetalle" name="detalle" rows="3" class="form-control" maxlength="2000">{{ old('detalle') }}</textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold" for="ctImagen">Imagen <small class="text-muted">(opcional, hasta 8 MB)</small></label>
+                            <input id="ctImagen" type="file" name="imagen" class="form-control" accept="image/png,image/jpeg,image/webp">
                         </div>
                     </div>
                 </div>

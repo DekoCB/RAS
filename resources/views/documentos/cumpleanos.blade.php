@@ -1,7 +1,7 @@
 @extends('layouts.mantis')
 
-@section('title', 'Cumpleanos de docentes | R.A.S')
-@section('page-title', 'Cumpleanos de docentes')
+@section('title', 'Cumpleaños del personal | R.A.S')
+@section('page-title', 'Cumpleaños del personal')
 @section('body-class', 'role-superadmin tema-documentos')
 
 @push('styles')
@@ -30,7 +30,7 @@
         <div>
             <div class="dc-top__kicker">Recursos humanos &middot; Cumplea&ntilde;os</div>
             <div class="dc-top__text">
-                <strong>{{ $totalDocentes }}</strong> docentes activos con fecha de nacimiento registrada
+                <strong>{{ $totalDocentes }}</strong> personas del personal con fecha de nacimiento registrada
                 &middot; <strong>{{ $esteMes }}</strong> cumplen en {{ $meses[$mesActual] }}
             </div>
         </div>
@@ -44,7 +44,7 @@
             <div class="dc-empty">
                 <span class="dc-empty__icon"><i data-feather="gift"></i></span>
                 <strong>Sin fechas de nacimiento registradas</strong>
-                Los cumplea&ntilde;os salen de la ficha de cada docente; agrega su fecha de nacimiento y aparecer&aacute;n aqu&iacute;.
+                Cada docente o administrativo llena su fecha en &ldquo;Mi perfil&rdquo;; al guardarla aparecer&aacute; aqu&iacute;.
             </div>
         </div>
     @endif
@@ -75,8 +75,8 @@
                         <div class="dc-bday {{ $esHoy ? 'is-today' : '' }}">
                             <span class="dc-bday__day">{{ $nac->format('d') }}<small>{{ mb_substr($mes, 0, 3) }}</small></span>
                             <span style="min-width:0">
-                                <div class="dc-bday__name">{{ $d->apellidos }}, {{ $d->nombres }}</div>
-                                <div class="dc-bday__meta">{{ $d->especialidad ?: 'Docente' }}{{ $esHoy ? ' · ¡Hoy!' : '' }}</div>
+                                <div class="dc-bday__name">{{ $d->nombre }}</div>
+                                <div class="dc-bday__meta">{{ $d->cargo }}{{ $esHoy ? ' · ¡Hoy!' : '' }}</div>
                             </span>
                             <span class="dc-bday__age" title="Edad que cumple este a&ntilde;o">{{ $cumple }} a&ntilde;os</span>
                         </div>

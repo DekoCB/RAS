@@ -75,7 +75,8 @@ class CitacionController extends Controller
             'hora'          => ['required', 'date_format:H:i'],
             'motivo'        => ['required', 'string', 'max:200'],
             'detalle'       => ['nullable', 'string', 'max:2000'],
-        ]);
+            'imagen'        => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
+        ], ['imagen.max' => 'La imagen puede pesar hasta 8 MB.', 'imagen.image' => 'El archivo debe ser una imagen.']);
 
         AlcanceDocente::autorizarSeccion($user, (int) $data['seccion_id']);
 
@@ -87,6 +88,10 @@ class CitacionController extends Controller
 
         if (!$matriculado) {
             return back()->withInput()->withErrors(['estudiante_id' => 'El estudiante no pertenece a la sección elegida.']);
+        }
+
+        if ($request->hasFile('imagen')) {
+            $data['imagen'] = \App\Support\Imagen::guardar($request->file('imagen'), 'citaciones');
         }
 
         Citacion::create($data + [

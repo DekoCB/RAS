@@ -16,6 +16,9 @@
 @endif
 
 @section('content')
+    @foreach (\App\Services\Cumpleanos::deHoy() as $p)
+        <div class="av-card" style="--c:#c0157a"><h5>🎂 Hoy es cumpleaños de {{ $p->nombre }}</h5><div class="av-meta">{{ $p->cargo }}</div></div>
+    @endforeach
     @forelse ($comunicados as $c)
         <a class="av-card" href="{{ route('avisos.show', $c->id) }}" style="--c: {{ $c->colorTipo() }}">
             <span class="av-tag">{{ $c->etiquetaTipo() }}</span>

@@ -26,6 +26,27 @@ class AsistenciaDocenteReporteController extends Controller
         return $this->exportExcel($request, 'director');
     }
 
+    /** Secretaria y Auxiliar ven lo mismo que direccion, sin cambiar la configuracion. */
+    public function indexConsulta(Request $request)
+    {
+        return $this->renderIndex($request, 'consulta');
+    }
+
+    public function exportConsulta(Request $request)
+    {
+        return $this->exportExcel($request, 'consulta');
+    }
+
+    public function consolidadoConsulta(Request $request)
+    {
+        return $this->renderConsolidado($request, 'consulta');
+    }
+
+    public function consolidadoExcelConsulta(Request $request)
+    {
+        return $this->excelConsolidado($request, 'consulta');
+    }
+
     public function indexAdmin(Request $request)
     {
         return $this->renderIndex($request, 'admin');
@@ -42,6 +63,7 @@ class AsistenciaDocenteReporteController extends Controller
         $baseQuery = $this->buildGroupedQuery($filters);
 
         $limite = $this->horaLimite();
+        $salida = $this->horaSalida();
         $asistencias = (clone $baseQuery)
             ->orderByDesc('fecha')
             ->orderBy('apellidos')
@@ -49,7 +71,7 @@ class AsistenciaDocenteReporteController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        $asistencias->getCollection()->transform(function ($row) use ($limite) {
+        $asistencias->getCollection()->transform(function ($row) use ($limite, $salida) {
             $estado = $this->resolveEstado($row);
 
             $row->fecha_label = $this->formatDate($row->fecha);
@@ -57,6 +79,7 @@ class AsistenciaDocenteReporteController extends Controller
             $row->salida_label = $this->formatTime($row->salida_at);
             $row->estado = $estado;
             $row->tardanza_min = $this->minutosTarde($row->entrada_at, $row->fecha, $limite);
+            $row->antes_min = $this->minutosAntes($row->salida_at, $row->fecha, $salida);
             $row->estado_label = $this->estadoLabel($estado);
             $row->codigo_label = trim((string) ($row->codigo ?? '')) !== ''
                 ? $row->codigo
@@ -82,6 +105,7 @@ class AsistenciaDocenteReporteController extends Controller
             'anios' => $anios,
             'resumen' => $resumen,
             'horaLimite' => $limite,
+            'horaSalida' => $salida,
             'limiteRoute' => $config['limite_route'],
             'consolidadoRoute' => $config['consolidado_route'],
         ]);
@@ -90,13 +114,30 @@ class AsistenciaDocenteReporteController extends Controller
     /** Hora limite de llegada configurada (HH:MM). */
     private function horaLimite(): string
     {
-        return substr((string) (DB::table('personal_config')->value('hora_limite_entrada') ?? '07:30'), 0, 5);
+        return substr((string) DB::table('personal_config')->value('hora_limite_entrada'), 0, 5);
+    }
+
+    private function horaSalida(): string
+    {
+        return substr((string) DB::table('personal_config')->value('hora_limite_salida'), 0, 5);
+    }
+
+    /** Minutos que se retiro antes de la hora de salida (0 si no hay hora configurada o no marco salida). */
+    private function minutosAntes($salidaAt, $fecha, string $limite): int
+    {
+        if (empty($salidaAt) || empty($fecha) || $limite === '') {
+            return 0;
+        }
+        $tope = Carbon::parse(Carbon::parse($fecha)->toDateString() . ' ' . $limite, 'America/Lima');
+        $salida = Carbon::parse($salidaAt, 'UTC')->setTimezone('America/Lima');
+
+        return $salida->lt($tope) ? (int) $salida->diffInMinutes($tope) : 0;
     }
 
     /** Minutos de atraso de la entrada respecto a la hora limite (0 si llego a tiempo o no marco entrada). */
     private function minutosTarde($entradaAt, $fecha, string $limite): int
     {
-        if (empty($entradaAt) || empty($fecha)) {
+        if (empty($entradaAt) || empty($fecha) || $limite === '') {
             return 0;
         }
 
@@ -113,10 +154,17 @@ class AsistenciaDocenteReporteController extends Controller
 
     public function guardarLimite(Request $request, string $panel = 'admin')
     {
-        $data = $request->validate(['hora_limite_entrada' => ['required', 'date_format:H:i']]);
-        DB::table('personal_config')->update(['hora_limite_entrada' => $data['hora_limite_entrada'] . ':00', 'updated_at' => now()]);
+        $data = $request->validate([
+            'hora_limite_entrada' => ['nullable', 'date_format:H:i'],
+            'hora_limite_salida' => ['nullable', 'date_format:H:i'],
+        ]);
+        DB::table('personal_config')->update([
+            'hora_limite_entrada' => ($data['hora_limite_entrada'] ?? null) ? $data['hora_limite_entrada'] . ':00' : null,
+            'hora_limite_salida' => ($data['hora_limite_salida'] ?? null) ? $data['hora_limite_salida'] . ':00' : null,
+            'updated_at' => now(),
+        ]);
 
-        return back()->with('status', 'Hora límite de llegada actualizada a las ' . $data['hora_limite_entrada'] . '.');
+        return back()->with('status', 'Horarios de control actualizados.');
     }
 
     public function consolidadoAdmin(Request $request)
@@ -624,6 +672,21 @@ class AsistenciaDocenteReporteController extends Controller
 
     private function panelConfig(string $panel): array
     {
+        if ($panel === 'consulta') {
+            $perfil = \App\Support\RolLayout::para(auth()->user());
+
+            return [
+                'label' => $perfil['rol'],
+                'sidebar' => $perfil['sidebar'],
+                'index_route' => 'asistencia-docente.index',
+                'export_route' => 'asistencia-docente.excel',
+                'limite_route' => null,
+                'consolidado_route' => 'asistencia-docente.consolidado',
+                'consolidado_excel_route' => 'asistencia-docente.consolidado.excel',
+                'filename_prefix' => 'asistencia',
+            ];
+        }
+
         if ($panel === 'director') {
             return [
                 'label' => 'Director',

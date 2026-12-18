@@ -115,10 +115,7 @@ class DocumentoController extends Controller
     /** RF-58: cumpleanos de los docentes, ordenados por el mes que viene. */
     public function cumpleanos()
     {
-        $docentes = Docente::whereNotNull('fecha_nacimiento')
-            ->where('estado', 'activo')
-            ->orderByRaw('MONTH(fecha_nacimiento), DAY(fecha_nacimiento)')
-            ->get(['id', 'nombres', 'apellidos', 'fecha_nacimiento', 'especialidad']);
+        $docentes = \App\Services\Cumpleanos::todos();
 
         // Docente no castea fechas, asi que se agrupa parseando la cadena
         // en vez de anadir un cast que afectaria a las vistas existentes.

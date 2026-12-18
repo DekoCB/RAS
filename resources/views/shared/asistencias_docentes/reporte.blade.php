@@ -2,10 +2,12 @@
 
 @section('title', 'Asistencias Docentes | ' . $panelLabel)
 @section('page-title', 'Asistencias Docentes')
-@section('body-class', $panel === 'director' ? 'role-director' : 'role-superadmin')
+@section('body-class', $panel === 'consulta' ? \App\Support\RolLayout::para(auth()->user())['body'] : ($panel === 'director' ? 'role-director' : 'role-superadmin'))
 
 @push('styles')
-    @if ($panel === 'director')
+    @if ($panel === 'consulta')
+        <link rel="stylesheet" href="{{ url(\App\Support\RolLayout::para(auth()->user())['css']) }}">
+    @elseif ($panel === 'director')
         <link rel="stylesheet" href="{{ url('css/director-dashboard.css') }}">
     @else
         <link rel="stylesheet" href="{{ url('css/superadmin-dashboard.css') }}?v={{ filemtime(public_path('css/superadmin-dashboard.css')) }}">
@@ -274,19 +276,25 @@
                     </a>
                 </div>
             </div>
+            @if ($limiteRoute)
             <form method="POST" action="{{ route($limiteRoute) }}" class="d-flex flex-wrap align-items-end gap-2 mt-3 p-3 rounded-3" style="background:#f4f6fd;">
                 @csrf
                 <div>
                     <label class="form-label mb-1 fw-semibold">Hora límite de llegada</label>
-                    <input type="time" name="hora_limite_entrada" value="{{ $horaLimite }}" class="form-control" required style="width:140px;">
+                    <input type="time" name="hora_limite_entrada" value="{{ $horaLimite }}" class="form-control" style="width:140px;">
                 </div>
-                <button type="submit" class="btn btn-primary">Guardar límite</button>
-                <span class="text-muted small">Solo se mide la entrada: pasada esta hora, se cuentan los minutos de tardanza de cada día.</span>
+                <div>
+                    <label class="form-label mb-1 fw-semibold">Hora de salida</label>
+                    <input type="time" name="hora_limite_salida" value="{{ $horaSalida }}" class="form-control" style="width:140px;">
+                </div>
+                <button type="submit" class="btn btn-primary">Guardar horarios</button>
+                <span class="text-muted small">Ninguna es obligatoria: la que dejes vacía no se controla.</span>
             </form>
+            @endif
 
             <form method="GET" action="{{ route($indexRoute) }}" class="jp-att-filter mt-3">
                 <div>
-                    <label class="form-label">Anio escolar</label>
+                    <label class="form-label">Año escolar</label>
                     <select name="anio_escolar_id" class="form-select">
                         <option value="" @selected($filters['anio_escolar_selected'] === '')>Todos</option>
                         @foreach ($anios as $anio)
@@ -327,7 +335,7 @@
             <div class="jp-att-summary-head">
                 <div>
                     <h5 class="jp-att-summary-title">Resumen general</h5>
-                    <p class="jp-att-summary-sub">Anio {{ $anioLabel }}</p>
+                    <p class="jp-att-summary-sub">Año {{ $anioLabel }}</p>
                 </div>
                 <span class="jp-att-note">
                     <i data-feather="clock"></i>
@@ -354,7 +362,7 @@
                     <strong>{{ number_format($resumen['sin_entrada']) }}</strong>
                 </div>
                 <div class="jp-att-chip is-warn">
-                    <span>Con tardanza (después de {{ $horaLimite }})</span>
+                    <span>Con tardanza{{ $horaLimite ? ' (después de ' . $horaLimite . ')' : '' }}</span>
                     <strong>{{ number_format($resumen['con_tardanza']) }}</strong>
                 </div>
                 <div class="jp-att-chip is-danger">
@@ -411,6 +419,7 @@
                                 <td>
                                     @if ($a->salida_label)
                                         <span class="badge bg-primary">{{ $a->salida_label }}</span>
+                                        @if ($a->antes_min > 0)<span class="badge bg-warning text-dark">{{ $a->antes_min }} min antes</span>@endif
                                     @else
                                         <span class="text-muted">-</span>
                                     @endif

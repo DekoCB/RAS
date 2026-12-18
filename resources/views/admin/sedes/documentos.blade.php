@@ -56,7 +56,7 @@
                     <input id="titulo" type="text" name="titulo" class="form-control" required maxlength="180">
                 </div>
                 <div class="col-md-2">
-                    <label for="anio">Anio</label>
+                    <label for="anio">Año</label>
                     <input id="anio" type="number" name="anio" class="form-control" required
                            min="2000" max="2100" value="{{ now()->year }}">
                 </div>
@@ -94,7 +94,7 @@
         <div class="mod-table-wrap">
             <table class="mod-table">
                 <thead>
-                    <tr><th>Anio</th><th>Tipo</th><th>Título</th><th>Nivel</th><th>Estado</th><th></th></tr>
+                    <tr><th>Año</th><th>Tipo</th><th>Título</th><th>Nivel</th><th>Estado</th><th></th></tr>
                 </thead>
                 <tbody>
                     @forelse ($documentos as $doc)

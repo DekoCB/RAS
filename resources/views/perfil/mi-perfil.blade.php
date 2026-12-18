@@ -104,6 +104,19 @@
         </div>
     </div>
     @error('foto')<div class="alert alert-danger">{{ $message }}</div>@enderror
+    @if ($user->esPersonal())
+        <div class="card mb-3"><div class="card-body">
+            <h5 class="mb-1">Mi cumpleaños</h5>
+            <p class="text-muted mb-2">El día de tu cumpleaños se avisará a los docentes y administrativos.</p>
+            @if (session('status') === 'cumple-guardado')<div class="alert alert-success py-2">Tu cumpleaños se guardó.</div>@endif
+            @error('fecha_nacimiento')<div class="alert alert-danger py-2">{{ $message }}</div>@enderror
+            <form method="POST" action="{{ route('perfil.cumpleanos') }}" class="d-flex flex-wrap gap-2 align-items-end">
+                @csrf
+                <label class="fw-semibold small">Fecha de nacimiento<input type="date" name="fecha_nacimiento" class="form-control" value="{{ old('fecha_nacimiento', $nacimiento) }}" required></label>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </form>
+        </div></div>
+    @endif
     @if (session('status') === 'foto-updated')<div class="alert alert-success">Tu foto se actualizó.</div>@endif
     @if (session('status') === 'foto-removed')<div class="alert alert-success">Quitaste tu foto de perfil.</div>@endif
     <script>

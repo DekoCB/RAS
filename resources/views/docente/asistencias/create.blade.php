@@ -77,9 +77,9 @@
                         <label class="form-label">Secci&oacute;n</label>
                         <select name="seccion_id" class="form-select">
                             <option value="">Selecciona una secci&oacute;n</option>
-                            @foreach ($secciones as $seccion)
-                                <option value="{{ $seccion->id }}" @selected((string) old('seccion_id', request('seccion_id')) === (string) $seccion->id)>
-                                    {{ $seccion->grado?->nombre ?? '-' }} - {{ $seccion->nombre }}
+                            @foreach ($secciones as $opcion)
+                                <option value="{{ $opcion->id }}" @selected((string) old('seccion_id', request('seccion_id')) === (string) $opcion->id)>
+                                    {{ $opcion->grado?->nombre ?? '-' }} - {{ $opcion->nombre }}
                                 </option>
                             @endforeach
                         </select>
@@ -124,7 +124,7 @@
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                         <div>
                             <h6 class="mb-1">Estudiantes de {{ $seccion->grado->nombre }} - {{ $seccion->nombre }}</h6>
-                            <p class="text-muted mb-0">Haz clic en el cÃ­rculo para cambiar el estado (Presente -> Ausente ->
+                            <p class="text-muted mb-0">Haz clic en el círculo para cambiar el estado (Presente -> Ausente ->
                                 Tarde).</p>
                         </div>
                         <div class="d-flex gap-2">
@@ -193,7 +193,7 @@
 
             const states = ['presente', 'ausente', 'tarde'];
 
-            // FunciÃ³n para actualizar visualmente el botÃ³n
+            // Función para actualizar visualmente el botón
             function updateButtonVisuals(btn, state) {
                 // Limpiar clases previas
                 btn.classList.remove('btn-success', 'btn-danger', 'btn-warning', 'text-white');

@@ -156,6 +156,24 @@
                     <span class="pc-mtext">Noticias web</span>
                 </a>
             </li>
+            <li class="pc-item {{ request()->routeIs('notas-docentes.*') ? 'active' : '' }}">
+                <a href="{{ route('notas-docentes.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="book-open"></i></span>
+                    <span class="pc-mtext">Notas de docentes</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('solicitudes.*') ? 'active' : '' }}">
+                <a href="{{ route('solicitudes.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="file-text"></i></span>
+                    <span class="pc-mtext">Permisos del personal</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('galeria.*') ? 'active' : '' }}">
+                <a href="{{ route('galeria.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="image"></i></span>
+                    <span class="pc-mtext">Galería</span>
+                </a>
+            </li>
             <li class="pc-item {{ request()->routeIs('comunicados.*') ? 'active' : '' }}">
                 <a href="{{ route('comunicados.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="bell"></i></span>

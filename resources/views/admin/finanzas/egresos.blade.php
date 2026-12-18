@@ -648,7 +648,7 @@
                     <div class="col-xl-3 col-md-6">
                         <label class="eg-filter-label">
                             <i data-feather="book-open"></i>
-                            Anio escolar
+                            Año escolar
                         </label>
                         <select name="anio_escolar_id" class="form-select">
                             @forelse ($anios as $opcion)

@@ -124,6 +124,14 @@ class AsistenciaController extends Controller
             'asistencias.*.estado' => ['required', 'string', 'max:20'],
         ]);
 
+        // Todos los alumnos enviados deben ser de la seccion elegida.
+        $ids = collect($data['asistencias'])->pluck('estudiante_id')->unique();
+        $deLaSeccion = \App\Models\Matricula::where('seccion_id', $data['seccion_id'])->where('anio_escolar_id', $data['anio_escolar_id'])
+            ->whereIn('estudiante_id', $ids)->distinct()->count('estudiante_id');
+        if ($deLaSeccion !== $ids->count()) {
+            return back()->withInput()->withErrors(['seccion_id' => 'La lista no corresponde a la sección elegida. Vuelve a cargar los estudiantes.']);
+        }
+
         $yaRegistrado = Asistencia::where('seccion_id', $data['seccion_id'])
             ->whereDate('fecha', $data['fecha'])
             ->exists();

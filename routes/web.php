@@ -642,6 +642,48 @@ Route::middleware(['auth', 'role:Docente|Auxiliar|Secretaria|Director|SuperAdmin
 
 // Comunicados, feriados y festividades (administracion -> comunidad)
 // Bandeja de comunicados del personal
+Route::middleware('auth')->group(function () {
+    Route::post('mi-perfil/cumpleanos', [\App\Http\Controllers\PerfilController::class, 'cumpleanos'])->name('perfil.cumpleanos');
+
+    Route::get('citaciones/{citacion}/imagen', function (\App\Models\Citacion $citacion) {
+        $user = auth()->user();
+        abort_unless((int) $citacion->docente_id === (int) $user->id
+            || $user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria'])
+            || (int) $citacion->estudiante?->user_id === (int) $user->id, 403);
+
+        return \App\Support\Imagen::responder($citacion->imagen);
+    })->name('citaciones.imagen');
+
+    Route::controller(\App\Http\Controllers\GaleriaController::class)->prefix('galeria')->name('galeria.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'crear')->name('crear');
+        Route::get('foto/{foto}', 'foto')->name('foto');
+        Route::delete('foto/{foto}', 'eliminarFoto')->name('foto.eliminar');
+        Route::get('{carpeta}', 'ver')->name('ver');
+        Route::post('{carpeta}', 'subir')->name('subir');
+        Route::delete('{carpeta}', 'eliminar')->name('eliminar');
+    });
+
+    Route::controller(\App\Http\Controllers\SolicitudPermisoController::class)->prefix('solicitudes-permiso')->name('solicitudes.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::patch('{solicitud}', 'resolver')->name('resolver');
+        Route::delete('{solicitud}', 'destroy')->name('destroy');
+        Route::get('{solicitud}/adjunto', 'adjunto')->name('adjunto');
+    });
+});
+
+Route::middleware(['auth', 'role:Secretaria|Auxiliar'])->prefix('asistencia-docente')->name('asistencia-docente.')
+    ->controller(\App\Http\Controllers\AsistenciaDocenteReporteController::class)->group(function () {
+        Route::get('/', 'indexConsulta')->name('index');
+        Route::get('excel', 'exportConsulta')->name('excel');
+        Route::get('consolidado', 'consolidadoConsulta')->name('consolidado');
+        Route::get('consolidado/excel', 'consolidadoExcelConsulta')->name('consolidado.excel');
+    });
+
+Route::get('notas-docentes', [\App\Http\Controllers\NotasDocentesController::class, 'index'])
+    ->middleware(['auth', 'role:SuperAdmin|Director'])->name('notas-docentes.index');
+
 Route::middleware('auth')->prefix('avisos')->name('avisos.')->group(function () {
     Route::get('/', [\App\Http\Controllers\AvisoController::class, 'index'])->name('index');
     Route::get('{comunicado}', [\App\Http\Controllers\AvisoController::class, 'show'])->whereNumber('comunicado')->name('show');

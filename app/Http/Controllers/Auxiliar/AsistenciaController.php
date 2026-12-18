@@ -118,6 +118,14 @@ class AsistenciaController extends Controller
             'asistencias.*.estado'              => ['required', 'in:presente,ausente,tarde,justificado,tarde_justificada'],
         ]);
 
+        // Todos los alumnos enviados deben ser de la seccion elegida.
+        $ids = collect($data['asistencias'])->pluck('estudiante_id')->unique();
+        $deLaSeccion = \App\Models\Matricula::where('seccion_id', $data['seccion_id'])->where('anio_escolar_id', $data['anio_escolar_id'])
+            ->whereIn('estudiante_id', $ids)->distinct()->count('estudiante_id');
+        if ($deLaSeccion !== $ids->count()) {
+            return back()->withInput()->withErrors(['seccion_id' => 'La lista no corresponde a la sección elegida. Vuelve a cargar los estudiantes.']);
+        }
+
         // Un solo dia, o todos los dias habiles entre "desde" y "hasta". Lo ya registrado se actualiza (asi se corrige una tardanza o falta).
         $desde = Carbon::parse($data['fecha'])->startOfDay();
         $hasta = Carbon::parse($data['fecha_hasta'] ?? $data['fecha'])->startOfDay();

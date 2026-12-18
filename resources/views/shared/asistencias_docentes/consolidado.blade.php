@@ -2,14 +2,10 @@
 
 @section('title', 'Consolidado de tardanzas | ' . $panelLabel)
 @section('page-title', 'Consolidado mensual de tardanzas')
-@section('body-class', $panelLabel === 'Director' ? 'role-director' : 'role-superadmin')
+@section('body-class', \App\Support\RolLayout::para(auth()->user())['body'])
 
 @push('styles')
-    @if ($panelLabel === 'Director')
-        <link rel="stylesheet" href="{{ url('css/director-dashboard.css') }}">
-    @else
-        <link rel="stylesheet" href="{{ url('css/superadmin-dashboard.css') }}?v={{ filemtime(public_path('css/superadmin-dashboard.css')) }}">
-    @endif
+    <link rel="stylesheet" href="{{ url(\App\Support\RolLayout::para(auth()->user())['css']) }}">
     <style>
         .cs-card { background: #fff; border: 1px solid #e3e7f5; border-radius: 18px; box-shadow: 0 8px 26px rgba(17, 26, 82, .07); padding: 22px 26px; margin-top: 14px; }
         .cs-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
@@ -38,7 +34,7 @@
         <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">
             <div>
                 <h5 class="mb-1 fw-bold">Tardanzas de docentes · {{ $mesLabel }}</h5>
-                <p class="text-muted mb-0">Solo se mide la hora de entrada. Hora límite de llegada: <strong>{{ $horaLimite }}</strong>. Los minutos se cuentan desde esa hora.</p>
+                <p class="text-muted mb-0">Solo se mide la hora de entrada. Hora límite de llegada: <strong>{{ $horaLimite ?: 'sin configurar' }}</strong>. Los minutos se cuentan desde esa hora.</p>
             </div>
             <div class="d-flex gap-2 flex-wrap">
                 <a href="{{ route($indexRoute) }}" class="btn btn-outline-secondary">← Volver a asistencias</a>
