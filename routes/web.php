@@ -1101,3 +1101,32 @@ Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria|Docente|Auxiliar
         Route::get('{archivo}/descargar', [\App\Http\Controllers\GestionArchivosController::class, 'descargar'])->name('descargar');
         Route::delete('{archivo}', [\App\Http\Controllers\GestionArchivosController::class, 'eliminar'])->name('eliminar');
     });
+
+// Directorio de docentes, noticias emergentes, memorandos e informes.
+Route::middleware('auth')->group(function () {
+    Route::controller(\App\Http\Controllers\DirectorioController::class)->prefix('directorio-docentes')->name('directorio.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::delete('{entrada}', 'destroy')->name('destroy');
+    });
+    Route::controller(\App\Http\Controllers\AnuncioController::class)->prefix('anuncios')->name('anuncios.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::get('{anuncio}/imagen', 'imagen')->name('imagen');
+        Route::patch('{anuncio}', 'alternar')->name('alternar');
+        Route::delete('{anuncio}', 'destroy')->name('destroy');
+    });
+    Route::controller(\App\Http\Controllers\MemorandoController::class)->prefix('memorandos')->name('memorandos.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::get('{memorando}', 'show')->name('show');
+    });
+    Route::controller(\App\Http\Controllers\InformeController::class)->prefix('informes')->name('informes.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::post('solicitudes', 'solicitar')->name('solicitar');
+        Route::patch('{informe}', 'revisar')->name('revisar');
+        Route::get('{informe}/descargar', 'descargar')->name('descargar');
+        Route::delete('{informe}', 'destroy')->name('destroy');
+    });
+});

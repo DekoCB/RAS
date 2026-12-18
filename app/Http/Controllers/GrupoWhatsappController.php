@@ -25,27 +25,21 @@ class GrupoWhatsappController extends Controller
         $esAdmin = $this->admin($request);
         $tipo = in_array($request->input('tipo'), array_keys(GrupoWhatsapp::TIPOS), true) ? $request->input('tipo') : null;
 
-        $q = GrupoWhatsapp::with('grado')->orderBy('tipo')->orderBy('nivel')->orderBy('grado_id')->orderBy('nombre')
-            ->when($tipo, fn ($w) => $w->where('tipo', $tipo));
-
+        $grupos = GrupoWhatsapp::with(['grado', 'curso', 'docente', 'miembros'])->orderBy('tipo')->orderBy('nivel')->orderBy('grado_id')->orderBy('nombre')
+            ->when($tipo, fn ($w) => $w->where('tipo', $tipo))
+            ->when(! $esAdmin, fn ($w) => $w->where('activo', true)->whereNotNull('enlace'))
+            ->get();
         if (! $esAdmin) {
-            $q->where('activo', true)->whereNotNull('enlace');
-            if ($user->hasRole('Estudiante')) {
-                $est = Estudiante::where('user_id', $user->id)->first();
-                $gradoId = $est ? Matricula::where('estudiante_id', $est->id)->where('estado', 'activa')->latest('id')->with('seccion')->first()?->seccion?->grado_id : null;
-                $q->whereIn('tipo', ['alumnos', 'padres'])->where('grado_id', $gradoId ?: 0);
-            } elseif ($user->hasRole('Docente')) {
-                $q->whereIn('tipo', ['docentes', 'coordinadores']);
-            } else {
-                $q->whereIn('tipo', ['docentes', 'coordinadores']);
-            }
+            $grupos = \App\Services\GruposVisibles::filtrar($user, $grupos);
         }
 
         return view('grupos_whatsapp.index', [
-            'grupos' => $q->get(),
+            'grupos' => $grupos,
+            'cursos' => $esAdmin ? \App\Models\Curso::orderBy('nombre')->get(['id', 'nombre']) : collect(),
+            'personas' => $esAdmin ? \App\Models\User::whereHas('roles', fn ($r) => $r->whereNotIn('name', ['Estudiante']))->orderBy('name')->get(['id', 'name']) : collect(),
             'esAdmin' => $esAdmin,
             'tipo' => $tipo,
-            'grados' => Grado::orderBy('orden')->get(),
+            'grados' => Grado::orderBy('orden')->get()->sortBy(fn ($g) => [array_search($g->nivel, GrupoWhatsapp::NIVELES), $g->orden])->values(),
             'sidebar' => match (true) {
                 $user->hasRole('SuperAdmin') => 'admin.partials.sidebar',
                 $user->hasRole('Director') => 'director.partials.sidebar',
@@ -68,7 +62,7 @@ class GrupoWhatsappController extends Controller
     public function store(Request $request)
     {
         abort_unless($this->admin($request), 403);
-        GrupoWhatsapp::create($this->validar($request));
+        GrupoWhatsapp::create($this->validar($request))->miembros()->sync($request->input('miembros', []));
 
         return back()->with('status', 'Grupo registrado.');
     }
@@ -77,6 +71,7 @@ class GrupoWhatsappController extends Controller
     {
         abort_unless($this->admin($request), 403);
         $grupo->update($this->validar($request) + ['activo' => $request->boolean('activo')]);
+        $grupo->miembros()->sync($request->input('miembros', []));
 
         return back()->with('status', 'Grupo actualizado.');
     }
@@ -115,10 +110,19 @@ class GrupoWhatsappController extends Controller
             'tipo' => ['required', 'in:' . implode(',', array_keys(GrupoWhatsapp::TIPOS))],
             'nivel' => ['nullable', 'in:' . implode(',', GrupoWhatsapp::NIVELES)],
             'grado_id' => ['nullable', 'exists:grados,id'],
+            'curso_id' => ['nullable', 'exists:cursos,id'],
+            'docente_id' => ['nullable', 'exists:users,id'],
+            'miembros' => ['array'],
+            'miembros.*' => ['exists:users,id'],
             'enlace' => ['nullable', 'url', 'max:300', 'regex:~^https://(chat\.whatsapp\.com|wa\.me|api\.whatsapp\.com|whatsapp\.com)/~i'],
         ], ['enlace.regex' => 'El enlace debe ser de WhatsApp (https://chat.whatsapp.com/...).']);
-        if (! empty($d['grado_id']) && empty($d['nivel'])) {
-            $d['nivel'] = Grado::find($d['grado_id'])?->nivel;
+        unset($d['miembros']);
+        if (! empty($d['grado_id'])) {
+            $nivel = Grado::find($d['grado_id'])?->nivel;
+            if (! empty($d['nivel']) && $d['nivel'] !== $nivel) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['grado_id' => 'Ese grado no pertenece al nivel elegido.']);
+            }
+            $d['nivel'] = $nivel;
         }
 
         return $d + ['enlace' => $d['enlace'] ?? null];

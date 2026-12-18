@@ -5,7 +5,11 @@ namespace App\Services;
 use App\Models\Citacion;
 use App\Models\Comunicado;
 use App\Models\Deuda;
+use App\Models\Anuncio;
 use App\Models\Estudiante;
+use App\Models\Informe;
+use App\Models\InformeSolicitud;
+use App\Models\MemorandoDestinatario;
 use App\Models\SolicitudPermiso;
 use App\Models\User;
 use Illuminate\Support\Carbon;
@@ -18,6 +22,29 @@ class AlertasEstudiante
 {
     /** Dias hacia adelante en los que un evento se considera "cercano". */
     private const VENTANA_DIAS = 7;
+
+    /** Lo que se muestra al entrar, como noticias: primero las imagenes programadas y luego los avisos. */
+    public static function diapositivas(User $user, bool $recienIngresado): array
+    {
+        $alumno = $user->hasRole('Estudiante');
+        $alertas = $alumno ? self::para($user) : self::paraPersonal($user);
+        if (! $recienIngresado) {
+            // El recordatorio de completar el cumpleanos solo al ingresar, no en cada visita.
+            $alertas = array_values(array_filter($alertas, fn ($a) => $a['titulo'] !== 'Completa tu cumpleaños'));
+        }
+
+        if ($alumno) {
+            $fondo = Anuncio::vigentes('estudiantes')->where('tipo', 'deuda')->latest('id')->first();
+            $alertas = array_map(fn ($a) => $a['tipo'] === 'deuda' && $fondo ? $a + ['imagen' => route('anuncios.imagen', $fondo)] : $a, $alertas);
+        }
+
+        $imagenes = Anuncio::vigentes($alumno ? 'estudiantes' : 'personal')->where('tipo', 'anuncio')->latest('id')->take(8)->get()->map(fn ($a) => [
+            'tipo' => 'imagen', 'titulo' => $a->titulo, 'texto' => '', 'color' => '#0b1644', 'icono' => 'image',
+            'imagen' => route('anuncios.imagen', $a), 'url' => $a->enlace, 'accion' => 'Ver más',
+        ])->all();
+
+        return array_merge($imagenes, $alertas);
+    }
 
     /** Aviso al personal: comunicados dirigidos a el que aun no abre. */
     public static function paraPersonal(User $user): array
@@ -32,6 +59,16 @@ class AlertasEstudiante
             }
             if ($user->hasAnyRole(['SuperAdmin', 'Director']) && ($n = SolicitudPermiso::where('estado', 'pendiente')->count())) {
                 $extra[] = $tarjeta('file-text', '#b45309', "{$n} permiso(s) por responder", 'Solicitudes de docentes pendientes.', route('solicitudes.index'), 'Revisar');
+            }
+            if ($n = MemorandoDestinatario::where('user_id', $user->id)->whereNull('leido_at')->count()) {
+                $extra[] = $tarjeta('clipboard', '#7c2d92', "{$n} memorando(s) sin leer", 'Revísalos y confirma la lectura.', route('memorandos.index'), 'Ver memorandos');
+            }
+            if ($user->hasRole('Docente') && ($pedido = InformeSolicitud::whereDate('fecha_limite', '>=', now('America/Lima')->toDateString())
+                ->whereDoesntHave('informes', fn ($q) => $q->where('user_id', $user->id))->orderBy('fecha_limite')->first())) {
+                $extra[] = $tarjeta('upload', '#0e7490', 'Falta entregar: ' . $pedido->titulo, 'Fecha límite ' . $pedido->fecha_limite->format('d/m/Y') . '.', route('informes.index'), 'Subir documento');
+            }
+            if ($user->hasAnyRole(['SuperAdmin', 'Director', 'Promotora']) && ($n = Informe::where('estado', 'enviado')->count())) {
+                $extra[] = $tarjeta('inbox', '#0e7490', "{$n} documento(s) por revisar", 'Enviados por los docentes.', route('informes.index'), 'Revisar');
             }
             if ($resuelto = SolicitudPermiso::where('user_id', $user->id)->where('resuelto_at', '>=', now()->subDays(3))->latest('resuelto_at')->first()) {
                 $extra[] = $tarjeta('file-text', $resuelto->estado === 'aprobado' ? '#15803d' : '#b91c1c', 'Tu permiso fue ' . $resuelto->estado, $resuelto->motivo, route('solicitudes.index'), 'Ver');

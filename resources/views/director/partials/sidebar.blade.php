@@ -168,6 +168,30 @@
                     <span class="pc-mtext">Permisos del personal</span>
                 </a>
             </li>
+            <li class="pc-item {{ request()->routeIs('directorio.*') ? 'active' : '' }}">
+                <a href="{{ route('directorio.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="users"></i></span>
+                    <span class="pc-mtext">Directorio de docentes</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('anuncios.*') ? 'active' : '' }}">
+                <a href="{{ route('anuncios.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="monitor"></i></span>
+                    <span class="pc-mtext">Noticias emergentes</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('memorandos.*') ? 'active' : '' }}">
+                <a href="{{ route('memorandos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="clipboard"></i></span>
+                    <span class="pc-mtext">Memorandos</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('informes.*') ? 'active' : '' }}">
+                <a href="{{ route('informes.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="upload"></i></span>
+                    <span class="pc-mtext">Informes y documentos</span>
+                </a>
+            </li>
             <li class="pc-item {{ request()->routeIs('galeria.*') ? 'active' : '' }}">
                 <a href="{{ route('galeria.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="image"></i></span>

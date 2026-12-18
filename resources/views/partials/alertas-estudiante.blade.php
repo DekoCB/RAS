@@ -1,69 +1,87 @@
-{{-- Alertas flotantes: al alumno cada vez que entra a su panel (eventos, citaciones, deudas); al personal, sus comunicados sin abrir. --}}
+{{-- Noticias al ingresar: imagenes programadas y avisos, pasando una a una. Sale al iniciar sesion y en cada visita al panel. --}}
 @auth
     @php
-        $recienIngresado = session()->pull('mostrar_alertas');
-        $enPanel = request()->routeIs('*dashboard');
-        $alertasFlotantes = [];
-        if ($recienIngresado || $enPanel) {
-            $alertasFlotantes = auth()->user()->hasRole('Estudiante')
-                ? \App\Services\AlertasEstudiante::para(auth()->user())
-                : \App\Services\AlertasEstudiante::paraPersonal(auth()->user());
-        }
+        $recienIngresado = (bool) session()->pull('mostrar_alertas');
+        $diapositivas = ($recienIngresado || request()->routeIs('*dashboard'))
+            ? \App\Services\AlertasEstudiante::diapositivas(auth()->user(), $recienIngresado)
+            : [];
     @endphp
-    @if (count($alertasFlotantes))
-            <style>
-                .alf-stack { position: fixed; right: 20px; bottom: 20px; z-index: 2000; display: flex; flex-direction: column-reverse; gap: 12px; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
-                .alf-card {
-                    pointer-events: auto; background: #fff; border-radius: 16px; padding: 14px 16px 14px 14px; display: flex; gap: 12px; align-items: flex-start; position: relative; overflow: hidden;
-                    border: 1px solid #e3e6f3; border-left: 6px solid var(--c); box-shadow: 0 18px 40px rgba(15, 23, 66, .28);
-                    transform: translateX(120%) scale(.96); opacity: 0;
-                    animation: alf-in .65s cubic-bezier(.2, 1.1, .3, 1) forwards, alf-pulse 2.6s ease-in-out 1.2s 2;
-                    animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.2s);
-                }
-                .alf-card.is-out { animation: alf-out .35s ease forwards !important; }
-                .alf-ico { flex: 0 0 40px; height: 40px; border-radius: 12px; background: var(--c); color: #fff; display: grid; place-items: center; animation: alf-wiggle 1.6s ease-in-out calc(var(--d, 0s) + .7s) 2; }
-                .alf-ico i, .alf-ico svg { width: 20px; height: 20px; }
-                .alf-body { flex: 1; min-width: 0; }
-                .alf-title { font-weight: 800; color: #0f1742; font-size: .92rem; line-height: 1.25; }
-                .alf-text { color: #5b6182; font-size: .8rem; margin-top: 2px; }
-                .alf-link { display: inline-block; margin-top: 6px; font-size: .78rem; font-weight: 800; color: var(--c); text-decoration: none; }
-                .alf-link:hover { text-decoration: underline; }
-                .alf-x { position: absolute; top: 6px; right: 8px; border: 0; background: transparent; color: #9aa0c0; font-size: 1.1rem; line-height: 1; cursor: pointer; }
-                .alf-x:hover { color: #e83222; }
-                .alf-bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--c); width: 100%; transform-origin: left; animation: alf-timer 12s linear forwards; animation-delay: var(--d, 0s); opacity: .55; }
-                @keyframes alf-in { 0% { transform: translateX(120%) scale(.96); opacity: 0; } 60% { transform: translateX(-6px) scale(1.01); opacity: 1; } 100% { transform: translateX(0) scale(1); opacity: 1; } }
-                @keyframes alf-out { to { transform: translateX(120%); opacity: 0; } }
-                @keyframes alf-pulse { 0%, 100% { box-shadow: 0 18px 40px rgba(15, 23, 66, .28); } 50% { box-shadow: 0 18px 44px rgba(15, 23, 66, .28), 0 0 0 6px color-mix(in srgb, var(--c) 22%, transparent); } }
-                @keyframes alf-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
-                @keyframes alf-timer { to { transform: scaleX(0); } }
-                @media (prefers-reduced-motion: reduce) { .alf-card, .alf-ico { animation: none !important; transform: none; opacity: 1; } .alf-bar { display: none; } }
-            </style>
-            <div class="alf-stack" id="alfStack" role="region" aria-label="Avisos importantes">
-                @foreach ($alertasFlotantes as $i => $a)
-                    <div class="alf-card" role="alert" style="--c: {{ $a['color'] }}; --d: {{ $i * 0.28 }}s" data-alf>
-                        <div class="alf-ico"><i data-feather="{{ $a['icono'] }}"></i></div>
-                        <div class="alf-body">
-                            <div class="alf-title">{{ $a['titulo'] }}</div>
-                            <div class="alf-text">{{ $a['texto'] }}</div>
-                            <a class="alf-link" href="{{ $a['url'] }}">{{ $a['accion'] }} →</a>
+    @if (count($diapositivas))
+        <style>
+            .nt-fondo { position: fixed; inset: 0; z-index: 3000; background: rgba(8, 12, 38, .65); display: flex; align-items: center; justify-content: center; padding: 14px; }
+            .nt-caja { width: min(440px, 100%); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
+            .nt-cab { display: flex; justify-content: space-between; align-items: center; background: #0b1644; color: #fff; padding: 10px 16px; font-weight: 700; }
+            .nt-cab button { background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+            .nt-marco { position: relative; height: min(62vh, 460px); }
+            .nt-hoja { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 26px 44px; background: var(--c) center / cover no-repeat; color: #fff; }
+            .nt-hoja.on { display: flex; animation: nt-ver .45s ease; }
+            .nt-hoja.foto { padding: 0; background-color: #0b1644; background-size: contain; justify-content: flex-end; }
+            .nt-hoja h4 { color: #fff; font-weight: 800; margin: 14px 0 6px; text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
+            .nt-hoja p { margin: 0; text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
+            .nt-hoja.confondo::before { content: ""; position: absolute; inset: 0; background: rgba(8, 12, 38, .45); }
+            .nt-hoja > * { position: relative; }
+            .nt-hoja svg { width: 54px; height: 54px; }
+            .nt-ir { margin-top: 18px; background: #fff; color: #0b1644; border-radius: 999px; padding: 8px 22px; font-weight: 800; text-decoration: none; }
+            .nt-hoja.foto .nt-ir { margin: 0 0 14px; }
+            .nt-flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .85); color: #0b1644; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+            .nt-puntos { display: flex; gap: 6px; justify-content: center; padding: 10px; flex-wrap: wrap; }
+            .nt-puntos button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #c9cfee; cursor: pointer; }
+            .nt-puntos button.on { background: #fc0000; }
+            @keyframes nt-ver { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+            @media (prefers-reduced-motion: reduce) { .nt-hoja.on { animation: none; } }
+        </style>
+        <div class="nt-fondo" id="ntNoticias" data-ingreso="{{ $recienIngresado ? 1 : 0 }}" role="dialog" aria-modal="true" aria-label="Noticias y avisos">
+            <div class="nt-caja">
+                <div class="nt-cab"><span>Noticias R.A.S</span><button type="button" data-nt-cerrar aria-label="Cerrar">&times;</button></div>
+                <div class="nt-marco">
+                    @foreach ($diapositivas as $d)
+                        <div class="nt-hoja {{ $d['tipo'] === 'imagen' ? 'foto' : (! empty($d['imagen']) ? 'confondo' : '') }} {{ $loop->first ? 'on' : '' }}"
+                            style="--c: {{ $d['color'] }};@if (! empty($d['imagen'])) background-image: url('{{ $d['imagen'] }}');@endif">
+                            @if ($d['tipo'] === 'imagen')
+                                <span class="visually-hidden">{{ $d['titulo'] }}</span>
+                            @else
+                                <i data-feather="{{ $d['icono'] }}"></i>
+                                <h4>{{ $d['titulo'] }}</h4>
+                                <p>{{ $d['texto'] }}</p>
+                            @endif
+                            @if (! empty($d['url']))<a class="nt-ir" href="{{ $d['url'] }}">{{ $d['accion'] }} →</a>@endif
                         </div>
-                        <button type="button" class="alf-x" aria-label="Cerrar aviso" data-alf-close>&times;</button>
-                        <span class="alf-bar"></span>
-                    </div>
-                @endforeach
+                    @endforeach
+                    @if (count($diapositivas) > 1)
+                        <button type="button" class="nt-flecha" style="left:8px" data-nt-paso="-1" aria-label="Anterior">‹</button>
+                        <button type="button" class="nt-flecha" style="right:8px" data-nt-paso="1" aria-label="Siguiente">›</button>
+                    @endif
+                </div>
+                <div class="nt-puntos">
+                    @if (count($diapositivas) > 1)
+                        @foreach ($diapositivas as $d)<button type="button" class="{{ $loop->first ? 'on' : '' }}" data-nt-ir="{{ $loop->index }}" aria-label="Aviso {{ $loop->iteration }}"></button>@endforeach
+                    @endif
+                </div>
             </div>
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    if (window.feather) feather.replace();
-                    document.querySelectorAll('[data-alf]').forEach(function (card, i) {
-                        var cerrar = function () {
-                            card.classList.add('is-out');
-                            setTimeout(function () { card.remove(); }, 380);
-                        };
-                        card.querySelector('[data-alf-close]').addEventListener('click', cerrar);
-                        setTimeout(cerrar, 12500 + i * 1200);
-                    });
-                });
-            </script>
+        </div>
+        <script>
+            (function () {
+                var caja = document.getElementById('ntNoticias');
+                // Si la pantalla solo se recargo (no es un ingreso ni una visita nueva) no se repite.
+                var nav = performance.getEntriesByType('navigation')[0];
+                if (caja.dataset.ingreso !== '1' && nav && nav.type === 'reload') { caja.remove(); return; }
+                var hojas = caja.querySelectorAll('.nt-hoja'), puntos = caja.querySelectorAll('[data-nt-ir]'), actual = 0, reloj;
+                function ver(n) {
+                    actual = (n + hojas.length) % hojas.length;
+                    hojas.forEach(function (h, i) { h.classList.toggle('on', i === actual); });
+                    puntos.forEach(function (p, i) { p.classList.toggle('on', i === actual); });
+                    clearInterval(reloj);
+                    if (hojas.length > 1) reloj = setInterval(function () { ver(actual + 1); }, 6000);
+                }
+                function cerrar() { clearInterval(reloj); caja.remove(); }
+                caja.querySelectorAll('[data-nt-paso]').forEach(function (b) { b.addEventListener('click', function () { ver(actual + Number(b.dataset.ntPaso)); }); });
+                puntos.forEach(function (p) { p.addEventListener('click', function () { ver(Number(p.dataset.ntIr)); }); });
+                caja.querySelector('[data-nt-cerrar]').addEventListener('click', cerrar);
+                caja.addEventListener('click', function (e) { if (e.target === caja) cerrar(); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+                document.addEventListener('DOMContentLoaded', function () { if (window.feather) feather.replace(); });
+                ver(0);
+            })();
+        </script>
     @endif
 @endauth

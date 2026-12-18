@@ -74,6 +74,9 @@
             <div><label>Nivel</label><select name="nivel"><option value="">—</option>@foreach (\App\Models\GrupoWhatsapp::NIVELES as $n)<option>{{ $n }}</option>@endforeach</select></div>
             <div><label>Grado</label><select name="grado_id"><option value="">Todo el nivel</option>@foreach ($grados as $g)<option value="{{ $g->id }}">{{ $g->nombre }}</option>@endforeach</select></div>
             <div><label>Enlace de invitación</label><input name="enlace" type="url" maxlength="300" placeholder="https://chat.whatsapp.com/..."></div>
+            <div><label>Curso (opcional)</label><select name="curso_id"><option value="">—</option>@foreach ($cursos as $c)<option value="{{ $c->id }}">{{ $c->nombre }}</option>@endforeach</select></div>
+            <div><label>Docente del curso (opcional)</label><select name="docente_id"><option value="">—</option>@foreach ($personas as $p)<option value="{{ $p->id }}">{{ $p->name }}</option>@endforeach</select></div>
+            <div style="grid-column:1/-1"><label>Solo para estas personas (opcional; con Ctrl se eligen varias)</label><select name="miembros[]" multiple size="6" style="height:auto">@foreach ($personas as $p)<option value="{{ $p->id }}">{{ $p->name }}</option>@endforeach</select></div>
             <button class="gw-btn" type="submit">Agregar</button>
         </form>
     </div>
@@ -89,7 +92,7 @@
 @if ($esAdmin)
     <div class="gw-card" style="overflow-x:auto">
         <table class="gw">
-            <thead><tr><th>Nombre</th><th>Tipo</th><th>Nivel</th><th>Grado</th><th>Enlace</th><th>Activo</th><th></th></tr></thead>
+            <thead><tr><th>Nombre</th><th>Tipo</th><th>Nivel</th><th>Grado</th><th>Curso / docente / personas</th><th>Enlace</th><th>Activo</th><th></th></tr></thead>
             <tbody>
             @forelse ($grupos as $g)
                 <tr class="{{ $g->activo ? '' : 'gw-off' }}">
@@ -97,6 +100,12 @@
                     <td><select form="gw-{{ $g->id }}" name="tipo">@foreach ($tipos as $k => $v)<option value="{{ $k }}" @selected($g->tipo === $k)>{{ $v }}</option>@endforeach</select></td>
                     <td><select form="gw-{{ $g->id }}" name="nivel"><option value="">—</option>@foreach (\App\Models\GrupoWhatsapp::NIVELES as $n)<option @selected($g->nivel === $n)>{{ $n }}</option>@endforeach</select></td>
                     <td><select form="gw-{{ $g->id }}" name="grado_id"><option value="">Todo el nivel</option>@foreach ($grados as $gr)<option value="{{ $gr->id }}" @selected($g->grado_id === $gr->id)>{{ $gr->nombre }}</option>@endforeach</select></td>
+                    <td style="min-width:200px">
+                        <select form="gw-{{ $g->id }}" name="curso_id"><option value="">Sin curso</option>@foreach ($cursos as $c)<option value="{{ $c->id }}" @selected((int) $g->curso_id === $c->id)>{{ $c->nombre }}</option>@endforeach</select>
+                        <select form="gw-{{ $g->id }}" name="docente_id" class="mt-1"><option value="">Sin docente</option>@foreach ($personas as $p)<option value="{{ $p->id }}" @selected((int) $g->docente_id === $p->id)>{{ $p->name }}</option>@endforeach</select>
+                        <details class="mt-1"><summary>{{ $g->miembros->count() ? $g->miembros->count() . ' persona(s) elegidas' : 'Elegir personas' }}</summary>
+                            <select form="gw-{{ $g->id }}" name="miembros[]" multiple size="6" style="height:auto">@foreach ($personas as $p)<option value="{{ $p->id }}" @selected($g->miembros->contains('id', $p->id))>{{ $p->name }}</option>@endforeach</select></details>
+                    </td>
                     <td style="min-width:220px"><input form="gw-{{ $g->id }}" name="enlace" type="url" value="{{ $g->enlace }}" placeholder="Falta el enlace"></td>
                     <td class="text-center"><input form="gw-{{ $g->id }}" type="checkbox" name="activo" value="1" @checked($g->activo) style="width:auto"></td>
                     <td style="white-space:nowrap">
@@ -106,7 +115,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="text-center text-muted py-4">Aún no hay grupos. Usa “Generar grupos por grado y nivel” o agrega uno.</td></tr>
+                <tr><td colspan="8" class="text-center text-muted py-4">Aún no hay grupos. Usa “Generar grupos por grado y nivel” o agrega uno.</td></tr>
             @endforelse
             </tbody>
         </table>
@@ -122,7 +131,7 @@
             @foreach ($grupos as $g)
                 <div class="gw-item">
                     <span class="gw-tag">{{ $tipos[$g->tipo] ?? $g->tipo }}</span>
-                    <b>{{ $g->nombre }}</b>
+                    <b>{{ $g->nombre }}</b>@if ($g->curso || $g->docente)<div class="small text-muted">{{ $g->curso?->nombre }}{{ $g->curso && $g->docente ? ' · ' : '' }}{{ $g->docente?->name }}</div>@endif
                     <a class="gw-wa" href="{{ $g->enlace }}" target="_blank" rel="noopener">Ingresa al grupo de WhatsApp {!! $wa !!}</a>
                 </div>
             @endforeach

@@ -23,6 +23,21 @@ class GrupoWhatsapp extends Model
 
     public const NIVELES = ['Inicial', 'Primaria', 'Secundaria'];
 
+    public function curso(): BelongsTo
+    {
+        return $this->belongsTo(Curso::class);
+    }
+
+    public function docente(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'docente_id');
+    }
+
+    public function miembros(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'grupo_whatsapp_miembros');
+    }
+
     public function grado(): BelongsTo
     {
         return $this->belongsTo(Grado::class);

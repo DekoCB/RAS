@@ -136,6 +136,18 @@
                     <span class="pc-mtext">Asistencia docente</span>
                 </a>
             </li>
+            <li class="pc-item {{ request()->routeIs('memorandos.*') ? 'active' : '' }}">
+                <a href="{{ route('memorandos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="clipboard"></i></span>
+                    <span class="pc-mtext">Memorandos</span>
+                </a>
+            </li>
+            <li class="pc-item {{ request()->routeIs('directorio.*') ? 'active' : '' }}">
+                <a href="{{ route('directorio.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="users"></i></span>
+                    <span class="pc-mtext">Directorio de docentes</span>
+                </a>
+            </li>
             <li class="pc-item {{ request()->routeIs('galeria.*') ? 'active' : '' }}">
                 <a href="{{ route('galeria.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="image"></i></span>

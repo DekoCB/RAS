@@ -456,6 +456,17 @@
                 'cta'     => 'Leer comunicados',
             ],
             [
+                'title'   => 'Directorio de docentes',
+                'desc'    => 'Los docentes de tu nivel.',
+                'icon'    => 'users',
+                'url'     => route('directorio.index'),
+                'accent'  => '#7c2d92',
+                'soft'    => '#faf0ff',
+                'stat'    => null,
+                'meta'    => 'Docentes',
+                'cta'     => 'Ver directorio',
+            ],
+            [
                 'title'   => 'Reglamento',
                 'desc'    => 'Normas y documentos oficiales del colegio.',
                 'icon'    => 'book-open',
