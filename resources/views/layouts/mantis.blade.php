@@ -41,7 +41,7 @@ $dashboardUrl = match(true) {
     @endif
     <style>
         /* El menu lateral siempre se puede desplazar, sea cual sea el rol o el alto de la pantalla. */
-        .pc-sidebar .navbar-wrapper { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+        .pc-sidebar .navbar-wrapper{display:flex !important; flex-direction: column; height: 100vh; height: 100dvh; }
         .pc-sidebar .navbar-wrapper > .m-header { flex: 0 0 auto; }
         .pc-sidebar .navbar-wrapper > .navbar-content { flex: 1 1 auto; min-height: 0; height: auto !important; overflow-y: auto !important; overscroll-behavior: contain; padding-bottom: 40px; }
     </style>
