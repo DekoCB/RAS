@@ -1,16 +1,17 @@
 @extends('layouts.mantis')
 
-@php $esAdmin = auth()->user()->hasRole('SuperAdmin'); $rp = $esAdmin ? 'admin-sistema.' : 'secretaria.'; @endphp
+@php $esAdmin = auth()->user()->hasRole('SuperAdmin'); $esAuxiliar = ! $esAdmin && auth()->user()->hasRole('Auxiliar') && ! auth()->user()->hasRole('Secretaria');
+    $rp = $esAdmin ? 'admin-sistema.' : ($esAuxiliar ? 'auxiliar.' : 'secretaria.'); @endphp
 
 @section('title', 'Incidencias | Secretaria')
 @section('page-title', 'Incidencias')
-@section('body-class', auth()->user()->hasRole('SuperAdmin') ? 'role-superadmin' : 'role-secretaria')
+@section('body-class', $esAdmin ? 'role-superadmin' : ($esAuxiliar ? 'role-auxiliar' : 'role-secretaria'))
 
 @push('styles')
     @if(auth()->user()->hasRole('SuperAdmin'))
         <link rel="stylesheet" href="{{ url('css/superadmin-dashboard.css') }}">
     @else
-        <link rel="stylesheet" href="{{ url('css/secretaria-dashboard.css') }}">
+        <link rel="stylesheet" href="{{ url($esAuxiliar ? 'css/auxiliar-dashboard.css' : 'css/secretaria-dashboard.css') }}">
     @endif
 @endpush
 
@@ -18,7 +19,7 @@
     @if(auth()->user()->hasRole('SuperAdmin'))
         @include('admin.partials.sidebar')
     @else
-        @include('secretaria.partials.sidebar')
+        @include($esAuxiliar ? 'auxiliar.partials.sidebar' : 'secretaria.partials.sidebar')
     @endif
 @endsection
 

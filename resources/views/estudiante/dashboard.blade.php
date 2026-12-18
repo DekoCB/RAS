@@ -534,6 +534,15 @@
                     <div><dt>Correo de acceso</dt><dd>{{ auth()->user()->email }}</dd></div>
                     <div><dt>Estado</dt><dd>{{ ucfirst($estudiante->estado ?? '—') }}</dd></div>
                 </dl>
+                <h3 style="margin-top:18px"><i data-feather="activity"></i> Mi talla y peso</h3>
+                @if (session('status'))<div class="alert alert-success py-2">{{ session('status') }}</div>@endif
+                @if ($errors->has('talla') || $errors->has('peso'))<div class="alert alert-danger py-2">{{ $errors->first('talla') ?: $errors->first('peso') }}</div>@endif
+                <form method="POST" action="{{ route('estudiante.medidas') }}" class="d-flex flex-wrap gap-2 align-items-end">
+                    @csrf
+                    <label class="small fw-semibold">Talla (cm)<input type="number" name="talla" class="form-control form-control-sm" min="50" max="230" step="1" value="{{ old('talla', $estudiante->talla_cm) }}" style="width:110px;"></label>
+                    <label class="small fw-semibold">Peso (kg)<input type="number" name="peso" class="form-control form-control-sm" min="8" max="200" step="0.1" value="{{ old('peso', $estudiante->peso_kg) }}" style="width:110px;"></label>
+                    <button type="submit" class="btn btn-sm btn-primary">Guardar</button>
+                </form>
             </section>
 
             <section class="est-info-card">
@@ -657,3 +666,17 @@
 
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        // Al volver a esta pantalla (boton atras o pestaña abierta hace rato) se recarga para no mostrar contadores viejos.
+        (function () {
+            var cargada = Date.now();
+            window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+            document.addEventListener('visibilitychange', function () {
+                var escribiendo = document.activeElement && document.activeElement.tagName === 'INPUT';
+                if (!document.hidden && !escribiendo && Date.now() - cargada > 60000) location.reload();
+            });
+        })();
+    </script>
+@endpush

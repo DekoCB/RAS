@@ -71,7 +71,7 @@
                         <tr class="{{ $c->activo ? '' : 'cm-off' }}">
                             <td><span class="cm-tag" style="background: {{ $c->colorTipo() }}">{{ $c->etiquetaTipo() }}</span></td>
                             <td>
-                                <strong>{{ $c->titulo }}</strong>
+                                <a href="{{ route('avisos.show', $c->id) }}" title="Abrir comunicado"><strong>{{ $c->titulo }}</strong></a>
                                 @if ($c->importante)<i data-feather="star" style="width:13px;height:13px;color:#f59e0b;" title="Importante"></i>@endif
                                 @if ($c->contenido)<div class="small text-muted">{{ \Illuminate\Support\Str::limit($c->contenido, 90) }}</div>@endif
                                 @if (! empty($c->imagenes))<div class="small text-muted"><i data-feather="image" style="width:12px;height:12px;"></i> {{ count($c->imagenes) }} imagen(es)</div>@endif
@@ -81,7 +81,8 @@
                                     {{ $c->fecha_evento->format('d/m/Y') }}@if ($c->fecha_fin && !$c->fecha_fin->isSameDay($c->fecha_evento)) – {{ $c->fecha_fin->format('d/m/Y') }}@endif
                                 @else <span class="text-muted">—</span> @endif
                             </td>
-                            <td>{{ $destinos[$c->destinatarios] ?? $c->destinatarios }}</td>
+                            <td>{{ \App\Models\Comunicado::DESTINATARIOS[$c->destinatarios] ?? $c->destinatarios }}</td>
+                            @if (auth()->user()->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria']) || (int) $c->creado_por === (int) auth()->id())
                             <td>
                                 <form method="POST" action="{{ route('comunicados.toggle', $c) }}">
                                     @csrf @method('PATCH')
@@ -103,6 +104,10 @@
                                     <button class="btn btn-sm btn-outline-danger">Eliminar</button>
                                 </form>
                             </td>
+                            @else
+                            <td>{{ $c->activo ? 'Visible' : 'Oculto' }}</td>
+                            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ route('avisos.show', $c->id) }}">Abrir</a></td>
+                            @endif
                         </tr>
                     @empty
                         <tr><td colspan="6" class="text-center text-muted py-4">Aún no hay comunicados. Pulsa “Nuevo comunicado” para publicar el primero.</td></tr>
@@ -196,7 +201,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('cmTitulo').value = d.titulo || '';
         document.getElementById('cmContenido').value = d.contenido || '';
         document.getElementById('cmTipo').value = d.tipo || 'comunicado';
-        document.getElementById('cmDest').value = d.destinatarios || 'todos';
+        document.getElementById('cmDest').value = d.destinatarios || document.getElementById('cmDest').options[0].value;
         document.getElementById('cmFecha').value = d.fecha_evento || '';
         document.getElementById('cmFin').value = d.fecha_fin || '';
         document.getElementById('cmDesde').value = d.publicar_desde || '';

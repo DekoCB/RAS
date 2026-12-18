@@ -95,6 +95,23 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('avisos.*') ? 'active' : '' }}">
+                <a href="{{ route('avisos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="bell"></i></span>
+                    <span class="pc-mtext">Comunicados</span>
+                </a>
+            </li>
+
+            @if (\App\Http\Controllers\MedidaController::secciones(auth()->user())->isNotEmpty())
+            <li class="pc-item {{ request()->routeIs('medidas.*') ? 'active' : '' }}">
+                <a href="{{ route('medidas.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="activity"></i></span>
+                    <span class="pc-mtext">Talla y peso</span>
+                </a>
+            </li>
+
+            @endif
+
             <li class="pc-item {{ request()->routeIs('grupos-whatsapp.*') ? 'active' : '' }}">
                 <a href="{{ route('grupos-whatsapp.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="message-circle"></i></span>

@@ -130,6 +130,8 @@ class RolesAndPermissionsSeeder extends Seeder
                 'dashboard.ver',
                 'asistencia.ver',
                 'asistencia.registrar',
+                'incidencia.ver',
+                'incidencia.crear',
             ],
             'Docente' => [
                 'dashboard.ver',

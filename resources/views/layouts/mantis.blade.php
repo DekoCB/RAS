@@ -39,6 +39,12 @@ $dashboardUrl = match(true) {
     @if (session('embedded_app'))
         <link rel="stylesheet" href="{{ url('css/app-embed.css') }}?v={{ @filemtime(public_path('css/app-embed.css')) }}">
     @endif
+    <style>
+        /* El menu lateral siempre se puede desplazar, sea cual sea el rol o el alto de la pantalla. */
+        .pc-sidebar .navbar-wrapper { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+        .pc-sidebar .navbar-wrapper > .m-header { flex: 0 0 auto; }
+        .pc-sidebar .navbar-wrapper > .navbar-content { flex: 1 1 auto; min-height: 0; height: auto !important; overflow-y: auto !important; overscroll-behavior: contain; padding-bottom: 40px; }
+    </style>
 </head>
 
 <body class="@yield('body-class')" data-pc-layout="vertical" data-pc-theme="light" data-pc-theme_contrast="false"
@@ -139,6 +145,17 @@ $dashboardUrl = match(true) {
                     @if ($anioVisible)
                         <li class="pc-h-item"><span class="ras-anio" title="Año escolar en curso">Año {{ $anioVisible }}</span></li>
                     @endif
+                    @auth
+                        @if (! auth()->user()->hasRole('Estudiante') || auth()->user()->hasAnyRole(\App\Models\Comunicado::VEN_TODO))
+                            @php $avisosSinLeer = \App\Models\Comunicado::sinLeer(auth()->user())->count(); @endphp
+                            <li class="pc-h-item">
+                                <a href="{{ route('avisos.index') }}" class="pc-head-link" style="position:relative;" title="Comunicados{{ $avisosSinLeer ? ' (' . $avisosSinLeer . ' sin leer)' : '' }}" aria-label="Comunicados">
+                                    <i data-feather="bell"></i>
+                                    @if ($avisosSinLeer)<span style="position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#fc0000;color:#fff;font-size:.68rem;font-weight:800;line-height:18px;text-align:center;">{{ $avisosSinLeer }}</span>@endif
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
                     <li class="pc-h-item">
                         <button type="button" class="ras-tema-btn pc-head-link" id="ras-tema-toggle" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
                             <svg class="i-luna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>

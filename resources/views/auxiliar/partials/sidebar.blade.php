@@ -109,6 +109,27 @@
                 </a>
             </li>
 
+            <li class="pc-item {{ request()->routeIs('avisos.*') ? 'active' : '' }}">
+                <a href="{{ route('avisos.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="bell"></i></span>
+                    <span class="pc-mtext">Comunicados</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('comunicados.*') ? 'active' : '' }}">
+                <a href="{{ route('comunicados.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="send"></i></span>
+                    <span class="pc-mtext">Enviar comunicado</span>
+                </a>
+            </li>
+
+            <li class="pc-item {{ request()->routeIs('auxiliar.incidencias.*') ? 'active' : '' }}">
+                <a href="{{ route('auxiliar.incidencias.index') }}" class="pc-link">
+                    <span class="pc-micon"><i data-feather="alert-triangle"></i></span>
+                    <span class="pc-mtext">Incidencias</span>
+                </a>
+            </li>
+
             <li class="pc-item {{ request()->routeIs('justificaciones.*') ? 'active' : '' }}">
                 <a href="{{ route('justificaciones.index') }}" class="pc-link">
                     <span class="pc-micon"><i data-feather="check-circle"></i></span>

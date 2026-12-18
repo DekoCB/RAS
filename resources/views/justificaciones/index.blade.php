@@ -32,7 +32,7 @@
     <div class="jf-head">
         <div>
             <h4>Justificaciones de asistencia</h4>
-            <p>Solicitudes de los estudiantes para justificar inasistencias y tardanzas.</p>
+            <p>Las envía el alumno (o su familia) desde su portal. Las aprueba o rechaza el Director, Secretaría, el Auxiliar o el Administrador; el docente, solo las de sus secciones o las dirigidas a él.</p>
         </div>
         <span class="jf-badge">{{ $pendientes }} pendiente{{ $pendientes === 1 ? '' : 's' }}</span>
     </div>
@@ -56,6 +56,14 @@
                 <span class="jf-pill" style="--c: {{ $color }}">{{ ucfirst($j->justificacion_estado) }}</span>
             </div>
             <div class="small text-muted mb-1">Dirigida a: <strong>{{ $j->justificacion_destinatario_id ? (\App\Models\User::find($j->justificacion_destinatario_id)?->name ?? '—') : 'Cualquiera del personal' }}</strong></div>
+            <div class="small text-muted mb-1">
+                Enviada por el alumno @if ($j->justificacion_solicitada_at) el {{ \Illuminate\Support\Carbon::parse($j->justificacion_solicitada_at)->format('d/m/Y H:i') }} @endif
+                @if ($j->justificacion_estado !== 'pendiente')
+                    @php $resolutor = $j->justificacion_resuelta_por ? \App\Models\User::with('roles')->find($j->justificacion_resuelta_por) : null; @endphp
+                    · {{ ucfirst($j->justificacion_estado) }} por <strong>{{ $resolutor ? $resolutor->name . ' (' . ($resolutor->roles->first()?->name ?? 'personal') . ')' : 'no registrado' }}</strong>
+                    @if ($j->justificacion_resuelta_at) el {{ \Illuminate\Support\Carbon::parse($j->justificacion_resuelta_at)->format('d/m/Y H:i') }} @endif
+                @endif
+            </div>
             <div class="jf-motivo">{{ $j->justificacion_motivo }}</div>
             @if ($j->justificacion_archivo)
                 <a href="{{ route('justificaciones.archivo', $j) }}" target="_blank" class="small">Ver documento adjunto</a>

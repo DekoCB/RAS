@@ -16,7 +16,11 @@ class IncidenciaController extends Controller
     {
         /** @var \App\Models\User|null $user */
         $user = Auth::user();
-        return $user?->hasRole('SuperAdmin') ? 'admin-sistema.' : 'secretaria.';
+        if ($user?->hasRole('SuperAdmin')) {
+            return 'admin-sistema.';
+        }
+
+        return $user?->hasRole('Auxiliar') && ! $user->hasRole('Secretaria') ? 'auxiliar.' : 'secretaria.';
     }
     public function __construct()
     {

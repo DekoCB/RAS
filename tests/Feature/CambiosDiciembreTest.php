@@ -148,4 +148,41 @@ class CambiosDiciembreTest extends TestCase
         $this->actingAs($admin)->post('/admin-sistema/asistencias-docentes/limite', ['hora_limite_entrada' => '08:00']);
         $this->actingAs($admin)->get('/admin-sistema/asistencias-docentes')->assertSee('A tiempo');
     }
+
+    public function test_el_docente_ve_y_abre_los_comunicados_y_el_auxiliar_los_envia(): void
+    {
+        $auxiliar = $this->usuario('Auxiliar');
+        $docente = $this->usuario('Docente');
+        foreach (['incidencia.ver', 'incidencia.crear'] as $permiso) {
+            Role::findByName('Auxiliar', 'web')->givePermissionTo(\Spatie\Permission\Models\Permission::findOrCreate($permiso, 'web'));
+        }
+
+        $this->actingAs($auxiliar)->post('/comunicados', ['titulo' => 'Reunion urgente', 'contenido' => 'Sala de profesores', 'tipo' => 'comunicado', 'destinatarios' => 'docentes'])->assertSessionHasNoErrors();
+        $this->actingAs($auxiliar)->post('/comunicados', ['titulo' => 'A todos', 'tipo' => 'comunicado', 'destinatarios' => 'todos'])->assertSessionHasErrors('destinatarios');
+        $c = Comunicado::firstOrFail();
+        $this->actingAs($auxiliar)->get('/comunicados')->assertOk();
+        $this->actingAs($auxiliar)->get('/auxiliar/incidencias')->assertOk();
+
+        $this->assertSame(1, Comunicado::sinLeer($docente)->count());
+        $this->assertSame('Reunion urgente', \App\Services\AlertasEstudiante::paraPersonal($docente)[0]['titulo']);
+        $this->actingAs($docente)->get('/avisos')->assertOk()->assertSee('Reunion urgente');
+        $this->actingAs($docente)->get("/avisos/{$c->id}")->assertOk()->assertSee('Sala de profesores');
+        $this->assertSame(0, Comunicado::sinLeer($docente)->count());
+
+        $this->actingAs($this->usuario('Secretaria'))->get('/avisos')->assertOk();
+        $this->actingAs($this->usuario('Estudiante'))->get('/avisos')->assertForbidden();
+    }
+
+    public function test_el_alumno_guarda_su_talla_y_peso(): void
+    {
+        $user = $this->usuario('Estudiante');
+        $alumno = Estudiante::create(['user_id' => $user->id, 'dni' => '55556666', 'nombres' => 'Eva', 'apellidos' => 'Ramos']);
+
+        $this->actingAs($user)->post('/estudiante/medidas', ['talla' => 1.35, 'peso' => 32])->assertSessionHasErrors('talla');
+        $this->actingAs($user)->post('/estudiante/medidas', ['talla' => 135, 'peso' => 32.5])->assertSessionHasNoErrors();
+        $this->assertSame(135, (int) $alumno->fresh()->talla_cm);
+        $this->assertSame(32.5, (float) $alumno->fresh()->peso_kg);
+        $this->actingAs($user)->get('/estudiante/dashboard')->assertOk()->assertSee('Mi talla y peso');
+        $this->actingAs($this->usuario('Director'))->get('/medidas')->assertOk();
+    }
 }

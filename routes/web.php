@@ -595,6 +595,9 @@ Route::middleware(['auth', 'role:Auxiliar'])
 
         // Mis Asistencias
         Route::get('mis-asistencias', [\App\Http\Controllers\Auxiliar\MisAsistenciasController::class, 'index'])->name('mis-asistencias.index');
+
+        // Incidencias
+        Route::resource('incidencias', \App\Http\Controllers\Secretaria\IncidenciaController::class)->only(['index', 'store']);
     });
 
 Route::middleware(['auth', 'role:Estudiante'])
@@ -602,6 +605,7 @@ Route::middleware(['auth', 'role:Estudiante'])
     ->name('estudiante.')
     ->group(function () {
         Route::get('/dashboard', [EstudianteDashboardController::class, 'index'])->name('dashboard');
+        Route::post('medidas', [\App\Http\Controllers\MedidaController::class, 'propias'])->name('medidas');
         Route::get('/carnet/descargar', [EstudianteCarnetController::class, 'descargar'])->name('carnet.descargar');
         Route::get('/asistencias', [EstudianteAsistenciaController::class, 'index'])->name('asistencias.index');
         Route::get('/notas', [EstudianteNotaController::class, 'index'])->name('notas.index');
@@ -637,7 +641,19 @@ Route::middleware(['auth', 'role:Docente|Auxiliar|Secretaria|Director|SuperAdmin
     });
 
 // Comunicados, feriados y festividades (administracion -> comunidad)
-Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria'])
+// Bandeja de comunicados del personal
+Route::middleware('auth')->prefix('avisos')->name('avisos.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\AvisoController::class, 'index'])->name('index');
+    Route::get('{comunicado}', [\App\Http\Controllers\AvisoController::class, 'show'])->whereNumber('comunicado')->name('show');
+});
+
+// Talla y peso de los alumnos (docente de Educacion Fisica, direccion y administracion)
+Route::middleware(['auth', 'role:SuperAdmin|Director|Docente'])->prefix('medidas')->name('medidas.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\MedidaController::class, 'index'])->name('index');
+    Route::post('/', [\App\Http\Controllers\MedidaController::class, 'guardar'])->name('guardar');
+});
+
+Route::middleware(['auth', 'role:SuperAdmin|Director|Secretaria|Auxiliar'])
     ->prefix('comunicados')
     ->name('comunicados.')
     ->group(function () {

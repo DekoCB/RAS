@@ -1,8 +1,16 @@
-{{-- Alertas flotantes del estudiante: se muestran una vez al ingresar (festividades cercanas, citaciones, deudas). --}}
+{{-- Alertas flotantes: al alumno cada vez que entra a su panel (eventos, citaciones, deudas); al personal, sus comunicados sin abrir. --}}
 @auth
-    @if (session()->pull('mostrar_alertas') && auth()->user()->hasRole('Estudiante'))
-        @php($alertasFlotantes = \App\Services\AlertasEstudiante::para(auth()->user()))
-        @if (count($alertasFlotantes))
+    @php
+        $recienIngresado = session()->pull('mostrar_alertas');
+        $enPanel = request()->routeIs('*dashboard');
+        $alertasFlotantes = [];
+        if ($recienIngresado || $enPanel) {
+            $alertasFlotantes = auth()->user()->hasRole('Estudiante')
+                ? \App\Services\AlertasEstudiante::para(auth()->user())
+                : \App\Services\AlertasEstudiante::paraPersonal(auth()->user());
+        }
+    @endphp
+    @if (count($alertasFlotantes))
             <style>
                 .alf-stack { position: fixed; right: 20px; bottom: 20px; z-index: 2000; display: flex; flex-direction: column-reverse; gap: 12px; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
                 .alf-card {
@@ -57,6 +65,5 @@
                     });
                 });
             </script>
-        @endif
     @endif
 @endauth

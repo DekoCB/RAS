@@ -18,6 +18,20 @@ class AlertasEstudiante
     /** Dias hacia adelante en los que un evento se considera "cercano". */
     private const VENTANA_DIAS = 7;
 
+    /** Aviso al personal: comunicados dirigidos a el que aun no abre. */
+    public static function paraPersonal(User $user): array
+    {
+        return Comunicado::sinLeer($user)->latest()->limit(4)->get()->map(fn ($c) => [
+            'tipo'   => 'comunicado',
+            'icono'  => 'bell',
+            'color'  => $c->colorTipo(),
+            'titulo' => $c->titulo,
+            'texto'  => \Illuminate\Support\Str::limit((string) $c->contenido, 90) ?: $c->etiquetaTipo(),
+            'url'    => route('avisos.show', $c->id),
+            'accion' => 'Abrir comunicado',
+        ])->all();
+    }
+
     public static function para(User $user): array
     {
         $estudiante = Estudiante::where('user_id', $user->id)->first();

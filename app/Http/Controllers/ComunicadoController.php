@@ -26,7 +26,7 @@ class ComunicadoController extends Controller
         return view('comunicados.index', [
             'comunicados' => $comunicados,
             'tipos'       => Comunicado::TIPOS,
-            'destinos'    => Comunicado::DESTINATARIOS,
+            'destinos'    => $this->destinosPermitidos($request->user()),
             'filtroTipo'  => $tipo,
             'buscar'      => $buscar,
             'perfil'      => RolLayout::para($request->user()),
@@ -44,6 +44,7 @@ class ComunicadoController extends Controller
 
     public function update(Request $request, Comunicado $comunicado)
     {
+        $this->autorizar($request, $comunicado);
         $data = $this->datos($request);
         $data['imagenes'] = $this->guardarImagenes($request, $comunicado->imagenes ?? []) ?: null;
         $comunicado->update($data);
@@ -51,8 +52,9 @@ class ComunicadoController extends Controller
         return redirect()->route('comunicados.index')->with('status', 'Comunicado actualizado.');
     }
 
-    public function destroy(Comunicado $comunicado)
+    public function destroy(Request $request, Comunicado $comunicado)
     {
+        $this->autorizar($request, $comunicado);
         foreach ($comunicado->imagenes ?? [] as $ruta) {
             Storage::disk('public')->delete($ruta);
         }
@@ -61,11 +63,31 @@ class ComunicadoController extends Controller
         return redirect()->route('comunicados.index')->with('status', 'Comunicado eliminado.');
     }
 
-    public function toggle(Comunicado $comunicado)
+    public function toggle(Request $request, Comunicado $comunicado)
     {
+        $this->autorizar($request, $comunicado);
         $comunicado->update(['activo' => !$comunicado->activo]);
 
         return back()->with('status', $comunicado->activo ? 'Comunicado activado.' : 'Comunicado ocultado.');
+    }
+
+    /** El auxiliar solo escribe a docentes y personal; los demas, a cualquiera. */
+    private function destinosPermitidos(\App\Models\User $user): array
+    {
+        return $this->soloAuxiliar($user)
+            ? array_intersect_key(Comunicado::DESTINATARIOS, array_flip(['docentes', 'personal']))
+            : Comunicado::DESTINATARIOS;
+    }
+
+    private function soloAuxiliar(\App\Models\User $user): bool
+    {
+        return $user->hasRole('Auxiliar') && ! $user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria']);
+    }
+
+    /** El auxiliar solo modifica lo que el mismo publico. */
+    private function autorizar(Request $request, Comunicado $comunicado): void
+    {
+        abort_if($this->soloAuxiliar($request->user()) && (int) $comunicado->creado_por !== (int) $request->user()->id, 403, 'Solo puedes modificar tus propios comunicados.');
     }
 
     /** Quita las imagenes marcadas y agrega las nuevas (maximo 6 por comunicado). */
@@ -109,7 +131,7 @@ class ComunicadoController extends Controller
             'fecha_fin'      => ['nullable', 'date', 'after_or_equal:fecha_evento'],
             'publicar_desde' => ['nullable', 'date'],
             'publicar_hasta' => ['nullable', 'date', 'after_or_equal:publicar_desde'],
-            'destinatarios'  => ['required', 'in:' . implode(',', array_keys(Comunicado::DESTINATARIOS))],
+            'destinatarios'  => ['required', 'in:' . implode(',', array_keys($this->destinosPermitidos($request->user())))],
         ]);
 
         $data['importante'] = $request->boolean('importante');
