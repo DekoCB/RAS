@@ -196,7 +196,7 @@ class ComedorController extends Controller
     {
         return [
             'estudiantes' => Estudiante::where('estado', 'activo')
-                ->with(['matriculas' => fn ($q) => $q->where('estado', 'activa')->latest('id'), 'matriculas.seccion.grado'])
+                ->with(['matriculas' => fn ($q) => $q->where('estado', 'activa')->whereIn('anio_escolar_id', \App\Models\AnioEscolar::where('activo', true)->select('id'))->latest('id'), 'matriculas.seccion.grado'])
                 ->orderBy('apellidos')->orderBy('nombres')
                 ->get(['id', 'nombres', 'apellidos']),
             'docentes' => Docente::where('estado', 'activo')

@@ -70,6 +70,17 @@ class CambiosFinAnioTest extends TestCase
         $this->assertContains($docente->id, Justificaciones::destinatarios($f['Primaria']['seccion'])->pluck('id')->all());
     }
 
+    public function test_el_alumno_ya_matriculado_para_el_proximo_anio_usa_la_seccion_actual(): void
+    {
+        [, $docente, $f] = $this->colegio();
+        $siguiente = AnioEscolar::create(['nombre' => '2027', 'activo' => false, 'fecha_inicio' => '2027-03-01', 'fecha_fin' => '2027-12-20']);
+        $seccion = $f['Secundaria']['seccion'];
+        Matricula::create(['estudiante_id' => $f['Primaria']['alumno']->id, 'anio_escolar_id' => $siguiente->id, 'grado_id' => $seccion->grado_id, 'seccion_id' => $seccion->id, 'estado' => 'activa', 'fecha_matricula' => '2026-12-01']);
+
+        $this->actingAs($f['Primaria']['user'])->get('/estudiante/asistencias')->assertOk()
+            ->assertViewHas('destinatarios', fn ($d) => collect($d)->flatten()->pluck('id')->contains($docente->id));
+    }
+
     public function test_el_docente_marca_permiso(): void
     {
         [$anio, $docente, $f] = $this->colegio();

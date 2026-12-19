@@ -61,10 +61,10 @@ class AsistenciaController extends Controller
             $resumen['total'] = $asistencias->count();
 
             $aniosDisponibles = Asistencia::where('estudiante_id', $estudiante->id)
-                ->selectRaw('YEAR(fecha) as anio')
                 ->distinct()
-                ->orderByDesc('anio')
-                ->pluck('anio');
+                ->pluck('fecha')
+                ->map(fn ($f) => Carbon::parse($f)->year)
+                ->unique()->sortDesc()->values();
 
             if ($aniosDisponibles->isEmpty()) {
                 $aniosDisponibles = collect([$anioSeleccionado]);
@@ -83,7 +83,7 @@ class AsistenciaController extends Controller
         }
 
         $roles = ['Director', 'Auxiliar', 'Secretaria', 'Docente'];
-        $destinatarios = \App\Services\Justificaciones::destinatarios($estudiante?->matriculas()->where('estado', 'activa')->latest('id')->first()?->seccion)
+        $destinatarios = \App\Services\Justificaciones::destinatarios($estudiante?->matriculas()->where('estado', 'activa')->whereIn('anio_escolar_id', \App\Models\AnioEscolar::where('activo', true)->select('id'))->latest('id')->first()?->seccion)
             ->groupBy(fn ($u) => $u->roles->pluck('name')->first(fn ($r) => in_array($r, $roles)));
 
         return view('estudiante.asistencias.index', compact(
