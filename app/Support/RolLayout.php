@@ -25,13 +25,13 @@ class RolLayout
             }
         }
 
-        // Roles de modulo (contador, bibliotecario, psicologia...): perfil sin menu propio
+        // Roles de modulo (contador, bibliotecario, psicologia...): menu reducido (admin.partials.sidebar lo elige)
         if ($user->hasRole('Contador')) {
             return ['rol' => 'Contador', 'clave' => 'Contador', 'body' => 'role-superadmin', 'css' => 'css/superadmin-dashboard.css', 'sidebar' => 'admin.partials.sidebar'];
         }
         $rol = $user->getRoleNames()->first();
         abort_unless($rol, 403);
 
-        return ['rol' => \Illuminate\Support\Str::headline($rol), 'clave' => $rol, 'body' => 'role-superadmin', 'css' => 'css/superadmin-dashboard.css', 'sidebar' => null];
+        return ['rol' => \Illuminate\Support\Str::headline($rol), 'clave' => $rol, 'body' => 'role-superadmin', 'css' => 'css/superadmin-dashboard.css', 'sidebar' => 'admin.partials.sidebar'];
     }
 }

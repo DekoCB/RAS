@@ -67,9 +67,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Si se fija una clave en texto plano (alta de usuario o restablecimiento por un administrador)
+     * Si se fija una clave en texto plano (alta, restablecimiento o cambio del propio usuario)
      * se guarda tambien una copia cifrada para que el SuperAdmin pueda consultarla. Si la clave cambia
-     * sin copia (la cambio el propio usuario) la copia se borra: nunca se muestra una clave desactualizada.
+     * sin copia (llega ya cifrada) la copia se borra: nunca se muestra una clave desactualizada.
      */
     public function setAttribute($key, $value)
     {

@@ -91,6 +91,7 @@ class AsistenciaController extends Controller
                 foreach (Asistencia::where('seccion_id', $seccionId)->whereDate('fecha', $fechaSeleccionada)->get() as $a) {
                     $e = $a->estadoNormalizado();
                     $existentes[$a->estudiante_id] = match (true) {
+                        $a->esPermiso() => 'permiso',
                         $e === 'ausente' && $a->justificada => 'justificado',
                         $e === 'tarde' && $a->justificada => 'tarde_justificada',
                         $e === 'justificado' => 'justificado',
@@ -115,7 +116,7 @@ class AsistenciaController extends Controller
             'fecha_hasta'                       => ['nullable', 'date', 'after_or_equal:fecha'],
             'asistencias'                       => ['required', 'array'],
             'asistencias.*.estudiante_id'       => ['required', 'exists:estudiantes,id'],
-            'asistencias.*.estado'              => ['required', 'in:presente,ausente,tarde,justificado,tarde_justificada'],
+            'asistencias.*.estado'              => ['required', 'in:presente,ausente,tarde,justificado,tarde_justificada,permiso'],
         ]);
 
         // Todos los alumnos enviados deben ser de la seccion elegida.
@@ -146,9 +147,10 @@ class AsistenciaController extends Controller
             foreach ($fechas as $fecha) {
                 foreach ($data['asistencias'] as $item) {
                     // 'justificado' = inasistencia justificada; 'tarde_justificada' = tardanza justificada
-                    $justificada = in_array($item['estado'], ['justificado', 'tarde_justificada'], true);
+                    $permiso = $item['estado'] === 'permiso';
+                    $justificada = $permiso || in_array($item['estado'], ['justificado', 'tarde_justificada'], true);
                     $estado = match ($item['estado']) {
-                        'justificado'       => 'ausente',
+                        'justificado', 'permiso' => 'ausente',
                         'tarde_justificada' => 'tarde',
                         default             => $item['estado'],
                     };
@@ -159,12 +161,15 @@ class AsistenciaController extends Controller
                             'anio_escolar_id'      => $data['anio_escolar_id'],
                             'estado'               => $estado,
                             'justificada'          => $justificada,
-                            'justificacion_estado' => $justificada ? 'aprobada' : null,
+                            'justificacion_estado' => $justificada && ! $permiso ? 'aprobada' : null,
                             'justificacion_resuelta_por' => $justificada ? $request->user()->id : null,
                             'justificacion_resuelta_at'  => $justificada ? now() : null,
                             'registrado_por'       => $request->user()->id,
                         ]
                     );
+                    if ($permiso !== ($registro->justificacion_motivo === 'Permiso')) {
+                        $registro->update(['justificacion_motivo' => $permiso ? 'Permiso' : null]);
+                    }
                     $registro->wasRecentlyCreated ? $nuevas++ : $actualizadas++;
                 }
             }

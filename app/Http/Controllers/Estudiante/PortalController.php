@@ -201,7 +201,7 @@ class PortalController extends Controller
         $data = $request->validate([
             'justificacion_motivo' => ['required', 'string', 'min:10', 'max:1000'],
             'justificacion_archivo' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
-            'justificacion_destinatario_id' => ['nullable', 'exists:users,id'],
+            'justificacion_destinatario_id' => ['nullable', \Illuminate\Validation\Rule::in(\App\Services\Justificaciones::destinatarios($asistencia->seccion)->pluck('id')->all())],
         ], [
             'justificacion_motivo.required' => 'Cuéntanos el motivo de la ' . ($asistencia->estadoNormalizado() === 'tarde' ? 'tardanza' : 'inasistencia') . '.',
             'justificacion_motivo.min' => 'El motivo debe tener al menos 10 caracteres.',

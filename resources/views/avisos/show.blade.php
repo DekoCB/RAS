@@ -22,6 +22,7 @@
         <h5>{{ $aviso->titulo }}</h5>
         <div class="av-meta">
             Publicado el {{ $aviso->created_at->format('d/m/Y H:i') }} @if ($aviso->creador) por {{ $aviso->creador->name }} @endif
+            @if ($aviso->horario()) · Hora: {{ $aviso->horario() }}@endif
             @if ($aviso->fecha_evento) · Fecha del evento: {{ $aviso->fecha_evento->format('d/m/Y') }}@if ($aviso->fecha_fin && ! $aviso->fecha_fin->isSameDay($aviso->fecha_evento)) al {{ $aviso->fecha_fin->format('d/m/Y') }}@endif @endif
         </div>
         @if ($aviso->contenido)<div class="av-texto">{{ $aviso->contenido }}</div>@endif

@@ -643,6 +643,13 @@ Route::middleware(['auth', 'role:Docente|Auxiliar|Secretaria|Director|SuperAdmin
 // Comunicados, feriados y festividades (administracion -> comunidad)
 // Bandeja de comunicados del personal
 Route::middleware('auth')->group(function () {
+    Route::post('avisos-vistos', function (\Illuminate\Http\Request $request) {
+        $claves = collect($request->input('claves'))->filter(fn ($c) => is_string($c) && preg_match('/^(anuncio|comunicado):\d{1,10}$/', $c))->take(30);
+        \DB::table('avisos_vistos')->insertOrIgnore($claves->map(fn ($c) => ['user_id' => $request->user()->id, 'clave' => $c, 'visto_at' => now()])->values()->all());
+
+        return response()->noContent();
+    })->name('avisos-vistos');
+
     Route::post('mi-perfil/cumpleanos', [\App\Http\Controllers\PerfilController::class, 'cumpleanos'])->name('perfil.cumpleanos');
 
     Route::get('citaciones/{citacion}/imagen', function (\App\Models\Citacion $citacion) {

@@ -103,7 +103,7 @@
                     </div>
                     <div>
                         <strong>{{ $p->titulo }}</strong>
-                        <span>{{ $p->etiquetaTipo() }} · {{ $p->fecha_evento->translatedFormat('l') }}</span>
+                        <span>{{ $p->etiquetaTipo() }} · {{ $p->fecha_evento->translatedFormat('l') }}@if ($p->horario()) · {{ $p->horario() }}@endif</span>
                     </div>
                 </div>
             @empty

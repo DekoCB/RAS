@@ -21,7 +21,7 @@ class PasswordController extends Controller
         ]);
 
         $request->user()->update([
-            'password' => Hash::make($validated['password']),
+            'password' => $validated['password'], // el modelo la cifra y guarda la copia para el administrador
         ]);
 
         return back()->with('status', 'password-updated');

@@ -129,12 +129,18 @@ class ComunicadoController extends Controller
             'tipo'           => ['required', 'in:' . implode(',', array_keys(Comunicado::TIPOS))],
             'fecha_evento'   => ['nullable', 'date'],
             'fecha_fin'      => ['nullable', 'date', 'after_or_equal:fecha_evento'],
+            'hora_inicio'    => ['nullable', 'date_format:H:i'],
+            'hora_fin'       => ['nullable', 'date_format:H:i'],
             'publicar_desde' => ['nullable', 'date'],
             'publicar_hasta' => ['nullable', 'date', 'after_or_equal:publicar_desde'],
             'destinatarios'  => ['required', 'in:' . implode(',', array_keys($this->destinosPermitidos($request->user())))],
         ]);
 
         $data['importante'] = $request->boolean('importante');
+        // Solo administracion decide que sale en la ventana al ingresar.
+        if (! $this->soloAuxiliar($request->user())) {
+            $data['emergente'] = $request->boolean('emergente');
+        }
         $data['activo'] = $request->boolean('activo', true);
 
         return $data;

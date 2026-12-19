@@ -23,27 +23,65 @@ class AlertasEstudiante
     /** Dias hacia adelante en los que un evento se considera "cercano". */
     private const VENTANA_DIAS = 7;
 
-    /** Lo que se muestra al entrar, como noticias: primero las imagenes programadas y luego los avisos. */
-    public static function diapositivas(User $user, bool $recienIngresado): array
+    /** Ventana al ingresar: solo lo que administracion designa (imagenes y comunicados marcados), y solo si no se vio. */
+    public static function emergentes(User $user): array
     {
         $alumno = $user->hasRole('Estudiante');
-        $alertas = $alumno ? self::para($user) : self::paraPersonal($user);
-        if (! $recienIngresado) {
-            // El recordatorio de completar el cumpleanos solo al ingresar, no en cada visita.
-            $alertas = array_values(array_filter($alertas, fn ($a) => $a['titulo'] !== 'Completa tu cumpleaños'));
-        }
+        $vistos = self::vistos($user);
 
-        if ($alumno) {
-            $fondo = Anuncio::vigentes('estudiantes')->where('tipo', 'deuda')->latest('id')->first();
-            $alertas = array_map(fn ($a) => $a['tipo'] === 'deuda' && $fondo ? $a + ['imagen' => route('anuncios.imagen', $fondo)] : $a, $alertas);
-        }
-
-        $imagenes = Anuncio::vigentes($alumno ? 'estudiantes' : 'personal')->where('tipo', 'anuncio')->latest('id')->take(8)->get()->map(fn ($a) => [
-            'tipo' => 'imagen', 'titulo' => $a->titulo, 'texto' => '', 'color' => '#0b1644', 'icono' => 'image',
+        $slides = Anuncio::vigentes($alumno ? 'estudiantes' : 'personal')->where('tipo', 'anuncio')->latest('id')->take(8)->get()->map(fn ($a) => [
+            'clave' => 'anuncio:' . $a->id, 'tipo' => 'imagen', 'titulo' => $a->titulo, 'texto' => '', 'color' => '#0b1644', 'icono' => 'image',
             'imagen' => route('anuncios.imagen', $a), 'url' => $a->enlace, 'accion' => 'Ver más',
-        ])->all();
+        ]);
 
-        return array_merge($imagenes, $alertas);
+        $comunicados = self::designados($user)->latest()->take(8)->get()->map(fn ($c) => [
+            'clave' => 'comunicado:' . $c->id, 'tipo' => 'comunicado', 'titulo' => $c->titulo, 'icono' => 'bell', 'color' => $c->colorTipo(),
+            'texto' => trim(\Illuminate\Support\Str::limit((string) $c->contenido, 160) . ($c->horario() ? ' · ' . $c->horario() : '')),
+            'imagen' => empty($c->imagenes) ? null : url('storage/' . $c->imagenes[0]),
+            'url' => $alumno ? route('estudiante.comunicados') : route('avisos.show', $c->id), 'accion' => 'Abrir comunicado',
+        ]);
+
+        $slides = $slides->concat($comunicados)->reject(fn ($d) => $vistos->has($d['clave']))->values()->all();
+
+        // La deuda sale aqui solo si administracion puso una imagen para ese aviso.
+        $deuda = $alumno ? collect(self::para($user))->firstWhere('tipo', 'deuda') : null;
+        if ($deuda && ($fondo = Anuncio::vigentes('estudiantes')->where('tipo', 'deuda')->latest('id')->first())) {
+            $slides[] = $deuda + ['imagen' => route('anuncios.imagen', $fondo)];
+        }
+
+        return $slides;
+    }
+
+    /** Tarjetas de abajo: el resto de avisos. Deudas y citaciones se repiten; los comunicados, solo hasta verlos. */
+    public static function tarjetas(User $user, bool $recienIngresado, array $enVentana = []): array
+    {
+        $alertas = $user->hasRole('Estudiante') ? self::para($user) : self::paraPersonal($user);
+        $vistos = self::vistos($user);
+        $designados = self::designados($user)->pluck('id')->map(fn ($id) => 'comunicado:' . $id)->flip();
+        $deudaEnVentana = collect($enVentana)->contains('tipo', 'deuda');
+
+        return array_values(array_filter($alertas, fn ($a) => ! (isset($a['clave']) && ($vistos->has($a['clave']) || $designados->has($a['clave'])))
+            && ! ($deudaEnVentana && $a['tipo'] === 'deuda')
+            && ($recienIngresado || $a['titulo'] !== 'Completa tu cumpleaños')));
+    }
+
+    private static function vistos(User $user)
+    {
+        return \DB::table('avisos_vistos')->where('user_id', $user->id)->pluck('clave')->flip();
+    }
+
+    /** Comunicados marcados para la ventana y dirigidos a quien mira. */
+    private static function designados(User $user)
+    {
+        if ($user->hasRole('Estudiante')) {
+            return Comunicado::visiblesPara('estudiantes')->where('emergente', true);
+        }
+        $hoy = Carbon::today()->toDateString();
+        $para = $user->hasRole('Docente') ? ['todos', 'docentes', 'personal'] : ['todos', 'personal'];
+
+        return Comunicado::where('emergente', true)->where('activo', true)->whereIn('destinatarios', $para)
+            ->where(fn ($q) => $q->whereNull('publicar_desde')->orWhereDate('publicar_desde', '<=', $hoy))
+            ->where(fn ($q) => $q->whereNull('publicar_hasta')->orWhereDate('publicar_hasta', '>=', $hoy));
     }
 
     /** Aviso al personal: comunicados dirigidos a el que aun no abre. */
@@ -83,6 +121,7 @@ class AlertasEstudiante
             'texto'  => \Illuminate\Support\Str::limit((string) $c->contenido, 90) ?: $c->etiquetaTipo(),
             'url'    => route('avisos.show', $c->id),
             'accion' => 'Abrir comunicado',
+            'clave'  => 'comunicado:' . $c->id,
         ])->all();
 
         $alertas = array_merge($extra, $comunicados);
@@ -119,6 +158,7 @@ class AlertasEstudiante
                 'texto'  => $cuando . ' · ' . $e->fecha_evento->translatedFormat('l j \d\e F') . ($e->tipo === 'feriado' ? ' · No hay clases' : ''),
                 'url'    => route('estudiante.agenda'),
                 'accion' => 'Ver agenda',
+                'clave'  => 'comunicado:' . $e->id,
             ];
         }
 
@@ -140,6 +180,7 @@ class AlertasEstudiante
                 'texto'  => \Illuminate\Support\Str::limit((string) $a->contenido, 90),
                 'url'    => route('estudiante.comunicados'),
                 'accion' => 'Leer comunicado',
+                'clave'  => 'comunicado:' . $a->id,
             ];
         }
 

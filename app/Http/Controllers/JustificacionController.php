@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Asistencia;
-use App\Support\AlcanceDocente;
+use App\Services\Justificaciones;
 use App\Support\RolLayout;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 /**
  * Revision de justificaciones de inasistencias y tardanzas solicitadas por los
- * estudiantes. Docentes: solo sus secciones. Auxiliar/Secretaria/Director/Admin: todas.
+ * estudiantes. Docentes: solo Inicial y Primaria de sus secciones. Auxiliar/Secretaria/Director/Admin: todas.
  */
 class JustificacionController extends Controller
 {
@@ -22,15 +22,13 @@ class JustificacionController extends Controller
         $query = Asistencia::with(['estudiante', 'seccion.grado'])
             ->whereNotNull('justificacion_estado')
             ->when(in_array($estado, ['pendiente', 'aprobada', 'rechazada'], true), fn ($q) => $q->where('justificacion_estado', $estado))
-            ->when(!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar']),
-                fn ($q) => $q->where(fn ($w) => $w->whereIn('seccion_id', AlcanceDocente::seccionIds($user))->orWhere('justificacion_destinatario_id', $user->id)))
+            ->tap(fn ($q) => Justificaciones::limitar($q, $user))
             ->orderByDesc('justificacion_solicitada_at');
 
         $justificaciones = $query->paginate(15)->withQueryString();
 
         $pendientes = Asistencia::where('justificacion_estado', 'pendiente')
-            ->when(!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar']),
-                fn ($q) => $q->where(fn ($w) => $w->whereIn('seccion_id', AlcanceDocente::seccionIds($user))->orWhere('justificacion_destinatario_id', $user->id)))
+            ->tap(fn ($q) => Justificaciones::limitar($q, $user))
             ->count();
 
         return view('justificaciones.index', [
@@ -44,9 +42,7 @@ class JustificacionController extends Controller
     public function resolver(Request $request, Asistencia $asistencia)
     {
         $user = $request->user();
-        if (!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar']) && $asistencia->justificacion_destinatario_id !== $user->id) {
-            AlcanceDocente::autorizarSeccion($user, $asistencia->seccion_id);
-        }
+        Justificaciones::autorizar($user, $asistencia);
 
         $data = $request->validate([
             'decision'  => ['required', 'in:aprobada,rechazada'],
@@ -68,9 +64,7 @@ class JustificacionController extends Controller
     public function marcar(Request $request, Asistencia $asistencia)
     {
         $user = $request->user();
-        if (!$user->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria', 'Auxiliar'])) {
-            AlcanceDocente::autorizarSeccion($user, $asistencia->seccion_id);
-        }
+        Justificaciones::autorizar($user, $asistencia);
 
         $justificada = $request->boolean('justificada');
         abort_unless(in_array($asistencia->estadoNormalizado(), ['ausente', 'tarde'], true), 422);
@@ -86,8 +80,9 @@ class JustificacionController extends Controller
         return back()->with('status', $justificada ? 'Marcada como justificada.' : 'Justificación retirada.');
     }
 
-    public function archivo(Asistencia $asistencia)
+    public function archivo(Request $request, Asistencia $asistencia)
     {
+        Justificaciones::autorizar($request->user(), $asistencia);
         abort_unless($asistencia->justificacion_archivo && Storage::disk('public')->exists($asistencia->justificacion_archivo), 404);
 
         return response()->file(Storage::disk('public')->path($asistencia->justificacion_archivo));

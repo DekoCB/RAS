@@ -80,6 +80,7 @@
                                 @if ($c->fecha_evento)
                                     {{ $c->fecha_evento->format('d/m/Y') }}@if ($c->fecha_fin && !$c->fecha_fin->isSameDay($c->fecha_evento)) – {{ $c->fecha_fin->format('d/m/Y') }}@endif
                                 @else <span class="text-muted">—</span> @endif
+                                @if ($c->horario())<div class="small text-muted">{{ $c->horario() }}</div>@endif
                             </td>
                             <td>{{ \App\Models\Comunicado::DESTINATARIOS[$c->destinatarios] ?? $c->destinatarios }}</td>
                             @if (auth()->user()->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria']) || (int) $c->creado_por === (int) auth()->id())
@@ -96,7 +97,8 @@
                                         'titulo' => $c->titulo, 'contenido' => $c->contenido, 'tipo' => $c->tipo,
                                         'fecha_evento' => $c->fecha_evento?->format('Y-m-d'), 'fecha_fin' => $c->fecha_fin?->format('Y-m-d'),
                                         'publicar_desde' => $c->publicar_desde?->format('Y-m-d'), 'publicar_hasta' => $c->publicar_hasta?->format('Y-m-d'),
-                                        'destinatarios' => $c->destinatarios, 'importante' => $c->importante, 'activo' => $c->activo,
+                                        'destinatarios' => $c->destinatarios, 'importante' => $c->importante, 'emergente' => (bool) $c->emergente,
+                                        'hora_inicio' => substr((string) $c->hora_inicio, 0, 5), 'hora_fin' => substr((string) $c->hora_fin, 0, 5), 'activo' => $c->activo,
                                         'imagenes' => collect($c->imagenes ?? [])->map(fn ($r) => ['ruta' => $r, 'url' => url('storage/' . $r)])->all(),
                                     ], JSON_UNESCAPED_UNICODE) }}">Editar</button>
                                 <form method="POST" action="{{ route('comunicados.destroy', $c) }}" class="d-inline" onsubmit="return confirm('¿Eliminar este comunicado?')">
@@ -159,6 +161,14 @@
                             <input type="date" name="fecha_fin" id="cmFin" class="form-control">
                         </div>
                         <div class="col-md-6">
+                            <label class="form-label fw-semibold">Hora de inicio <small class="text-muted">(opcional)</small></label>
+                            <input type="time" name="hora_inicio" id="cmHoraIni" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Hora de finalización <small class="text-muted">(opcional)</small></label>
+                            <input type="time" name="hora_fin" id="cmHoraFin" class="form-control">
+                        </div>
+                        <div class="col-md-6">
                             <label class="form-label fw-semibold">Mostrar desde</label>
                             <input type="date" name="publicar_desde" id="cmDesde" class="form-control">
                         </div>
@@ -172,6 +182,12 @@
                             <div id="cmImagenesActuales" class="d-flex flex-wrap gap-2 mt-2"></div>
                             <div id="cmImagenesNuevas" class="d-flex flex-wrap gap-2 mt-2"></div>
                         </div>
+                        @if (auth()->user()->hasAnyRole(['SuperAdmin', 'Director', 'Secretaria']))
+                            <div class="col-12 form-check ms-2">
+                                <input class="form-check-input" type="checkbox" name="emergente" id="cmEmergente" value="1">
+                                <label class="form-check-label" for="cmEmergente">Mostrar en la ventana de noticias al ingresar</label>
+                            </div>
+                        @endif
                         <div class="col-md-6 form-check ms-2">
                             <input class="form-check-input" type="checkbox" name="importante" id="cmImp" value="1">
                             <label class="form-check-label" for="cmImp">Marcar como importante (se destaca en las alertas)</label>
@@ -207,6 +223,10 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('cmDesde').value = d.publicar_desde || '';
         document.getElementById('cmHasta').value = d.publicar_hasta || '';
         document.getElementById('cmImp').checked = !!d.importante;
+        document.getElementById('cmHoraIni').value = d.hora_inicio || '';
+        document.getElementById('cmHoraFin').value = d.hora_fin || '';
+        var emergente = document.getElementById('cmEmergente');
+        if (emergente) emergente.checked = !!d.emergente;
         document.getElementById('cmActivo').checked = d.activo !== false;
         document.getElementById('cmImagenes').value = '';
         document.getElementById('cmImagenesNuevas').innerHTML = '';

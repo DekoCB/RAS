@@ -36,12 +36,19 @@ class Asistencia extends Model
         $just = $this->justificada || $estado === 'justificado';
 
         return match (true) {
+            $this->esPermiso()           => 'Permiso',
             $estado === 'presente'       => 'Presente',
             $estado === 'tarde' && $just => 'Tardanza justificada',
             $estado === 'tarde'          => 'Tardanza',
             $just                        => 'Inasistencia justificada',
             default                      => 'Inasistencia injustificada',
         };
+    }
+
+    /** Falta con permiso: cuenta como justificada. */
+    public function esPermiso(): bool
+    {
+        return (bool) $this->justificada && $this->justificacion_motivo === 'Permiso';
     }
 
     /** Se puede pedir justificacion para faltas y tardanzas aun no justificadas. */

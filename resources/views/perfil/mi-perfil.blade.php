@@ -167,6 +167,7 @@
             <div class="pf-card h-100">
                 <div class="pf-card__head">
                     <h5><i data-feather="key" style="width:18px;height:18px;"></i> Cambiar contraseña</h5>
+                    <p class="small text-muted mb-2">El administrador del sistema puede ver esta contraseña. No uses la de tu correo o banco.</p>
                     <small>Es lo único que puedes modificar de tu perfil.</small>
                 </div>
                 <div class="pf-card__body">

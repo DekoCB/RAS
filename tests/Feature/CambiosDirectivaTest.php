@@ -93,7 +93,7 @@ class CambiosDirectivaTest extends TestCase
         $this->actingAs($admin)->post('/anuncios', ['titulo' => 'Aniversario', 'tipo' => 'anuncio', 'publico' => 'todos', 'imagen' => UploadedFile::fake()->image('a.jpg')])->assertSessionHasNoErrors();
         $this->actingAs($admin)->post('/anuncios', ['titulo' => 'Futuro', 'tipo' => 'anuncio', 'publico' => 'todos', 'desde' => now()->addMonth()->toDateString(), 'imagen' => UploadedFile::fake()->image('b.jpg')])->assertSessionHasNoErrors();
         $this->actingAs($admin)->get('/anuncios')->assertOk()->assertSee('Futuro');
-        $titulos = array_column(AlertasEstudiante::diapositivas($alumno, false), 'titulo');
+        $titulos = array_column(AlertasEstudiante::emergentes($alumno), 'titulo');
         $this->assertContains('Aniversario', $titulos);
         $this->assertNotContains('Futuro', $titulos);
         $this->actingAs($alumno)->get('/estudiante/dashboard')->assertOk()->assertSee('ntNoticias')->assertSee('Directorio de docentes');

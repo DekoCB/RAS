@@ -124,8 +124,7 @@
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                         <div>
                             <h6 class="mb-1">Estudiantes de {{ $seccion->grado->nombre }} - {{ $seccion->nombre }}</h6>
-                            <p class="text-muted mb-0">Haz clic en el círculo para cambiar el estado (Presente -> Ausente ->
-                                Tarde).</p>
+                            <p class="text-muted mb-0">Haz clic en el círculo para cambiar el estado (Presente, Ausente, Tardanza o Permiso).</p>
                         </div>
                         <div class="d-flex gap-2">
                             <div class="d-flex align-items-center gap-3 small">
@@ -135,6 +134,8 @@
                                         data-feather="x-circle"></i> Ausente</span>
                                 <span class="d-flex align-items-center gap-1"><i class="text-warning" data-feather="clock"></i>
                                     Tardanza</span>
+                                <span class="d-flex align-items-center gap-1"><i class="text-info" data-feather="file-text"></i>
+                                    Permiso</span>
                             </div>
                         </div>
                     </div>
@@ -191,12 +192,13 @@
                 feather.replace();
             }
 
-            const states = ['presente', 'ausente', 'tarde'];
+            const states = ['presente', 'ausente', 'tarde', 'permiso'];
 
             // Función para actualizar visualmente el botón
             function updateButtonVisuals(btn, state) {
                 // Limpiar clases previas
-                btn.classList.remove('btn-success', 'btn-danger', 'btn-warning', 'text-white');
+                btn.classList.remove('btn-success', 'btn-danger', 'btn-warning', 'btn-info', 'text-white');
+                btn.title = {presente: 'Presente', ausente: 'Ausente', tarde: 'Tardanza', permiso: 'Permiso'}[state];
 
                 // Icono por defecto
                 let iconName = 'check';
@@ -207,6 +209,9 @@
                 } else if (state === 'ausente') {
                     btn.classList.add('btn-danger', 'text-white');
                     iconName = 'x';
+                } else if (state === 'permiso') {
+                    btn.classList.add('btn-info', 'text-white');
+                    iconName = 'file-text';
                 } else if (state === 'tarde') {
                     btn.classList.add('btn-warning', 'text-dark');
                     iconName = 'clock';

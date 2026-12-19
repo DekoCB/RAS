@@ -55,6 +55,7 @@
                         @endforeach
                     </div>
                 @endif
+                @if ($c->horario())<div class="small text-muted">Hora: {{ $c->horario() }}</div>@endif
                 @if ($c->fecha_evento)
                     <span class="cm-event"><i data-feather="calendar" style="width:14px;height:14px;"></i>
                         {{ $c->fecha_evento->translatedFormat('l j \d\e F') }}@if ($c->fecha_fin && !$c->fecha_fin->isSameDay($c->fecha_evento)) al {{ $c->fecha_fin->translatedFormat('j \d\e F') }}@endif

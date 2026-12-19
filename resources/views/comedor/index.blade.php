@@ -91,12 +91,37 @@
                     </select>
                 </div>
 
+                @php
+                    $ubicacion = fn ($e) => $e->matriculas->first()?->seccion;
+                    $grados = $estudiantes->map(fn ($e) => $ubicacion($e)?->grado)->filter()->unique('id')->sortBy('id');
+                @endphp
+                <div class="col-12 row g-2 m-0 p-0" id="filtro-estudiante">
+                    <div class="col-md-3">
+                        <label for="f_nivel">Nivel</label>
+                        <select id="f_nivel" class="form-select">
+                            <option value="">Todos</option>
+                            @foreach ($grados->pluck('nivel')->unique() as $n)<option value="{{ $n }}">{{ $n }}</option>@endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="f_grado">Grado</label>
+                        <select id="f_grado" class="form-select">
+                            <option value="">Todos</option>
+                            @foreach ($grados as $g)<option value="{{ $g->id }}" data-nivel="{{ $g->nivel }}">{{ $g->nombre }} · {{ $g->nivel }}</option>@endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label for="f_nombre">Buscar por nombre o apellido</label>
+                        <input id="f_nombre" type="search" class="form-control" placeholder="Escribe para buscar" autocomplete="off">
+                    </div>
+                </div>
+
                 <div class="col-md-4" id="campo-estudiante">
-                    <label for="estudiante_id">Estudiante</label>
+                    <label for="estudiante_id">Estudiante <small class="text-muted" id="f_total"></small></label>
                     <select id="estudiante_id" name="estudiante_id" class="form-select">
                         <option value="">Selecciona</option>
                         @foreach ($estudiantes as $e)
-                            <option value="{{ $e->id }}">{{ $e->apellidos }}, {{ $e->nombres }}</option>
+                            <option value="{{ $e->id }}" data-nivel="{{ $ubicacion($e)?->grado?->nivel }}" data-grado="{{ $ubicacion($e)?->grado_id }}">{{ $e->apellidos }}, {{ $e->nombres }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -231,5 +256,35 @@
                 document.getElementById(esEstudiante ? 'docente_id' : 'estudiante_id').value = '';
             });
         })();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var lista = document.getElementById('estudiante_id');
+            if (!lista) return;
+            var nivel = document.getElementById('f_nivel'), grado = document.getElementById('f_grado'), nombre = document.getElementById('f_nombre');
+            var todos = Array.from(lista.options).slice(1), vacio = lista.options[0];
+            var tipo = document.getElementById('tipo_persona'), filtro = document.getElementById('filtro-estudiante');
+            function limpio(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+            function filtrar() {
+                var palabras = limpio(nombre.value).split(/\s+/).filter(Boolean), elegido = lista.value;
+                var quedan = todos.filter(function (o) {
+                    var t = limpio(o.textContent);
+                    return (!nivel.value || o.dataset.nivel === nivel.value) && (!grado.value || o.dataset.grado === grado.value)
+                        && palabras.every(function (p) { return t.indexOf(p) !== -1; });
+                });
+                lista.replaceChildren.apply(lista, [vacio].concat(quedan));
+                lista.value = quedan.some(function (o) { return o.value === elegido; }) ? elegido : (palabras.length && quedan.length === 1 ? quedan[0].value : '');
+                document.getElementById('f_total').textContent = '(' + quedan.length + ')';
+            }
+            nivel.addEventListener('change', function () {
+                Array.from(grado.options).slice(1).forEach(function (o) { o.hidden = o.disabled = !!nivel.value && o.dataset.nivel !== nivel.value; });
+                grado.value = '';
+                filtrar();
+            });
+            grado.addEventListener('change', filtrar);
+            nombre.addEventListener('input', filtrar);
+            nombre.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+            tipo.addEventListener('change', function () { filtro.classList.toggle('d-none', tipo.value !== 'estudiante'); });
+        });
     </script>
 @endsection

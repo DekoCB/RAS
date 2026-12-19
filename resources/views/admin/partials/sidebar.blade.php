@@ -1,5 +1,18 @@
-@if (auth()->user()->hasRole('Contador') && !auth()->user()->hasRole('SuperAdmin'))
-    @include('admin.partials.sidebar-contador')
+{{-- Las pantallas de modulo incluyen este menu: cada rol ve solo el suyo. --}}
+@php
+    $menuPropio = null;
+    if (! auth()->user()->hasRole('SuperAdmin')) {
+        foreach (['Director' => 'director', 'Secretaria' => 'secretaria', 'Docente' => 'docente', 'Auxiliar' => 'auxiliar', 'Contador' => null] as $rolMenu => $carpeta) {
+            if (auth()->user()->hasRole($rolMenu)) {
+                $menuPropio = $carpeta ? "{$carpeta}.partials.sidebar" : 'admin.partials.sidebar-contador';
+                break;
+            }
+        }
+        $menuPropio ??= 'admin.partials.sidebar-modulo';
+    }
+@endphp
+@if ($menuPropio)
+    @include($menuPropio)
 @else
 <div class="navbar-wrapper">
     <div class="m-header">

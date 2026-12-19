@@ -83,8 +83,7 @@ class AsistenciaController extends Controller
         }
 
         $roles = ['Director', 'Auxiliar', 'Secretaria', 'Docente'];
-        $destinatarios = \App\Models\User::role($roles)->with('roles')
-            ->orderBy('name')->get(['id', 'name'])
+        $destinatarios = \App\Services\Justificaciones::destinatarios($estudiante?->matriculas()->where('estado', 'activa')->latest('id')->first()?->seccion)
             ->groupBy(fn ($u) => $u->roles->pluck('name')->first(fn ($r) => in_array($r, $roles)));
 
         return view('estudiante.asistencias.index', compact(

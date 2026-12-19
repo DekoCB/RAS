@@ -115,4 +115,18 @@ class Comunicado extends Model
     {
         return self::TIPOS[$this->tipo] ?? ucfirst($this->tipo);
     }
+
+    /** "08:00 – 13:00", "desde las 08:00" o vacio si no tiene hora. */
+    public function horario(): string
+    {
+        $inicio = substr((string) $this->hora_inicio, 0, 5);
+        $fin = substr((string) $this->hora_fin, 0, 5);
+
+        return match (true) {
+            $inicio && $fin => "{$inicio} – {$fin}",
+            (bool) $inicio => "desde las {$inicio}",
+            (bool) $fin => "hasta las {$fin}",
+            default => '',
+        };
+    }
 }

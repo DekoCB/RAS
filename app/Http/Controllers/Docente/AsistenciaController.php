@@ -121,7 +121,7 @@ class AsistenciaController extends Controller
             'fecha' => ['required', 'date'],
             'asistencias' => ['required', 'array'],
             'asistencias.*.estudiante_id' => ['required', 'exists:estudiantes,id'],
-            'asistencias.*.estado' => ['required', 'string', 'max:20'],
+            'asistencias.*.estado' => ['required', 'in:presente,ausente,tarde,permiso'],
         ]);
 
         // Todos los alumnos enviados deben ser de la seccion elegida.
@@ -144,13 +144,16 @@ class AsistenciaController extends Controller
 
         DB::transaction(function () use ($data, $request) {
             foreach ($data['asistencias'] as $item) {
+                $permiso = $item['estado'] === 'permiso';
                 Asistencia::create([
                     'anio_escolar_id' => $data['anio_escolar_id'],
                     'seccion_id' => $data['seccion_id'],
                     'fecha' => $data['fecha'],
                     'estudiante_id' => $item['estudiante_id'],
-                    'estado' => $item['estado'],
+                    'estado' => $permiso ? 'ausente' : $item['estado'],
                     'registrado_por' => $request->user()->id,
+                    'justificada' => $permiso,
+                    'justificacion_motivo' => $permiso ? 'Permiso' : null,
                 ]);
             }
         });

@@ -1,10 +1,10 @@
-{{-- Noticias al ingresar: imagenes programadas y avisos, pasando una a una. Sale al iniciar sesion y en cada visita al panel. --}}
+{{-- Al entrar: ventana con lo que designa administracion y, abajo, las tarjetas con el resto de avisos. --}}
 @auth
     @php
         $recienIngresado = (bool) session()->pull('mostrar_alertas');
-        $diapositivas = ($recienIngresado || request()->routeIs('*dashboard'))
-            ? \App\Services\AlertasEstudiante::diapositivas(auth()->user(), $recienIngresado)
-            : [];
+        $mostrar = $recienIngresado || request()->routeIs('*dashboard');
+        $diapositivas = $mostrar ? \App\Services\AlertasEstudiante::emergentes(auth()->user()) : [];
+        $alertasFlotantes = $mostrar ? \App\Services\AlertasEstudiante::tarjetas(auth()->user(), $recienIngresado, $diapositivas) : [];
     @endphp
     @if (count($diapositivas))
         <style>
@@ -35,7 +35,7 @@
                 <div class="nt-cab"><span>Noticias R.A.S</span><button type="button" data-nt-cerrar aria-label="Cerrar">&times;</button></div>
                 <div class="nt-marco">
                     @foreach ($diapositivas as $d)
-                        <div class="nt-hoja {{ $d['tipo'] === 'imagen' ? 'foto' : (! empty($d['imagen']) ? 'confondo' : '') }} {{ $loop->first ? 'on' : '' }}"
+                        <div data-clave="{{ $d['clave'] ?? '' }}" class="nt-hoja {{ $d['tipo'] === 'imagen' ? 'foto' : (! empty($d['imagen']) ? 'confondo' : '') }} {{ $loop->first ? 'on' : '' }}"
                             style="--c: {{ $d['color'] }};@if (! empty($d['imagen'])) background-image: url('{{ $d['imagen'] }}');@endif">
                             @if ($d['tipo'] === 'imagen')
                                 <span class="visually-hidden">{{ $d['titulo'] }}</span>
@@ -69,6 +69,7 @@
                 function ver(n) {
                     actual = (n + hojas.length) % hojas.length;
                     hojas.forEach(function (h, i) { h.classList.toggle('on', i === actual); });
+                    setTimeout(function () { if (window.rasVisto) window.rasVisto([hojas[actual].dataset.clave]); }, 0);
                     puntos.forEach(function (p, i) { p.classList.toggle('on', i === actual); });
                     clearInterval(reloj);
                     if (hojas.length > 1) reloj = setInterval(function () { ver(actual + 1); }, 6000);
@@ -82,6 +83,24 @@
                 document.addEventListener('DOMContentLoaded', function () { if (window.feather) feather.replace(); });
                 ver(0);
             })();
+        </script>
+    @endif
+    @if (count($alertasFlotantes))
+        @include('partials.tarjetas-avisos')
+    @endif
+    @if (count($diapositivas) || count($alertasFlotantes))
+        <script>
+            // Anota como vistos los avisos mostrados, para que no vuelvan a salir.
+            window.rasVisto = function (claves) {
+                claves = claves.filter(Boolean);
+                if (!claves.length) return;
+                fetch(@json(route('avisos-vistos')), { method: 'POST', keepalive: true, credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': @json(csrf_token()) },
+                    body: JSON.stringify({ claves: claves }) });
+            };
+            document.addEventListener('DOMContentLoaded', function () {
+                window.rasVisto(Array.from(document.querySelectorAll('[data-alf][data-clave]')).map(function (c) { return c.dataset.clave; }));
+            });
         </script>
     @endif
 @endauth
